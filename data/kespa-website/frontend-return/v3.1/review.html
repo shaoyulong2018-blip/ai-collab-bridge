@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KE Beauty Spa · 第三版细字稿</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f0e6;color:#403620;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}button{color:inherit;font:inherit;cursor:pointer}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid #ded2bc;padding:20px 4vw}
+h1{font:normal 34px/1.14 Georgia,serif;letter-spacing:-.045em;margin:0}
+h1 small{font:500 14px system-ui;letter-spacing:.12em;margin-left:16px;color:#526455}
+header p{margin:0;font-size:14px;color:#645b4e}nav{display:flex;gap:9px;flex-wrap:wrap}
+button{border:1px solid #c9b998;background:transparent;border-radius:30px;padding:8px 16px;font-size:14px}
+button[aria-pressed=true],button:hover{background:#645731;color:white;border-color:#645731}
+main{display:flex;justify-content:center;align-items:start;gap:clamp(16px,3vw,60px);padding:20px 3vw 42px}
+article{width:var(--w);min-width:0}h2{display:flex;align-items:center;font-size:18px;font-weight:550;gap:12px;margin:0 0 10px}
+h2 span{color:#89653c;font:italic 23px Georgia,serif}h2 button{margin-left:auto;font-size:13px;border:0;padding:6px 0 6px 12px;border-radius:0}
+h2 button:hover{background:none;color:#836436;text-decoration:underline}
+.box{height:var(--h);overflow:hidden;border-radius:20px;background:#faf8f1;box-shadow:0 12px 32px #153d2d12,0 0 0 1px #64573122}
+iframe{width:390px;height:844px;transform:scale(var(--s));transform-origin:top left;display:block;border:0}
+article p{font-size:14px;line-height:1.65;margin:14px 0 0;color:#645b4e}
+body.full main{padding:0;display:block}
+.full article{display:none}.full article.show{display:block;width:100%}
+.full .box,.full iframe{width:100%;height:calc(100dvh - var(--bar));border-radius:0;transform:none}
+.full h2,.full article p{display:none}
+@media(max-width:1050px){header p{display:none}}
+@media(max-width:800px){header{padding:8px;justify-content:center}h1{display:none}nav{gap:4px}button{font-size:14px;padding:8px 14px}nav button:first-child{display:none}}
+</style>
+<header><h1>Ke Spa<small>设计提案 03.1</small></h1><p>点任意页面试用 · 示例时段，无真实订单或扣款</p><nav>
+<button>三页对照</button><button>首页</button><button>服务</button><button>订购</button>
+</nav></header>
+<main>
+<article><h2><span>01</span>首页<button>展开体验 ↗</button></h2><div class="box"><iframe title="店铺首页"></iframe></div><p>原站大图轻度虚化，居中标题和说明换用细体。可直接预约或拨打门店电话。</p></article>
+<article><h2><span>02</span>服务与价格<button>展开体验 ↗</button></h2><div class="box"><iframe title="服务与价格"></iframe></div><p>切换时长看对应报价。点 See times 直接带着这个项目进入选时段页，保留两项待确认价格。</p></article>
+<article><h2><span>03</span>订购流程<button>展开体验 ↗</button></h2><div class="box"><iframe title="选时段和订购"></iframe></div><p>示例从第 2 步开始。选时间，填姓名和手机，预览暂留倒计时。押金页由预约引擎托管。</p></article>
+</main>
+<script>
+const app = /*APP*/null;
+const frames = [...document.querySelectorAll('iframe')], buttons = [...document.querySelectorAll('nav button')];
+const articles = [...document.querySelectorAll('article')];
+const phoneStyle = "<style>html{scrollbar-width:none}::-webkit-scrollbar{display:none}</style>";
+const url=URL.createObjectURL(new Blob([app.replace("</head>",phoneStyle+"</head>")],{type:'text/html'}));
+const starts=['#home','#services','#sample-time'];
+let mode=0;
+function resize(){
+  const width=Math.min(390,Math.floor((innerWidth*.94-2*Math.min(60,Math.max(16,innerWidth*.03)))/3));
+  const s=Math.min(width/390,Math.max(.82,(innerHeight-222)/844));
+  document.body.style.cssText='--w:'+s*390+'px;--h:'+s*844+'px;--s:'+s+';--bar:'+document.querySelector('header').offsetHeight+'px';
+  if(innerWidth<=800&&!mode) select(1);
+}
+function select(n){
+  mode=n;
+  document.body.classList.toggle('full',n>0);
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+  articles.forEach((a,i)=>a.classList.toggle('show',n===i+1));
+  scrollTo(0,0);
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));
+frames.forEach((f,i)=>{
+  f.src=url+starts[i];
+  articles[i].querySelector('button').onclick=()=>select(i+1);
+});
+select(0);resize();window.addEventListener('resize',resize);
+</script></html>
