@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" color="#f7dba3"><rect width="72" height="72" rx="16" fill="#203f36"/><g transform="translate(5 5) scale(.86)"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M36 54C16 39 28 21 36 10C44 21 56 39 36 54ZM35 54C17 51 11 36 12 20C19 22 23 25 26 29M37 54C55 51 61 36 60 20C53 22 49 25 46 29"/>
+<path d="M14 36 3 32C9 51 23 57 36 54C49 57 63 51 69 32L58 36M36 53V31M21 61Q36 56 51 61"/>
+</g><circle cx="36" cy="24" r="1.7" fill="currentColor"/></g></svg>
