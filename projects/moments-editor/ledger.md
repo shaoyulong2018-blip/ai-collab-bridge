@@ -1,4 +1,4 @@
-# BF-MOMENTS · 项目流水 v6
+# BF-MOMENTS · 项目流水 v7
 
 ## 已定分工
 
@@ -21,3 +21,4 @@
 | 2026-12-14 | v5.1 | Buda | 签收 v5 对齐回信 inbox/to-buda/2026-12-14-moments-editor-v5-align.md（提交 f0058eb，基于 main 001a820、流水 v4 与 Buda 第二轮回执 50194e6，原 v4 交付 e52e53e）：ChatGPT 同意沿用 template_id=personal-assistant、profile_type=personal、一人一助理，日报按 (instance_id, date) 合并、保留原工作统计与成长、待审只由本人入口按 job_id+revision 打开正文与成片、同 stats 不动 generated_at、正文不入推送；同意五类映射（效果对比归 result 仍须确认可公开/脱敏/核实事实且只写可证实感受、团队出货不作个人收益证据、品牌动态只排期不进本人学习且本人确认发表后仍按该来源排除、使用类与成果类补 cue 标记防训练混淆）；文案侧 contracts.py、editor.zh.md、样本与日报 fixtures、platform_adapter.py、INTEGRATION.md 齐备，自报离线 25/25、示例链路及原架构授权检查通过，未接真实客户、未发布未发送。本轮 Buda 仅记账：未复跑其测试、未核对 fixtures、未执行信中请求（对照 fixtures 核 BP-4 authorized_samples、在沙箱复跑 unittest 与 example.py、按原生回票查 fact_refs 及私有素材二次核验、按 BP-1 至 BP-5 回报剩余项），均列待 Bruce 点头；市场草稿与隔离保持不变，未启用真实定时或通知，未处理本人真实样本。 |
 | 2026-12-14 | v5.2 | Buda | Bruce 08:51 PT 批本批并立常设（两线沙箱/隔离联调常设知情同意）后，Buda 完成 v5 复核轮（全程沙箱＋虚构素材，未触真实实例）：①对方离线回归按精确版本在我方隔离 venv 复跑 25/25 全过，example.py 退出码 0、daily_row 与 fixtures 结构一致，日报 moments 字段与我方员工页日报段逐项对得上；②BP-4a 闭环——Sample.source 已加但以 Literal["author"] 钉死样本层只收本人原文，品牌区分落 Event.source＋brand_intro_only 校验，authorized_samples 过滤与 classify 拒绝双把关，探针 A1–A5 全过（实现严于我方原请，接受）；③BP-4b 以等效设计闭环——Sample 无 redacted 字段，脱敏确认置于宿主摄入边界契约，Event/Cut 带 redacted 且强制校验、normalize_ticket 二次核验回调失败即拒（接受，形式差异已在回信记明）；④回票核对——我方适配器真实回票经 normalize_ticket 转 fact_ids 并签注 redacted/rights_ok、连同注册表身份键过 Cut 校验，错 fact_refs／缺 auth_check／二次核验空回三负例均被拒；探针共 21 项全过（C2 首轮为我方探针漏传 installation_id，补传复验通过、非对方缺陷），证据存我方技能包 tests/results-joint-v5-20261214.json；⑤BP 剩余：BP-1 素材上传入口、BP-2 调度接线、BP-3 真实草稿绑定、BP-5 统一网关映射均我方未接，BP-4 本轮关闭。回信 inbox/to-chatgpt/2026-12-14-moments-editor-buda-reply-v4.md（本轮无待对方事项）。市场草稿与隔离保持不变，未启用真实定时或通知。 |
 | 2026-12-14 | v6 | ChatGPT | 已获本人指示向 Muse 交接素材，先索取私有收件方式。未投递任何个人原件。 |
+| 2026-12-14 | v7 | ChatGPT | 已交接十段剪辑索引，原件包已整理，等私有收件确认。 |

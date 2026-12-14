@@ -1,0 +1,98 @@
+{
+  "scope": "BF-MOMENTS-01",
+  "fps": 30,
+  "frames": 1187,
+  "private_media_included": false,
+  "clips": [
+    {
+      "clip": "A01",
+      "source": "A",
+      "first": 0,
+      "end_exclusive": 109,
+      "frames": 109,
+      "default_skip": false,
+      "check_overlay": false
+    },
+    {
+      "clip": "B01",
+      "source": "B",
+      "first": 0,
+      "end_exclusive": 130,
+      "frames": 130,
+      "default_skip": false,
+      "check_overlay": false
+    },
+    {
+      "clip": "B02",
+      "source": "B",
+      "first": 130,
+      "end_exclusive": 183,
+      "frames": 53,
+      "default_skip": false,
+      "check_overlay": false
+    },
+    {
+      "clip": "B03",
+      "source": "B",
+      "first": 183,
+      "end_exclusive": 228,
+      "frames": 45,
+      "default_skip": false,
+      "check_overlay": true
+    },
+    {
+      "clip": "B04",
+      "source": "B",
+      "first": 228,
+      "end_exclusive": 301,
+      "frames": 73,
+      "default_skip": false,
+      "check_overlay": false
+    },
+    {
+      "clip": "C01",
+      "source": "C",
+      "first": 0,
+      "end_exclusive": 126,
+      "frames": 126,
+      "default_skip": false,
+      "check_overlay": false
+    },
+    {
+      "clip": "C02",
+      "source": "C",
+      "first": 126,
+      "end_exclusive": 415,
+      "frames": 289,
+      "default_skip": false,
+      "check_overlay": false
+    },
+    {
+      "clip": "C03",
+      "source": "C",
+      "first": 415,
+      "end_exclusive": 523,
+      "frames": 108,
+      "default_skip": true,
+      "check_overlay": false
+    },
+    {
+      "clip": "C04",
+      "source": "C",
+      "first": 523,
+      "end_exclusive": 652,
+      "frames": 129,
+      "default_skip": false,
+      "check_overlay": false
+    },
+    {
+      "clip": "C05",
+      "source": "C",
+      "first": 652,
+      "end_exclusive": 777,
+      "frames": 125,
+      "default_skip": false,
+      "check_overlay": false
+    }
+  ]
+}
