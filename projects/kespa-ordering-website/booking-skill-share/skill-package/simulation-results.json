@@ -1,0 +1,97 @@
+{
+ "ran_at": "2026-12-14T06:28:18.179517-08:00",
+ "passed": 18,
+ "total": 18,
+ "results": [
+  {
+   "check": "A1 availability returns open slots",
+   "pass": true,
+   "detail": "['9:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '12:00 PM']"
+  },
+  {
+   "check": "A2 none-mode booking confirmed on the spot",
+   "pass": true,
+   "detail": "{'ok': True, 'outcome': 'confirmed', 'code': '9BWQYFJA', 'status': 'paid', 'deposit_mode': 'none', 'requires_payment': False, 'sms_body': \"Sim Shop (simfree): You're booked! Swedish Massage · 60 min on 2026-12-17 at 9:30 AM for Sim Guest. See you soon. - Sim Shop (simfree)\", 'spoken_summary': 'Booked: Swedish Massage · 60 min on 2026-12-17 at 9:30 AM. No deposit needed.'}"
+  },
+  {
+   "check": "A3 engine record paid with WAIVED ref",
+   "pass": true,
+   "detail": "WAIVED-9BWQYFJA"
+  },
+  {
+   "check": "A4 confirmation SMS rendered",
+   "pass": true,
+   "detail": "Sim Shop (simfree): You're booked! Swedish Massage · 60 min on 2026-12-17 at 9:30 AM for Sim Guest. See you soon. - Sim Shop (simfree)"
+  },
+  {
+   "check": "A5 booked slot no longer offered",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "B1 prepaid booking held, awaiting deposit",
+   "pass": true,
+   "detail": "{'ok': True, 'outcome': 'awaiting_deposit', 'code': 'SSTVR422', 'status': 'pending', 'deposit_mode': 'prepaid', 'stripe_link_mode': 'engine', 'requires_payment': True, 'pay_url': 'http://127.0.0.1:18262/pay/SSTVR422', 'expires_at': 1797260297, 'sms_body': 'Sim Shop (simengine): Your spot for Swedish Massage · 60 min on 2026-12-17 at 9:30 AM is held for 30 minutes. Please pay the $20.00 deposit her"
+  },
+  {
+   "check": "B2 pay URL is the engine-hosted pay page",
+   "pass": true,
+   "detail": "http://127.0.0.1:18262/pay/SSTVR422"
+  },
+  {
+   "check": "B3 deposit SMS carries the link",
+   "pass": true,
+   "detail": "Sim Shop (simengine): Your spot for Swedish Massage · 60 min on 2026-12-17 at 9:30 AM is held for 30 minutes. Please pay the $20.00 deposit here to confirm: http://127.0.0.1:18262/pay/SSTVR422"
+  },
+  {
+   "check": "B4 webhook with bad signature rejected",
+   "pass": true,
+   "detail": "{'ok': False, 'error': 'bad_signature'}"
+  },
+  {
+   "check": "B5 signed paid webhook accepted",
+   "pass": true,
+   "detail": "{'received': True}"
+  },
+  {
+   "check": "B6 booking confirmed after webhook",
+   "pass": true,
+   "detail": "{'code': 'SSTVR422', 'service_id': 'swedish-60', 'service_name': 'Swedish Massage · 60 min', 'duration_min': 60, 'price_cents': 6000, 'deposit_cents': 2000, 'date': '2026-12-17', 'start_min': 570, 'end_min': 630, 'time_label': '9:30 AM', 'customer_name': 'Sim Guest', 'customer_phone': '+15550002222', 'status': 'paid', 'source': 'may_api', 'created_at': 1797258497, 'expires_at': 1797260297, 'paid_a"
+  },
+  {
+   "check": "F1 confirm-waived refused in prepaid mode",
+   "pass": true,
+   "detail": "{'ok': False, 'error': 'waived_confirm_not_enabled'}"
+  },
+  {
+   "check": "D1 unpaid hold flips to expired",
+   "pass": true,
+   "detail": "expired"
+  },
+  {
+   "check": "D2 expired slot is offered again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C1 invalid custom link fails validation",
+   "pass": true,
+   "detail": "['custom_stripe_link_invalid']"
+  },
+  {
+   "check": "C2 pay URL is the shop's own Stripe link, tagged with the code",
+   "pass": true,
+   "detail": "https://buy.stripe.com/test_simlink123?client_reference_id=9YACUATC"
+  },
+  {
+   "check": "C3 payment matched back by client_reference_id -> confirmed",
+   "pass": true,
+   "detail": "{'code': '9YACUATC', 'service_id': 'swedish-60', 'service_name': 'Swedish Massage · 60 min', 'duration_min': 60, 'price_cents': 6000, 'deposit_cents': 2000, 'date': '2026-12-17', 'start_min': 570, 'end_min': 630, 'time_label': '9:30 AM', 'customer_name': 'Sim Guest', 'customer_phone': '+15550004444', 'status': 'paid', 'source': 'may_api', 'created_at': 1797258498, 'expires_at': 1797260298, 'paid_a"
+  },
+  {
+   "check": "E1 disabled skill refuses actions",
+   "pass": true,
+   "detail": "{'ok': False, 'error': 'skill_disabled'}"
+  }
+ ]
+}
