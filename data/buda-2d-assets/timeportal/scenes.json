@@ -1,0 +1,409 @@
+[
+  {
+    "sceneId": "tp-shengli-qilinxuan-era-1869-scene-main",
+    "eraId": "tp-shengli-qilinxuan-era-1869",
+    "sceneType": "character_dialogue",
+    "backgroundAssetId": "ast-tg-img-libigong",
+    "backgroundMusicId": null,
+    "narrationAssetId": null,
+    "transitionConfig": {
+      "type": "css-portal-ring",
+      "skippable": true,
+      "note": "现行转场为纯 CSS 光环动画＋定时器，无视频素材（审计 §1.3）"
+    },
+    "contentBlocks": [
+      {
+        "blockId": "tp-shengli-qilinxuan-era-1869-scene-main-blk-character",
+        "type": "character",
+        "sortOrder": 0,
+        "visible": true,
+        "config": {
+          "name": "李弼恭",
+          "identity": "义成生药铺创办人",
+          "portraitAssetId": "ast-tg-img-libigong",
+          "voiceProfile": {
+            "description": "老年男声",
+            "model": "cosyvoice-v3.5-flash",
+            "voiceId": "cosyvoice-v3.5-flash-vd-libigong-2a4b8217022d45afbff818bbba0f9a82",
+            "rate": 0.94,
+            "pitch": 0.9,
+            "postProcessing": null
+          }
+        },
+        "provenance": {
+          "sourceType": "ai_artistic_restoration",
+          "sourceNote": "人物立绘为艺术化再创作形象，非真实历史照片（审计报告 §三标注口径）；游客端标注待播放器阶段落地",
+          "copyright": null,
+          "reviewStatus": "pending",
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      },
+      {
+        "blockId": "tp-shengli-qilinxuan-era-1869-scene-main-blk-dialogue",
+        "type": "dialogue",
+        "sortOrder": 1,
+        "visible": true,
+        "config": {
+          "lines": [
+            {
+              "lineNo": 1,
+              "text": "客人，抓药，还是看诊？……咦，你这身衣裳，老夫倒没见过。",
+              "audioAssetId": "ast-tg-audio-21-01",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 2,
+              "text": "老夫李弼恭，嘉鱼人。同治八年，我在胜利街115号，开了这间义成生药铺。",
+              "audioAssetId": "ast-tg-audio-21-02",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 3,
+              "text": "前堂卖药，后堂制药。药材都要过老夫的手，差一分一毫，都不行。",
+              "audioAssetId": "ast-tg-audio-21-03",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 4,
+              "text": "这铺子，是从天成玉、义成昌一步步做起来的。沙市的药行里，我们只比恒春茂稍逊一筹。",
+              "audioAssetId": "ast-tg-audio-21-04",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 5,
+              "text": "后生，你想问老夫什么？",
+              "audioAssetId": "ast-tg-audio-21-05",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 6,
+              "text": "得意？不是这三层楼。是「义」字当头——做药这行，救人如救火，良心比秤还准。",
+              "audioAssetId": "ast-tg-audio-21-06",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 7,
+              "text": "问得好。李家做生意，先讲忠义，后讲银钱。这块招牌，就是老夫立下的规矩。",
+              "audioAssetId": "ast-tg-audio-21-07",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 8,
+              "text": "记住：往后李家的铺子，名字里都带一个「义」字。东街的李义顺斋铺，渊源就在老夫这里。",
+              "audioAssetId": "ast-tg-audio-21-08",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 9,
+              "text": "去吧。替老夫看看一百多年后的胜利街——楼还是这栋楼，就好。",
+              "audioAssetId": "ast-tg-audio-21-09",
+              "sfxCues": []
+            }
+          ]
+        }
+      },
+      {
+        "blockId": "tp-shengli-qilinxuan-era-1869-scene-main-blk-epilogue",
+        "type": "epilogue",
+        "sortOrder": 2,
+        "visible": true,
+        "config": {
+          "text": "同治八年（1869年），嘉鱼武昌帮商人李弼恭创办义成生药铺，前店后厂，实力仅次于恒春茂。如今胜利街115号是麒麟轩——楼还是那栋楼。"
+        },
+        "provenance": {
+          "sourceType": "restoration_from_records",
+          "sourceNote": "结语为史实小结，据胜利街史料整理；原文 epilogue 字段原样迁入",
+          "copyright": null,
+          "reviewStatus": "pending",
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      }
+    ],
+    "interactiveHotspots": [],
+    "provenance": {
+      "sourceType": "fictional_interactive",
+      "sourceNote": "人物台词为虚构互动剧情演绎；人物、店铺与年代框架据胜利街史料。游客端 AI/虚构标注待播放器阶段落地（宪法 §15）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    "schemaVersion": 1
+  },
+  {
+    "sceneId": "tp-shengli-liyishunzhai-era-1921-scene-main",
+    "eraId": "tp-shengli-liyishunzhai-era-1921",
+    "sceneType": "character_dialogue",
+    "backgroundAssetId": "ast-tg-img-liyishun",
+    "backgroundMusicId": null,
+    "narrationAssetId": null,
+    "transitionConfig": {
+      "type": "css-portal-ring",
+      "skippable": true,
+      "note": "现行转场为纯 CSS 光环动画＋定时器，无视频素材（审计 §1.3）"
+    },
+    "contentBlocks": [
+      {
+        "blockId": "tp-shengli-liyishunzhai-era-1921-scene-main-blk-character",
+        "type": "character",
+        "sortOrder": 0,
+        "visible": true,
+        "config": {
+          "name": "李义顺斋铺掌柜",
+          "identity": "李家第三代 · 斋铺掌柜",
+          "portraitAssetId": "ast-tg-img-liyishun",
+          "voiceProfile": {
+            "description": "中年男声",
+            "model": "cosyvoice-v3.5-flash",
+            "voiceId": "cosyvoice-v3.5-flash-vd-liyishun-dc6569771f1047c18e135d6099135933",
+            "rate": 1.0,
+            "pitch": 1.05,
+            "postProcessing": null
+          }
+        },
+        "provenance": {
+          "sourceType": "ai_artistic_restoration",
+          "sourceNote": "人物立绘为艺术化再创作形象，非真实历史照片（审计报告 §三标注口径）；游客端标注待播放器阶段落地",
+          "copyright": null,
+          "reviewStatus": "pending",
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      },
+      {
+        "blockId": "tp-shengli-liyishunzhai-era-1921-scene-main-blk-dialogue",
+        "type": "dialogue",
+        "sortOrder": 1,
+        "visible": true,
+        "config": {
+          "lines": [
+            {
+              "lineNo": 1,
+              "text": "来了来了，小心门槛——您是订喜饼，还是买节令糕点？",
+              "audioAssetId": "ast-tg-audio-23-01",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 2,
+              "text": "在下是李义顺斋铺的掌柜。1921年，我们李家买下胜利街109号，铺子开张了。",
+              "audioAssetId": "ast-tg-audio-23-02",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 3,
+              "text": "我祖父光绪年间在青石街开李义成，父亲在大湾口开李义盛，到我这辈，是第三代了。",
+              "audioAssetId": "ast-tg-audio-23-03",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 4,
+              "text": "三代人，一块招牌。斋铺的吃食进嘴，半点马虎不得。",
+              "audioAssetId": "ast-tg-audio-23-04",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 5,
+              "text": "客人，想听听我们铺子的规矩？",
+              "audioAssetId": "ast-tg-audio-23-05",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 6,
+              "text": "三十来号人。管事的是曾立斋、李弼宣，都是靠得住的老手。",
+              "audioAssetId": "ast-tg-audio-23-06",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 7,
+              "text": "管事、进货、管账、作坊师傅，一律用本帮人。吃食生意，知根知底，才敢交底。",
+              "audioAssetId": "ast-tg-audio-23-07",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 8,
+              "text": "原料要早备，工艺要严守。我们的喜饼、节令糕点，同行里也叫得响。",
+              "audioAssetId": "ast-tg-audio-23-08",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 9,
+              "text": "尝一块再走吧。甜不甜，嘴知道；实不实，心知道。",
+              "audioAssetId": "ast-tg-audio-23-09",
+              "sfxCues": []
+            }
+          ]
+        }
+      },
+      {
+        "blockId": "tp-shengli-liyishunzhai-era-1921-scene-main-blk-epilogue",
+        "type": "epilogue",
+        "sortOrder": 2,
+        "visible": true,
+        "config": {
+          "text": "1921年，李义顺斋铺在胜利街109号开张，李家三代经营斋铺。1956年，李义顺参加公私合营，老字号并入沙市食品厂。"
+        },
+        "provenance": {
+          "sourceType": "restoration_from_records",
+          "sourceNote": "结语为史实小结，据胜利街史料整理；原文 epilogue 字段原样迁入",
+          "copyright": null,
+          "reviewStatus": "pending",
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      }
+    ],
+    "interactiveHotspots": [],
+    "provenance": {
+      "sourceType": "fictional_interactive",
+      "sourceNote": "人物台词为虚构互动剧情演绎；人物、店铺与年代框架据胜利街史料。游客端 AI/虚构标注待播放器阶段落地（宪法 §15）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    "schemaVersion": 1
+  },
+  {
+    "sceneId": "tp-shengli-yanpu218-era-kangzhan-scene-main",
+    "eraId": "tp-shengli-yanpu218-era-kangzhan",
+    "sceneType": "character_dialogue",
+    "backgroundAssetId": "ast-tg-img-lianluoyuan",
+    "backgroundMusicId": "ast-tg-amb-night-alley",
+    "narrationAssetId": null,
+    "transitionConfig": {
+      "type": "css-portal-ring",
+      "skippable": true,
+      "note": "现行转场为纯 CSS 光环动画＋定时器，无视频素材（审计 §1.3）"
+    },
+    "contentBlocks": [
+      {
+        "blockId": "tp-shengli-yanpu218-era-kangzhan-scene-main-blk-character",
+        "type": "character",
+        "sortOrder": 0,
+        "visible": true,
+        "config": {
+          "name": "烟铺掌柜",
+          "identity": "地下党交通联络员（无名）",
+          "portraitAssetId": "ast-tg-img-lianluoyuan",
+          "voiceProfile": {
+            "description": "沉稳男声（压低）",
+            "model": "cosyvoice-v3.5-flash",
+            "voiceId": "cosyvoice-v3.5-flash-vd-lianluo-5bdefab1b80f4dca98c03f633d7d505e",
+            "rate": 0.95,
+            "pitch": 0.95,
+            "postProcessing": "lowpass f=3800, volume 0.85"
+          }
+        },
+        "provenance": {
+          "sourceType": "ai_artistic_restoration",
+          "sourceNote": "人物立绘为艺术化再创作形象，非真实历史照片（审计报告 §三标注口径）；游客端标注待播放器阶段落地",
+          "copyright": null,
+          "reviewStatus": "pending",
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      },
+      {
+        "blockId": "tp-shengli-yanpu218-era-kangzhan-scene-main-blk-dialogue",
+        "type": "dialogue",
+        "sortOrder": 1,
+        "visible": true,
+        "config": {
+          "lines": [
+            {
+              "lineNo": 1,
+              "text": "买烟？……先别说话。看看门口挂的牌子。",
+              "audioAssetId": "ast-tg-audio-218-01",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 2,
+              "text": "今天挂的是「大鸡烟」——巷内安全。有话，进来说。",
+              "audioAssetId": "ast-tg-audio-218-02",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 3,
+              "text": "我这烟铺，明面上卖烟，暗地里是党的交通站。同志们，都在我这儿落脚传信。",
+              "audioAssetId": "ast-tg-audio-218-03",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 4,
+              "text": "规矩只有一条：看牌行事。挂「前门烟」，就是特务在巷口蹲守——谁也不许进门，立刻绕行。",
+              "audioAssetId": "ast-tg-audio-218-04",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 5,
+              "text": "后生，你还想问什么？",
+              "audioAssetId": "ast-tg-audio-218-05",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 6,
+              "text": "挂错一块牌，就是一条人命。这牌子只经我的手，一天要看三遍。",
+              "audioAssetId": "ast-tg-audio-218-06",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 7,
+              "text": "怕？柜台后头是同志们的命。怕，也得把这铺子守稳了。",
+              "audioAssetId": "ast-tg-audio-218-07",
+              "sfxCues": [
+                {
+                  "assetId": "ast-tg-sfx-distant-gunshots",
+                  "keyword": "埋伏",
+                  "volume": 0.5,
+                  "delaySec": 0,
+                  "description": "讲到同志们躲过巷口埋伏时，远处隐隐两声闷枪响（远、闷、克制）"
+                }
+              ]
+            },
+            {
+              "lineNo": 8,
+              "text": "前些日子，就靠及时换上「前门烟」，几位同志才从容躲过巷口的埋伏。",
+              "audioAssetId": "ast-tg-audio-218-08",
+              "sfxCues": []
+            },
+            {
+              "lineNo": 9,
+              "text": "走吧。出了这门，就当从没见过我——往左走，别回头。",
+              "audioAssetId": "ast-tg-audio-218-09",
+              "sfxCues": []
+            }
+          ]
+        }
+      },
+      {
+        "blockId": "tp-shengli-yanpu218-era-kangzhan-scene-main-blk-epilogue",
+        "type": "epilogue",
+        "sortOrder": 2,
+        "visible": true,
+        "config": {
+          "text": "抗战时期，胜利街218号的烟铺是地下党交通联络点：挂「大鸡烟」示安全、挂「前门烟」示警。方寸铺堂，以烟为信、以铺为盾，留存着胜利街滚烫的红色记忆。"
+        },
+        "provenance": {
+          "sourceType": "restoration_from_records",
+          "sourceNote": "结语为史实小结，据胜利街史料整理；原文 epilogue 字段原样迁入",
+          "copyright": null,
+          "reviewStatus": "pending",
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      }
+    ],
+    "interactiveHotspots": [],
+    "provenance": {
+      "sourceType": "fictional_interactive",
+      "sourceNote": "人物台词为虚构互动剧情演绎；人物、店铺与年代框架据胜利街史料。游客端 AI/虚构标注待播放器阶段落地（宪法 §15）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    "schemaVersion": 1
+  }
+]

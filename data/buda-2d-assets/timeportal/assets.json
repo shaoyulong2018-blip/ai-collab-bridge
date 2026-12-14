@@ -1,0 +1,514 @@
+[
+  {
+    "assetId": "ast-tg-img-libigong",
+    "assetType": "image",
+    "url": "https://static.timedoor.cn/timegate/img/libigong.jpg",
+    "legacyPath": "img/libigong.jpg",
+    "bytes": 623451,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "人物立绘为艺术化再创作形象，非真实历史照片（审计报告 §三标注口径）；游客端标注待播放器阶段落地",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-21-01",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/21-01.mp3",
+    "legacyPath": "audio/21-01.mp3",
+    "bytes": 175771,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-21-02",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/21-02.mp3",
+    "legacyPath": "audio/21-02.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-21-03",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/21-03.mp3",
+    "legacyPath": "audio/21-03.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-21-04",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/21-04.mp3",
+    "legacyPath": "audio/21-04.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-21-05",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/21-05.mp3",
+    "legacyPath": "audio/21-05.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-21-06",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/21-06.mp3",
+    "legacyPath": "audio/21-06.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-21-07",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/21-07.mp3",
+    "legacyPath": "audio/21-07.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-21-08",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/21-08.mp3",
+    "legacyPath": "audio/21-08.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-21-09",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/21-09.mp3",
+    "legacyPath": "audio/21-09.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-img-liyishun",
+    "assetType": "image",
+    "url": "https://static.timedoor.cn/timegate/img/liyishun.jpg",
+    "legacyPath": "img/liyishun.jpg",
+    "bytes": 679572,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "人物立绘为艺术化再创作形象，非真实历史照片（审计报告 §三标注口径）；游客端标注待播放器阶段落地",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-23-01",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/23-01.mp3",
+    "legacyPath": "audio/23-01.mp3",
+    "bytes": 104731,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-23-02",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/23-02.mp3",
+    "legacyPath": "audio/23-02.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-23-03",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/23-03.mp3",
+    "legacyPath": "audio/23-03.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-23-04",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/23-04.mp3",
+    "legacyPath": "audio/23-04.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-23-05",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/23-05.mp3",
+    "legacyPath": "audio/23-05.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-23-06",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/23-06.mp3",
+    "legacyPath": "audio/23-06.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-23-07",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/23-07.mp3",
+    "legacyPath": "audio/23-07.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-23-08",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/23-08.mp3",
+    "legacyPath": "audio/23-08.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-23-09",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/23-09.mp3",
+    "legacyPath": "audio/23-09.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-img-lianluoyuan",
+    "assetType": "image",
+    "url": "https://static.timedoor.cn/timegate/img/lianluoyuan.jpg",
+    "legacyPath": "img/lianluoyuan.jpg",
+    "bytes": 633602,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "人物立绘为艺术化再创作形象，非真实历史照片（审计报告 §三标注口径）；游客端标注待播放器阶段落地",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-218-01",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/218-01.mp3",
+    "legacyPath": "audio/218-01.mp3",
+    "bytes": 37322,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-218-02",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/218-02.mp3",
+    "legacyPath": "audio/218-02.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-218-03",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/218-03.mp3",
+    "legacyPath": "audio/218-03.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-218-04",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/218-04.mp3",
+    "legacyPath": "audio/218-04.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-218-05",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/218-05.mp3",
+    "legacyPath": "audio/218-05.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-218-06",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/218-06.mp3",
+    "legacyPath": "audio/218-06.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-218-07",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/218-07.mp3",
+    "legacyPath": "audio/218-07.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-218-08",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/218-08.mp3",
+    "legacyPath": "audio/218-08.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-audio-218-09",
+    "assetType": "audio",
+    "url": "https://static.timedoor.cn/timegate/audio/218-09.mp3",
+    "legacyPath": "audio/218-09.mp3",
+    "bytes": null,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "ai_artistic_restoration",
+      "sourceNote": "AI 语音合成配音：百炼 CosyVoice v3.5-flash 定制声线逐句合成（声线清单 2026-12-09）",
+      "copyright": null,
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-amb-night-alley",
+    "assetType": "music",
+    "url": "https://static.timedoor.cn/timegate/ambience/amb-night-alley.mp3",
+    "legacyPath": "ambience/amb-night-alley.mp3",
+    "bytes": 192384,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "licensed_stock",
+      "sourceNote": "抗战夜巷环境声底：夜风打底、远处犬吠、静夜",
+      "copyright": "Dogs barking far with echo in a small village at night by felix.blume (Freesound #705299, CC0) + ffmpeg synthesized wind",
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  },
+  {
+    "assetId": "ast-tg-sfx-distant-gunshots",
+    "assetType": "sfx",
+    "url": "https://static.timedoor.cn/timegate/ambience/sfx-distant-gunshots.mp3",
+    "legacyPath": "ambience/sfx-distant-gunshots.mp3",
+    "bytes": 22013,
+    "verifiedAt": "2026-12-12T05:21:00-08:00",
+    "provenance": {
+      "sourceType": "licensed_stock",
+      "sourceNote": "讲到同志们躲过巷口埋伏时，远处隐隐两声闷枪响（远、闷、克制）",
+      "copyright": "Distant Gunshot by adrilahan (Freesound #337240, CC0), processed: lowpass + layered echo",
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "21": {
+    "portalId": "tp-shengli-qilinxuan",
+    "eraId": "tp-shengli-qilinxuan-era-1869",
+    "sceneId": "tp-shengli-qilinxuan-era-1869-scene-main",
+    "legacyKeyKind": "shop_id",
+    "boundShopIds": [
+      "21"
+    ],
+    "badgeShopId": "21",
+    "note": "旧键即店铺 ID"
+  },
+  "23": {
+    "portalId": "tp-shengli-liyishunzhai",
+    "eraId": "tp-shengli-liyishunzhai-era-1921",
+    "sceneId": "tp-shengli-liyishunzhai-era-1921-scene-main",
+    "legacyKeyKind": "shop_id",
+    "boundShopIds": [
+      "23"
+    ],
+    "badgeShopId": "23",
+    "note": "旧键即店铺 ID"
+  },
+  "218": {
+    "portalId": "tp-shengli-yanpu218",
+    "eraId": "tp-shengli-yanpu218-era-kangzhan",
+    "sceneId": "tp-shengli-yanpu218-era-kangzhan-scene-main",
+    "legacyKeyKind": "street_number",
+    "boundShopIds": [
+      "14",
+      "25"
+    ],
+    "badgeShopId": "14",
+    "note": "旧键 218 是门牌号（胜利街218号），非店铺 ID；实际绑定店铺 14（芸香集，徽章落点）与 25（莓烦恼）"
+  }
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "portalId": "tp-shengli-qilinxuan",
+    "scenicAreaId": "shengli",
+    "attractionId": "21",
+    "relatedAttractionIds": [
+      "21"
+    ],
+    "mapId": null,
+    "mapEntityId": null,
+    "title": "麒麟轩",
+    "description": "同治八年，老药铺掌柜等你来抓药看诊",
+    "coverAssetId": "ast-tg-img-libigong",
+    "iconAssetId": null,
+    "defaultEraId": "tp-shengli-qilinxuan-era-1869",
+    "enabled": true,
+    "status": "published",
+    "publishedVersion": 1,
+    "legacyKey": "21",
+    "createdAt": "2026-12-09T00:00:00+08:00",
+    "updatedAt": "2026-12-12T13:22:34+00:00"
+  },
+  {
+    "portalId": "tp-shengli-liyishunzhai",
+    "scenicAreaId": "shengli",
+    "attractionId": "23",
+    "relatedAttractionIds": [
+      "23"
+    ],
+    "mapId": null,
+    "mapEntityId": null,
+    "title": "有味沙市明珠承礼",
+    "description": "三代人守一块招牌的斋铺，尝块糕再走",
+    "coverAssetId": "ast-tg-img-liyishun",
+    "iconAssetId": null,
+    "defaultEraId": "tp-shengli-liyishunzhai-era-1921",
+    "enabled": true,
+    "status": "published",
+    "publishedVersion": 1,
+    "legacyKey": "23",
+    "createdAt": "2026-12-09T00:00:00+08:00",
+    "updatedAt": "2026-12-12T13:22:34+00:00"
+  },
+  {
+    "portalId": "tp-shengli-yanpu218",
+    "scenicAreaId": "shengli",
+    "attractionId": "14",
+    "relatedAttractionIds": [
+      "14",
+      "25"
+    ],
+    "mapId": null,
+    "mapEntityId": null,
+    "title": "芸香集 · 莓烦恼",
+    "description": "抗战烟铺，看牌行事的地下联络站",
+    "coverAssetId": "ast-tg-img-lianluoyuan",
+    "iconAssetId": null,
+    "defaultEraId": "tp-shengli-yanpu218-era-kangzhan",
+    "enabled": true,
+    "status": "published",
+    "publishedVersion": 1,
+    "legacyKey": "218",
+    "createdAt": "2026-12-09T00:00:00+08:00",
+    "updatedAt": "2026-12-12T13:22:34+00:00"
+  }
+]

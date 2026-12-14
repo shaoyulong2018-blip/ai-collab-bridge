@@ -1,0 +1,351 @@
+{
+ "stations": [
+  {
+   "id": "start",
+   "lat": 30.30394,
+   "lng": 112.254241,
+   "mx": 52.5,
+   "my": 64.1,
+   "photo": "img/scene-jiushibu-art.jpg",
+   "name": {
+    "zh": "九十埠 · 壁画墙",
+    "en": "Jiushibu · The Mural Wall"
+   },
+   "fact": {
+    "zh": "「九十埠」三个大字竖排写在一面山墙上——整面墙是一幅黑白老街壁画，画里是当年的石板街、老店铺和人力车；画外的广场上铺着石板地，立着一圈环形石凳，一棵大树撑着钢架站在墙前。街对面白楼的檐下挂着一排纸灯笼，其中一只印着「胜利街」，楼身上写着：「忆一巷老砖墙里的烟火气。」这面墙，就是整条街的门面。",
+    "en": "“Jiushibu” stands in tall characters down a gable wall — the whole wall is a black-and-white mural of the old street: stone lanes, old shopfronts and rickshaws. Outside the painting, the plaza is paved with stone slabs, ringed with round stone stools, and a great tree stands before the wall in a steel brace. Across the street, paper lanterns hang under a white building’s eaves — one of them printed “Shengli Street” — and the wall reads: “Remember the everyday warmth inside an alley of old brick.” This wall is the face of the whole street."
+   },
+   "storyIn": {
+    "zh": "",
+    "en": ""
+   },
+   "npc": {
+    "name": {
+     "zh": "码头引路人",
+     "en": "The Wharf Guide"
+    },
+    "portrait": "img/npc-guide.png"
+   },
+   "inImg": "img/scene-mural-in.jpg",
+   "q": {
+    "zh": "壁画里画着当年街上跑的一种车——它在哪儿？",
+    "en": "The mural shows a vehicle from the old street days — where is it?"
+   },
+   "hot": {
+    "x": 21.5,
+    "y": 40.5,
+    "r": 11
+   },
+   "reveal": {
+    "zh": "找到了——人力车！画里是当年的石板街、老店铺和人力车。",
+    "en": "Found it — a rickshaw! The mural paints the stone lane, the old shops and the rickshaws."
+   },
+   "miss": {
+    "zh": "不在那儿，再仔细看看这面墙。",
+    "en": "Not there — look at the wall again."
+   },
+   "intro": {
+    "zh": "「九十埠」三个大字竖排写在一面山墙上——整面墙是一幅黑白老街壁画，画里是当年的石板街、老店铺和人力车；画外的广场上铺着石板地，立着一圈环形石凳，一棵大树撑着钢架站在墙前。",
+    "en": "“Jiushibu” stands in tall characters down a gable wall — the whole wall is a black-and-white mural of the old street: stone lanes, old shopfronts and rickshaws. Outside the…"
+   }
+  },
+  {
+   "id": "house240",
+   "lat": 30.303944,
+   "lng": 112.253769,
+   "mx": 34.3,
+   "my": 53.9,
+   "photo": "img/scene-house240-art.jpg",
+   "name": {
+    "zh": "胜利街 119 号 · 老宅",
+    "en": "No. 119 Shengli Street · The Old House"
+   },
+   "fact": {
+    "zh": "119 号是清代民居：介绍牌上写着，通面阔 9.26 米、进深 40.66 米，面积 380 平方米，坐南朝北，五进四重、五座院落，天井里墁着青条石。上世纪 90 年代，这里是「119 号杂货副食店」——油盐酱醋、针头线脑一应俱全，临街还开过便民理发按摩店。如今院子修旧如旧，办成了小展陈：大门横匾写着「保障荆江」，墙上挂着老地图、老纸币和「恒昇典當」的老招牌。",
+    "en": "No. 119 is a Qing-dynasty house. Its board reads: 9.26 m wide, 40.66 m deep, 380 m² in all, facing north, five courtyards deep with bluestone-paved wells of sky between them. In the 1990s this was the “No. 119 Grocery” — oil, salt, sauce, vinegar, needles and thread — with a barber-and-massage shop by the street. Restored as it was, the house is now a small exhibition: the gate plaque reads “Guarding the Jingjiang”, and the walls carry old maps, an old banknote and the sign of the Hengsheng pawnshop."
+   },
+   "storyIn": {
+    "zh": "壁画墙在身后了。沿着老街往前，街边一座老宅子——门牌 119 号，就是这里。",
+    "en": "The mural wall falls behind. Along the old street ahead stands an old house — door plate 119. This is it."
+   },
+   "npc": {
+    "name": {
+     "zh": "账房先生",
+     "en": "The Accountant"
+    },
+    "portrait": "img/npc-accountant.png"
+   },
+   "inImg": "img/scene-ledger-in.jpg",
+   "q": {
+    "zh": "这院子办着小展陈，「恒昇典當」的老招牌就挂在屋里——找到它。",
+    "en": "The old “Hengsheng Pawnshop” sign hangs inside — find it."
+   },
+   "hot": {
+    "x": 27,
+    "y": 29.5,
+    "r": 13
+   },
+   "reveal": {
+    "zh": "找到了——这块挂着的木牌，就是当年典当行的老招牌。这院子，半部沙市史都挂在墙上。",
+    "en": "Found it — the hanging wooden sign of the old pawnshop. Half the history of Shashi hangs on these walls."
+   },
+   "miss": {
+    "zh": "不是这个，再在屋里细看看。",
+    "en": "Not that — look around the room again."
+   },
+   "intro": {
+    "zh": "119 号是清代民居：介绍牌上写着，通面阔 9.26 米、进深 40.66 米，面积 380 平方米，坐南朝北，五进四重、五座院落，天井里墁着青条石。",
+    "en": "No. 119 is a Qing-dynasty house. Its board reads: 9.26 m wide, 40.66 m deep, 380 m² in all, facing north, five courtyards deep with bluestone-paved wells of sky between them. In…"
+   }
+  },
+  {
+   "id": "hengchunmao",
+   "lat": 30.303952,
+   "lng": 112.253612,
+   "mx": 28.3,
+   "my": 46.2,
+   "photo": "img/scene-hengchunmao-art.jpg",
+   "name": {
+    "zh": "麒麟轩 · 原义成生药铺",
+    "en": "Qilinxuan · The Old Yichengsheng Pharmacy"
+   },
+   "fact": {
+    "zh": "麒麟轩在胜利街 115 号，门头挂着文物牌——未定级不可移动文物「义成生药铺」。说明牌上写着：药铺是同治八年（1869 年）嘉鱼武昌帮商人李弼恭创办的，前堂卖药、后堂制药，旧时实力仅次于恒春茂；这栋中西合璧的三层老楼，顶层正中还塑着一颗五角星。如今药铺成了古玩旧物店：博古架上瓷瓶林立，旧书成堆，门口立着一对描金大瓷瓶。",
+    "en": "Qilinxuan, at No. 115 Shengli Street, carries a heritage plaque — the ungraded immovable relic “Yichengsheng Pharmacy”. Its board tells the story: founded in 1869 by Li Bigong, a Jiayu merchant of the Wuchang guild, selling medicine in the front hall and making it in the back — in its day second only to Hengchunmao. The three-storey house mixes Chinese and Western styles, with a five-pointed star moulded at the top centre. Today the pharmacy is an antique and old-book shop: curio shelves of porcelain, piles of old books, and a pair of gilt vases standing in the doorway."
+   },
+   "storyIn": {
+    "zh": "石板章到手。再往前，一家古玩店——麒麟轩，这里原是义成生药铺，老沙市的药香曾经从这儿飘出去。",
+    "en": "The Bluestone seal is yours. Further on stands an antique shop — Qilinxuan, once the Yichengsheng pharmacy, where old Shashi’s herbal scent used to drift out."
+   },
+   "npc": {
+    "name": {
+     "zh": "药铺掌柜",
+     "en": "The Pharmacy Keeper"
+    },
+    "portrait": "img/npc-pharmacist.png"
+   },
+   "inImg": "img/scene-pharmacy-in.jpg",
+   "q": {
+    "zh": "说明牌上说，门口立着一对大瓷瓶，描金龙纹的那只是深蓝底——它就在这间屋里，找到它。",
+    "en": "The board mentions a great vase with gilt dragons on deep blue — it stands in this room. Find it."
+   },
+   "hot": {
+    "x": 41.5,
+    "y": 45,
+    "r": 12
+   },
+   "reveal": {
+    "zh": "就是它——深蓝黑釉描金龙纹大瓷瓶，旁边还立着粉彩人物纹大瓷筒瓶。",
+    "en": "That is it — the deep-blue, black-glazed vase with gilt dragons, beside a famille-rose vase."
+   },
+   "miss": {
+    "zh": "再仔细看看，龙纹大瓷瓶个头可不小。",
+    "en": "Look again — the dragon vase is hard to miss."
+   },
+   "intro": {
+    "zh": "麒麟轩在胜利街 115 号，门头挂着文物牌——未定级不可移动文物「义成生药铺」。",
+    "en": "Qilinxuan, at No. 115 Shengli Street, carries a heritage plaque — the ungraded immovable relic “Yichengsheng Pharmacy”. Its board tells the story: founded in 1869 by Li Bigong, a…"
+   }
+  },
+  {
+   "id": "laozihao",
+   "lat": 30.304049,
+   "lng": 112.253673,
+   "mx": 32.9,
+   "my": 40.9,
+   "photo": "img/scene-laozihao-art.jpg",
+   "name": {
+    "zh": "老曾牛鋪",
+    "en": "Old Zeng Beef Pot Shop"
+   },
+   "fact": {
+    "zh": "胜利街 220-1 号的「老曾牛鋪」，木匾是书法字，末字还是繁体的「鋪」。店里出餐口挂着横匾，自称「沙市第一牛腩锅子」，右下角盖着一枚「中华美食」红印；门口停着一辆售卖餐车，车身写着「沙市第一锅 · 把日子煮得热气腾腾」，五种口味任选。店堂里挂着成组的老照片：城门洞下下象棋的老人、牌楼前的石狮子，都是老沙市的模样。",
+    "en": "At No. 220-1 stands the “Old Zeng Beef Pot Shop” — its wooden plaque is calligraphy, the last character still in traditional form. Over the serving hatch hangs its own boast, “Shashi’s No. 1 Beef-Brisket Pot”, with a red “Chinese Cuisine” seal stamped at the corner. A food cart waits at the door lettered “Shashi’s No. 1 Pot — simmering life till it steams”, with five flavours to choose from. Inside hang framed old photographs: elders playing chess under a city gate, a stone lion before a memorial arch — old Shashi, looking back."
+   },
+   "storyIn": {
+    "zh": "药香章盖上。前面铺面热闹起来：木匾书法字、门口一辆餐车——老曾牛鋪到了，牛腩锅正冒着热气。",
+    "en": "The Herbs seal is stamped. Ahead the street comes alive: a calligraphy wooden plaque and a food cart at the door — Old Zeng’s beef pot shop, steam rising."
+   },
+   "npc": {
+    "name": {
+     "zh": "老曾掌柜",
+     "en": "Keeper Zeng"
+    },
+    "portrait": "img/npc-beefkeeper.png"
+   },
+   "inImg": "img/scene-beefshop-in.jpg",
+   "q": {
+    "zh": "老曾牛鋪的牛腩锅正冒着热气——找到那口锅。",
+    "en": "Old Zeng’s beef-brisket pot is steaming — find the pot."
+   },
+   "hot": {
+    "x": 52,
+    "y": 51,
+    "r": 14
+   },
+   "reveal": {
+    "zh": "找到了！锅里是热乎气，餐车一推，整条街都闻得着。",
+    "en": "Found it! The pot carries the steam — when the cart rolls out, the whole street can smell it."
+   },
+   "miss": {
+    "zh": "这不是那口锅，再看看店里。",
+    "en": "Not the pot — look around the shop again."
+   },
+   "intro": {
+    "zh": "胜利街 220-1 号的「老曾牛鋪」，木匾是书法字，末字还是繁体的「鋪」。",
+    "en": "At No. 220-1 stands the “Old Zeng Beef Pot Shop” — its wooden plaque is calligraphy, the last character still in traditional form. Over the serving hatch hangs its own boast,…"
+   }
+  },
+  {
+   "id": "chaguan",
+   "lat": 30.304587,
+   "lng": 112.254016,
+   "mx": 61.7,
+   "my": 30.7,
+   "photo": "img/scene-chaguan-art.jpg",
+   "name": {
+    "zh": "胜利街茶馆",
+    "en": "Shengli Street Teahouse"
+   },
+   "fact": {
+    "zh": "茶馆有两副面孔：临街是修缮后新开的「醒山拾茶」（214-1 号），穿过通道，老院门楣上黑底金字的繁体牌匾写着「勝利街茶館」——这院子是胜利街 214 号民居，未定级不可移动文物、荆州市历史建筑。院里有茅草顶的竹棚舞台，黑板上写着「喝茶听戏」：快板、戏法、变脸轮番上演，晚上还有吐火；一客一茶，无限续水。灯笼上写着「戏里戏外」「胜在快活」。",
+    "en": "The teahouse has two faces: on the street, the newly opened “Xingshan Shicha” (No. 214-1); through the passage, the old courtyard’s lintel carries a black-and-gold plaque in traditional characters — “Shengli Street Teahouse”. The yard is the No. 214 residence, an ungraded immovable relic and a listed Jingzhou historic building. Inside stands a thatched bamboo stage; the blackboard reads “Tea and Theatre”: clapper tales, magic and face-changing in rotation, fire-breathing at night — one tea per guest, endless refills. The lanterns say “In the play, out of the play” and “Joy wins”."
+   },
+   "storyIn": {
+    "zh": "老号章到手。往前几步，临街先是「醒山拾茶」，穿过通道，老院里茅草顶的竹棚舞台、台上快板声——胜利街茶馆到了。",
+    "en": "The Old House seal is yours. A few steps on: “Xingshan Shicha” on the street, then through the passage to the old yard — a thatched bamboo stage and clapper tales — the Shengli Street Teahouse."
+   },
+   "npc": {
+    "name": {
+     "zh": "老掌柜",
+     "en": "The Old Keeper"
+    },
+    "portrait": "img/npc-keeper.png"
+   },
+   "inImg": "img/scene-teahouse-in.jpg",
+   "q": {
+    "zh": "陈列架上有一把白瓷提梁大茶壶，壶身上写着一个红字——找到它。",
+    "en": "A white porcelain teapot on the shelf bears one red character — find the teapot."
+   },
+   "hot": {
+    "x": 13.5,
+    "y": 62,
+    "r": 12
+   },
+   "reveal": {
+    "zh": "找到了——壶身上一个红「囍」字。这把白瓷提梁大茶壶，是茶馆架上的老物件。",
+    "en": "Found it — a red double-happiness on the white porcelain teapot, one of the old things on the shelf."
+   },
+   "miss": {
+    "zh": "不是这个，再看看陈列架。",
+    "en": "Not that — look at the display shelf again."
+   },
+   "intro": {
+    "zh": "茶馆有两副面孔：临街是修缮后新开的「醒山拾茶」（214-1 号），穿过通道，老院门楣上黑底金字的繁体牌匾写着「勝利街茶館」——这院子是胜利街 214 号民居，未定级不可移动文物、荆州市历史建筑。",
+    "en": "The teahouse has two faces: on the street, the newly opened “Xingshan Shicha” (No. 214-1); through the passage, the old courtyard’s lintel carries a black-and-gold plaque in…"
+   }
+  },
+  {
+   "id": "shudian",
+   "lat": 30.304444,
+   "lng": 112.253715,
+   "mx": 54.5,
+   "my": 14.1,
+   "photo": "img/scene-shudian-art.jpg",
+   "name": {
+    "zh": "江汉书店 · 书食集",
+    "en": "Jianghan Bookstore · SHOOSH"
+   },
+   "fact": {
+    "zh": "江汉书店开在胜利街 220 号民居里，招牌是「江汉书店 SHOOSH 书食集」。介绍牌上写着：这宅子是清代建筑，面阔三间 11.4 米、进深 51.88 米，前店后宅——它最早是沿街有名的秦家豆铺，天蒙蒙亮就挑水泡豆、推石磨做豆花；秦家的孩子在豆香里长大，后来成了心脑血管专家。如今宅子里是书香：文学书架、儿童读物区，后院摆着藤椅茶几，还有一棵种在大黑盆里的大叶树。",
+    "en": "Jianghan Bookstore — “SHOOSH, a feast of books” — lives inside the No. 220 residence. Its board reads: a Qing house, three bays wide at 11.4 m and 51.88 m deep, shop in front and home behind. It began as the famous Qin family bean shop, soaking beans and turning the stone mill for bean curd before dawn; the Qin child who grew up in that bean fragrance became a cardiovascular specialist. Today the house smells of books: literature shelves, a children’s corner, rattan chairs in the back yard — and a broad-leaf tree growing in a great black pot."
+   },
+   "storyIn": {
+    "zh": "茶香章盖上。往前安静下来：一间开进 220 号老宅的书店，后院大黑盆里种着一棵大叶树——江汉书店。",
+    "en": "The Tea seal is stamped. Ahead it grows quiet: a bookshop inside the No. 220 old house, a broad-leaf tree in a great black pot in its yard — Jianghan Bookstore."
+   },
+   "npc": {
+    "name": {
+     "zh": "书店店员",
+     "en": "The Book Clerk"
+    },
+    "portrait": "img/npc-bookclerk.png"
+   },
+   "inImg": "img/scene-beanmill-in.jpg",
+   "q": {
+    "zh": "这宅子最早是秦家豆铺，做豆花全靠一盘石磨——找到它。",
+    "en": "This house began as the Qin family bean shop; its bean curd came from one stone mill — find it."
+   },
+   "hot": {
+    "x": 38,
+    "y": 57,
+    "r": 14
+   },
+   "reveal": {
+    "zh": "找到了。秦家天蒙蒙亮就挑水泡豆、推这盘石磨做豆花，孩子就在豆香里长大。",
+    "en": "Found it. Before dawn the Qins soaked beans and turned this mill for bean curd; their child grew up in that fragrance."
+   },
+   "miss": {
+    "zh": "不在那儿，再仔细看看这间屋。",
+    "en": "Not there — look around the room again."
+   },
+   "intro": {
+    "zh": "江汉书店开在胜利街 220 号民居里，招牌是「江汉书店 SHOOSH 书食集」。",
+    "en": "Jianghan Bookstore — “SHOOSH, a feast of books” — lives inside the No. 220 residence. Its board reads: a Qing house, three bays wide at 11.4 m and 51.88 m deep, shop in front and…"
+   }
+  },
+  {
+   "id": "final",
+   "lat": 30.304249,
+   "lng": 112.253666,
+   "mx": 49.7,
+   "my": 17.7,
+   "photo": "img/scene-laojing-art.jpg",
+   "name": {
+    "zh": "老井",
+    "en": "The Old Well"
+   },
+   "fact": {
+    "zh": "老井不在街边，在胜利街 222 号民居的天井里——222 号是清代民居、荆州市历史建筑，如今和 220 号一道融入了江汉书店书食集。井口是一整块方形大石，正中凿一个深圆洞，洞里漆黑、深不见底；井旁的红牌上写着「水井（有水）」。井没有碑、没有栏，院里的介绍牌也只字未提它——它就是这条街的收尾：从九十埠走到老井，一条胜利街，半部沙市史。",
+    "en": "The old well is not by the street — it sits in the sky-well courtyard of the No. 222 residence, a Qing house and listed Jingzhou historic building, now joined with No. 220 into the Jianghan Bookstore. Its mouth is a single square slab of stone with a deep round hole cut in the middle — black inside, bottomless to the eye. A red sign beside it reads “Well (has water)”. No stele, no railing, and the house’s board never mentions it — it is simply the street’s full stop: from Jiushibu to the Old Well, one Shengli Street, half the history of Shashi."
+   },
+   "storyIn": {
+    "zh": "书香章到手，六枚埠印集齐！最后一站，走进 222 号民居的天井——那口单石凿成的老井，就在前面。",
+    "en": "The Books seal is stamped — all six Wharf Seals collected! One last stop: step into the sky-well courtyard of No. 222 — the old well, cut from a single stone, waits ahead."
+   },
+   "npc": {
+    "name": {
+     "zh": "守井人",
+     "en": "The Well-Keeper"
+    },
+    "portrait": "img/npc-wellkeeper.png"
+   },
+   "inImg": "img/scene-well-in.jpg",
+   "q": {
+    "zh": "井旁立着一块红牌，上面写着「水井（有水）」——找到它。",
+    "en": "A red sign beside the well reads “Well (has water)” — find it."
+   },
+   "hot": {
+    "x": 71.5,
+    "y": 50,
+    "r": 10
+   },
+   "reveal": {
+    "zh": "红牌上写着「水井（有水）」——井里真有水。这口井，就是这条街的收尾。",
+    "en": "The red sign reads “Well (has water)” — and the well truly has water. It is the street’s full stop."
+   },
+   "miss": {
+    "zh": "不在那儿，再仔细看看井边。",
+    "en": "Not there — look around the well again."
+   },
+   "intro": {
+    "zh": "老井不在街边，在胜利街 222 号民居的天井里——222 号是清代民居、荆州市历史建筑，如今和 220 号一道融入了江汉书店书食集。",
+    "en": "The old well is not by the street — it sits in the sky-well courtyard of the No. 222 residence, a Qing house and listed Jingzhou historic building, now joined with No. 220 into…"
+   }
+  }
+ ],
+ "storyFinal": {
+  "zh": "终印盖上了。站在老井边回头望：壁画墙、老宅、药铺旧址、老曾牛鋪、茶馆、书店——一条胜利街，半部沙市史，都在身后了。这一趟，没白来。",
+  "en": "The final seal is stamped. By the old well you look back: the mural wall, the old house, the old pharmacy, Old Zeng, the teahouse, the bookshop — one Shengli Street, half the history of Shashi, all behind you. This trip was worth it."
+ }
+}

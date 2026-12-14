@@ -1,0 +1,59 @@
+[
+  {
+    "eraId": "tp-shengli-qilinxuan-era-1869",
+    "portalId": "tp-shengli-qilinxuan",
+    "year": {
+      "kind": "exact",
+      "start": 1869,
+      "end": 1869,
+      "display": "1869",
+      "needsVerification": false,
+      "note": "原文年代文本明示「同治八年（1869）」"
+    },
+    "periodLabel": "清 · 同治八年",
+    "title": "同治八年 · 义成生药铺",
+    "description": "同治八年（1869年），嘉鱼武昌帮商人李弼恭创办义成生药铺，前店后厂，实力仅次于恒春茂。如今胜利街115号是麒麟轩——楼还是那栋楼。",
+    "coverAssetId": "ast-tg-img-libigong",
+    "sceneId": "tp-shengli-qilinxuan-era-1869-scene-main",
+    "sortOrder": 0,
+    "enabled": true
+  },
+  {
+    "eraId": "tp-shengli-liyishunzhai-era-1921",
+    "portalId": "tp-shengli-liyishunzhai",
+    "year": {
+      "kind": "exact",
+      "start": 1921,
+      "end": 1921,
+      "display": "1921",
+      "needsVerification": false,
+      "note": "原文年代文本明示「民国十年 · 1921」"
+    },
+    "periodLabel": "民国十年",
+    "title": "民国十年 · 李义顺斋铺开张",
+    "description": "1921年，李义顺斋铺在胜利街109号开张，李家三代经营斋铺。1956年，李义顺参加公私合营，老字号并入沙市食品厂。",
+    "coverAssetId": "ast-tg-img-liyishun",
+    "sceneId": "tp-shengli-liyishunzhai-era-1921-scene-main",
+    "sortOrder": 0,
+    "enabled": true
+  },
+  {
+    "eraId": "tp-shengli-yanpu218-era-kangzhan",
+    "portalId": "tp-shengli-yanpu218",
+    "year": {
+      "kind": "period",
+      "start": null,
+      "end": null,
+      "display": "抗战时期",
+      "needsVerification": true,
+      "note": "原文仅标注「抗战时期」，未给出具体年份；起止年份待考证，不臆测填充"
+    },
+    "periodLabel": "抗战时期",
+    "title": "抗战时期 · 烟铺交通站",
+    "description": "抗战时期，胜利街218号的烟铺是地下党交通联络点：挂「大鸡烟」示安全、挂「前门烟」示警。方寸铺堂，以烟为信、以铺为盾，留存着胜利街滚烫的红色记忆。",
+    "coverAssetId": "ast-tg-img-lianluoyuan",
+    "sceneId": "tp-shengli-yanpu218-era-kangzhan-scene-main",
+    "sortOrder": 0,
+    "enabled": true
+  }
+]

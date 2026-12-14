@@ -1,0 +1,1040 @@
+{
+ "meta": {
+  "source": "scenic-config.json scenic.shengli（运营后台主本，SSOT impl 副本 scenic-config-live.json）",
+  "note": "shopsMaster 为店铺业务字段主本：店名/类别/营业时间/上下架；portalContent 为街区欢迎语与口号定版文案；tgScenes 为时光门三场与店铺的挂接关系"
+ },
+ "shopsMaster": {
+  "1": {
+   "id": 1,
+   "name": "李若桃酸奶",
+   "category_id": "food",
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "",
+   "hours": "09:30–21:30",
+   "openStatus": "",
+   "sort": 0,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "2": {
+   "id": 2,
+   "name": "布叙",
+   "category_id": "shop",
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "",
+   "hours": "",
+   "openStatus": "",
+   "sort": 18,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "3": {
+   "id": 3,
+   "name": "李记水饺",
+   "category_id": "food",
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "",
+   "hours": "",
+   "openStatus": "",
+   "sort": 1,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "4": {
+   "id": 4,
+   "name": "屯一口糖水",
+   "category_id": "food",
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "",
+   "hours": "",
+   "openStatus": "",
+   "sort": 2,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "5": {
+   "id": 5,
+   "name": "沙食树下",
+   "category_id": "food",
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "",
+   "hours": "",
+   "openStatus": "",
+   "sort": 3,
+   "visible": true,
+   "iconOverride": {
+    "kind": "icon",
+    "name": "bowl"
+   },
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "6": {
+   "id": 6,
+   "name": "青山青",
+   "category_id": "food",
+   "desc": "",
+   "img": "https://static.timedoor.cn/shops/shengli/6/20261211094142-52ed67.jpg",
+   "photos": [],
+   "address": "大赛巷71号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 14,
+   "visible": true,
+   "iconOverride": {
+    "kind": "icon",
+    "name": "bowl"
+   },
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "7": {
+   "id": 7,
+   "name": "宋氏鸡汤米线",
+   "category_id": "food",
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "胜利街220-1号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 4,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "8": {
+   "id": 8,
+   "name": "御膳羊府全羊馆",
+   "category_id": "food",
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "",
+   "hours": "",
+   "openStatus": "",
+   "sort": 5,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "9": {
+   "id": 9,
+   "name": "九十埠老馄饨",
+   "category_id": "food",
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "",
+   "hours": "07:00–20:00",
+   "openStatus": "",
+   "sort": 6,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "10": {
+   "id": 10,
+   "name": "一品豆花",
+   "category_id": "food",
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "胜利街212号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 7,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "11": {
+   "id": 11,
+   "name": "王滌尘传统手工坊",
+   "category_id": "food",
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "胜利街212号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 15,
+   "visible": true,
+   "iconOverride": {
+    "kind": "icon",
+    "name": "dessert"
+   },
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "12": {
+   "id": 12,
+   "name": "醒山拾茶",
+   "category_id": "food",
+   "desc": "",
+   "img": "https://static.timedoor.cn/shops/shengli/12/20261211094304-b67bf3.png",
+   "photos": [],
+   "address": "胜利街214-1号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 16,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "13": {
+   "id": 13,
+   "name": "胜利街茶馆",
+   "category_id": "food",
+   "desc": "",
+   "img": "https://static.timedoor.cn/shops/shengli/13/20261211094542-7bc4ae.jpg",
+   "photos": [],
+   "address": "胜利街214-1号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 8,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "14": {
+   "id": 14,
+   "name": "芸香集",
+   "category_id": "culture",
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "胜利街218号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 26,
+   "visible": true,
+   "iconOverride": {
+    "kind": "icon",
+    "name": "gift"
+   },
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "15": {
+   "id": 15,
+   "name": "老曾牛铺",
+   "category_id": "food",
+   "desc": "",
+   "img": "https://static.timedoor.cn/shops/shengli/15/20261211094651-eb9677.png",
+   "photos": [],
+   "address": "胜利街220-1号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 9,
+   "visible": true,
+   "iconOverride": {
+    "kind": "icon",
+    "name": "bowl"
+   },
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "16": {
+   "id": 16,
+   "name": "沙市传统米元子",
+   "category_id": "food",
+   "desc": "",
+   "img": "https://static.timedoor.cn/shops/shengli/16/20261211094807-cbf046.png",
+   "photos": [],
+   "address": "胜利街220-1号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 10,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "17": {
+   "id": 17,
+   "name": "严记荆州老南门块子",
+   "category_id": "food",
+   "desc": "",
+   "img": "https://static.timedoor.cn/shops/shengli/17/20261211094823-7a3fbb.png",
+   "photos": [],
+   "address": "胜利街222号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 11,
+   "visible": true,
+   "iconOverride": {
+    "kind": "icon",
+    "name": "noodle"
+   },
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "18": {
+   "id": 18,
+   "name": "沙市擂茶酥",
+   "category_id": "food",
+   "desc": "",
+   "img": "https://static.timedoor.cn/shops/shengli/18/20261211094856-5bd438.png",
+   "photos": [],
+   "address": "",
+   "hours": "",
+   "openStatus": "",
+   "sort": 12,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "19": {
+   "id": 19,
+   "name": "江汉书店书食集",
+   "category_id": "culture",
+   "desc": "",
+   "img": "https://static.timedoor.cn/shops/shengli/19/20261211094909-d4abc3.jpg",
+   "photos": [],
+   "address": "胜利街222号",
+   "hours": "09:00–22:00",
+   "openStatus": "",
+   "sort": 25,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "20": {
+   "id": 20,
+   "name": "闲拾小筑",
+   "category_id": "shop",
+   "desc": "",
+   "img": "https://static.timedoor.cn/shops/shengli/20/20261211094926-b530ba.png",
+   "photos": [],
+   "address": "胜利街117号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 19,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "21": {
+   "id": 21,
+   "name": "麒麟轩",
+   "category_id": "culture",
+   "desc": "",
+   "img": "https://static.timedoor.cn/shops/shengli/21/20261211094947-3613b5.jpg",
+   "photos": [],
+   "address": "胜利街115号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 24,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "22": {
+   "id": 22,
+   "name": "时光回忆屋",
+   "category_id": "shop",
+   "desc": "",
+   "img": "https://static.timedoor.cn/shops/shengli/22/20261211094959-8e3b5c.jpg",
+   "photos": [],
+   "address": "胜利街111号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 20,
+   "visible": true,
+   "iconOverride": {
+    "kind": "icon",
+    "name": "gift"
+   },
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "23": {
+   "id": 23,
+   "name": "有味沙市明珠承礼",
+   "category_id": "culture",
+   "desc": "",
+   "img": "https://static.timedoor.cn/shops/shengli/23/20261211095013-48a841.jpg",
+   "photos": [],
+   "address": "胜利街109号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 21,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "24": {
+   "id": 24,
+   "name": "宝韵堂",
+   "category_id": "culture",
+   "desc": "",
+   "img": "https://static.timedoor.cn/shops/shengli/24/20261211095041-96da55.jpg",
+   "photos": [],
+   "address": "胜利街107号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 22,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "25": {
+   "id": 25,
+   "name": "莓烦恼",
+   "category_id": "food",
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "胜利街218号",
+   "hours": "10:00–21:00",
+   "openStatus": "",
+   "sort": 13,
+   "visible": true,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:52:11",
+   "version": 3
+  },
+  "26": {
+   "id": 26,
+   "name": "慕方庭",
+   "category_id": "culture",
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "胜利街216号",
+   "hours": "10:00–21:00",
+   "openStatus": "",
+   "sort": 17,
+   "visible": true,
+   "iconOverride": {
+    "kind": "icon",
+    "name": "camera"
+   },
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "1001": {
+   "id": 1001,
+   "name": "测试店·验收",
+   "category_id": null,
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "",
+   "hours": "",
+   "openStatus": "",
+   "sort": 10001,
+   "visible": false,
+   "iconOverride": {
+    "kind": "icon",
+    "name": "bowl"
+   },
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "1002": {
+   "id": 1002,
+   "name": "驴木匠",
+   "category_id": null,
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "胜利街113号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 10002,
+   "visible": false,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "1003": {
+   "id": 1003,
+   "name": "老南门凉虾",
+   "category_id": null,
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "",
+   "hours": "",
+   "openStatus": "",
+   "sort": 10003,
+   "visible": false,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "1004": {
+   "id": 1004,
+   "name": "沙市老邹肉圆子",
+   "category_id": null,
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "大赛巷79号",
+   "hours": "",
+   "openStatus": "",
+   "sort": 10004,
+   "visible": false,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  },
+  "1005": {
+   "id": 1005,
+   "name": "古今咖啡",
+   "category_id": null,
+   "desc": "",
+   "img": "",
+   "photos": [],
+   "address": "胜利街218号（前堂＋中堂）",
+   "hours": "",
+   "openStatus": "",
+   "sort": 10005,
+   "visible": false,
+   "iconOverride": null,
+   "updated_at": "2026-12-11 13:50:31",
+   "version": 1
+  }
+ },
+ "categories": [
+  {
+   "id": "food",
+   "name": "美食餐饮",
+   "mapIcon": "bowl",
+   "catalogIcon": "bowl",
+   "color": "#c0392b",
+   "sort": 1,
+   "defaultStyle": {}
+  },
+  {
+   "id": "shop",
+   "name": "商铺购物",
+   "mapIcon": "bag",
+   "catalogIcon": "bag",
+   "color": "#7a3b12",
+   "sort": 2,
+   "defaultStyle": {}
+  },
+  {
+   "id": "culture",
+   "name": "人文文创",
+   "mapIcon": "book",
+   "catalogIcon": "book",
+   "color": "#2e5e4e",
+   "sort": 3,
+   "defaultStyle": {}
+  },
+  {
+   "id": "service",
+   "name": "便民服务",
+   "mapIcon": "lantern",
+   "catalogIcon": "lantern",
+   "color": "#38618c",
+   "sort": 4,
+   "defaultStyle": {}
+  }
+ ],
+ "portalContent": {
+  "welcomeText": "欢迎来到胜利街，慢慢逛，老街有故事",
+  "slogan": "一条老街，半部沙市史",
+  "slogan2": "慢慢走，细细看，遇见旧时光",
+  "stampsIntro": "",
+  "pageTitles": {
+   "food": "老街美食",
+   "shop": "特色商铺",
+   "culture": "历史人文",
+   "service": "便民服务",
+   "recommend": "老街值得一游",
+   "stamps": ""
+  },
+  "catalog": [
+   {
+    "key": "s1",
+    "name": "李若桃酸奶",
+    "sub": "",
+    "img": "",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 1
+    }
+   },
+   {
+    "key": "s3",
+    "name": "李记水饺",
+    "sub": "",
+    "img": "",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 3
+    }
+   },
+   {
+    "key": "s4",
+    "name": "屯一口糖水",
+    "sub": "",
+    "img": "",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 4
+    }
+   },
+   {
+    "key": "s5",
+    "name": "沙食树下",
+    "sub": "",
+    "img": "",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 5
+    }
+   },
+   {
+    "key": "s7",
+    "name": "宋氏鸡汤米线",
+    "sub": "",
+    "img": "",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 7
+    }
+   },
+   {
+    "key": "s8",
+    "name": "御膳羊府全羊馆",
+    "sub": "",
+    "img": "",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 8
+    }
+   },
+   {
+    "key": "s9",
+    "name": "九十埠老馄饨",
+    "sub": "",
+    "img": "",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 9
+    }
+   },
+   {
+    "key": "s10",
+    "name": "一品豆花",
+    "sub": "",
+    "img": "",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 10
+    }
+   },
+   {
+    "key": "s13",
+    "name": "胜利街茶馆",
+    "sub": "",
+    "img": "https://static.timedoor.cn/shops/shengli/13/20261211094542-7bc4ae.jpg",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 13
+    }
+   },
+   {
+    "key": "s15",
+    "name": "老曾牛铺",
+    "sub": "",
+    "img": "https://static.timedoor.cn/shops/shengli/15/20261211094651-eb9677.png",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 15
+    }
+   },
+   {
+    "key": "s16",
+    "name": "沙市传统米元子",
+    "sub": "",
+    "img": "https://static.timedoor.cn/shops/shengli/16/20261211094807-cbf046.png",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 16
+    }
+   },
+   {
+    "key": "s17",
+    "name": "严记荆州老南门块子",
+    "sub": "",
+    "img": "https://static.timedoor.cn/shops/shengli/17/20261211094823-7a3fbb.png",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 17
+    }
+   },
+   {
+    "key": "s18",
+    "name": "沙市擂茶酥",
+    "sub": "",
+    "img": "https://static.timedoor.cn/shops/shengli/18/20261211094856-5bd438.png",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 18
+    }
+   },
+   {
+    "key": "s25",
+    "name": "莓烦恼",
+    "sub": "",
+    "img": "",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 25
+    }
+   },
+   {
+    "key": "s6",
+    "name": "青山青",
+    "sub": "",
+    "img": "https://static.timedoor.cn/shops/shengli/6/20261211094142-52ed67.jpg",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 6
+    }
+   },
+   {
+    "key": "s11",
+    "name": "王滌尘传统手工坊",
+    "sub": "",
+    "img": "",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 11
+    }
+   },
+   {
+    "key": "s12",
+    "name": "醒山拾茶",
+    "sub": "",
+    "img": "https://static.timedoor.cn/shops/shengli/12/20261211094304-b67bf3.png",
+    "cat": "food",
+    "target": {
+     "type": "shop",
+     "id": 12
+    }
+   },
+   {
+    "key": "s26",
+    "name": "慕方庭",
+    "sub": "",
+    "img": "",
+    "cat": "culture",
+    "target": {
+     "type": "shop",
+     "id": 26
+    }
+   },
+   {
+    "key": "s2",
+    "name": "布叙",
+    "sub": "",
+    "img": "",
+    "cat": "shop",
+    "target": {
+     "type": "shop",
+     "id": 2
+    }
+   },
+   {
+    "key": "s20",
+    "name": "闲拾小筑",
+    "sub": "",
+    "img": "https://static.timedoor.cn/shops/shengli/20/20261211094926-b530ba.png",
+    "cat": "shop",
+    "target": {
+     "type": "shop",
+     "id": 20
+    }
+   },
+   {
+    "key": "s22",
+    "name": "时光回忆屋",
+    "sub": "",
+    "img": "https://static.timedoor.cn/shops/shengli/22/20261211094959-8e3b5c.jpg",
+    "cat": "shop",
+    "target": {
+     "type": "shop",
+     "id": 22
+    }
+   },
+   {
+    "key": "s23",
+    "name": "有味沙市明珠承礼",
+    "sub": "",
+    "img": "https://static.timedoor.cn/shops/shengli/23/20261211095013-48a841.jpg",
+    "cat": "culture",
+    "target": {
+     "type": "shop",
+     "id": 23
+    }
+   },
+   {
+    "key": "s24",
+    "name": "宝韵堂",
+    "sub": "",
+    "img": "https://static.timedoor.cn/shops/shengli/24/20261211095041-96da55.jpg",
+    "cat": "culture",
+    "target": {
+     "type": "shop",
+     "id": 24
+    }
+   },
+   {
+    "key": "f-wall",
+    "name": "九十埠文化墙",
+    "sub": "",
+    "img": "https://timedoor.cn/show/scenic-content/shengli/assets/scene-start.jpg",
+    "cat": "culture",
+    "target": {
+     "type": "fac",
+     "name": "九十埠文化墙"
+    }
+   },
+   {
+    "key": "s21",
+    "name": "麒麟轩",
+    "sub": "",
+    "img": "https://static.timedoor.cn/shops/shengli/21/20261211094947-3613b5.jpg",
+    "cat": "culture",
+    "target": {
+     "type": "shop",
+     "id": 21
+    }
+   },
+   {
+    "key": "s19",
+    "name": "江汉书店书食集",
+    "sub": "",
+    "img": "https://static.timedoor.cn/shops/shengli/19/20261211094909-d4abc3.jpg",
+    "cat": "culture",
+    "target": {
+     "type": "shop",
+     "id": 19
+    }
+   },
+   {
+    "key": "s14",
+    "name": "芸香集",
+    "sub": "",
+    "img": "",
+    "cat": "culture",
+    "target": {
+     "type": "shop",
+     "id": 14
+    }
+   },
+   {
+    "key": "st-house240",
+    "name": "胜利街 119 号老宅",
+    "sub": "",
+    "img": "https://timedoor.cn/show/scenic-content/shengli/assets/scene-house240.jpg",
+    "cat": "culture",
+    "target": {
+     "type": "station",
+     "id": "house240"
+    }
+   },
+   {
+    "key": "f-qibu",
+    "name": "起埠广场·115 年大树",
+    "sub": "",
+    "img": "",
+    "cat": "culture",
+    "target": {
+     "type": "fac",
+     "name": "东出入口"
+    }
+   },
+   {
+    "key": "f-vc",
+    "name": "游客服务中心",
+    "sub": "咨询、寄存、失物招领、应急帮助",
+    "img": "",
+    "cat": "service",
+    "target": {
+     "type": "fac",
+     "name": "游客服务中心"
+    }
+   },
+   {
+    "key": "f-wc1",
+    "name": "公共卫生间（胜利广场）",
+    "sub": "胜利广场东侧，红砖小楼一层",
+    "img": "",
+    "cat": "service",
+    "target": {
+     "type": "fac",
+     "name": "公共卫生间（胜利广场）"
+    }
+   },
+   {
+    "key": "f-wc2",
+    "name": "公共卫生间（九十埠广场）",
+    "sub": "九十埠广场北侧，南出入口旁",
+    "img": "",
+    "cat": "service",
+    "target": {
+     "type": "fac",
+     "name": "公共卫生间（九十埠广场）"
+    }
+   },
+   {
+    "key": "f-pk2",
+    "name": "停车场（东南角）",
+    "sub": "大赛巷南端 · 收费停车",
+    "img": "",
+    "cat": "service",
+    "target": {
+     "type": "fac",
+     "name": "停车场（东南角）"
+    }
+   },
+   {
+    "key": "f-en-north",
+    "name": "北出入口",
+    "sub": "胜利后街 · 江汉书店旁",
+    "img": "",
+    "cat": "service",
+    "target": {
+     "type": "fac",
+     "name": "北出入口"
+    }
+   },
+   {
+    "key": "f-en-east",
+    "name": "东出入口",
+    "sub": "大赛巷中段",
+    "img": "",
+    "cat": "service",
+    "target": {
+     "type": "fac",
+     "name": "东出入口"
+    }
+   },
+   {
+    "key": "f-en-south",
+    "name": "南出入口",
+    "sub": "胜利街 · 九十埠广场正门",
+    "img": "",
+    "cat": "service",
+    "target": {
+     "type": "fac",
+     "name": "南出入口"
+    }
+   }
+  ],
+  "recommend": [
+   "s21",
+   "s19",
+   "s13",
+   "f-wall",
+   "s9",
+   "st-house240"
+  ],
+  "stamps": [
+   "start",
+   "house240",
+   "hengchunmao",
+   "laozihao",
+   "chaguan",
+   "shudian",
+   "final"
+  ],
+  "stationListOn": true,
+  "moduleOrder": [
+   "brand",
+   "guide",
+   "stamps",
+   "notice",
+   "quick",
+   "recommend",
+   "news"
+  ]
+ },
+ "tgScenes": {
+  "21": {
+   "shops": [
+    21
+   ],
+   "badgeShop": 21,
+   "zoneName": "麒麟轩",
+   "hook": "同治八年，老药铺掌柜等你来抓药看诊"
+  },
+  "23": {
+   "shops": [
+    23
+   ],
+   "badgeShop": 23,
+   "zoneName": "有味沙市明珠承礼",
+   "hook": "三代人守一块招牌的斋铺，尝块糕再走"
+  },
+  "218": {
+   "shops": [
+    14,
+    25
+   ],
+   "badgeShop": 14,
+   "zoneName": "芸香集 · 莓烦恼",
+   "hook": "抗战烟铺，看牌行事的地下联络站"
+  }
+ },
+ "keyShops": [
+  13,
+  19,
+  23
+ ]
+}
