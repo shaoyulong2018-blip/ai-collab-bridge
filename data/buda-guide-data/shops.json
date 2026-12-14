@@ -1,0 +1,246 @@
+{
+ "meta": {
+  "source": "胜利街导览正式站 index.html 内嵌 SHOPS 数组（几何部分）",
+  "source_url": "https://shengli.timedoor.cn/guide/index.html",
+  "source_md5": "2baf36b0e472966900649e82f976c1cc",
+  "fetched": "2026-12-13 (America/Los_Angeles)",
+  "coord_space": "导览底图千分比坐标（x,y ∈ 0..1000，相对原图艺术区）",
+  "note": "gcj02_* 为 GEO_CAL 仿射逆投影估算值、非逐店实测 GPS；4 家标定锚点店的绘制点由其实测站位 GPS 拟合（见 geo-calibration.md）。店名等业务字段主本在 scenic-config.json 的 shopsMaster，运行时覆盖，本表店名与主本一致（2026-12-13 抓取时点）。"
+ },
+ "shops": [
+  {
+   "id": 1,
+   "name": "李若桃酸奶",
+   "map_x_permille": 789,
+   "map_y_permille": 354,
+   "gcj02_lat_inverse_projection": 30.305078,
+   "gcj02_lng_inverse_projection": 112.254286,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 2,
+   "name": "布叙",
+   "map_x_permille": 736,
+   "map_y_permille": 372,
+   "gcj02_lat_inverse_projection": 30.304969,
+   "gcj02_lng_inverse_projection": 112.254223,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 3,
+   "name": "李记水饺",
+   "map_x_permille": 710,
+   "map_y_permille": 333,
+   "gcj02_lat_inverse_projection": 30.304886,
+   "gcj02_lng_inverse_projection": 112.254134,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 4,
+   "name": "屯一口糖水",
+   "map_x_permille": 693,
+   "map_y_permille": 326,
+   "gcj02_lat_inverse_projection": 30.304843,
+   "gcj02_lng_inverse_projection": 112.254098,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 5,
+   "name": "沙食树下",
+   "map_x_permille": 633,
+   "map_y_permille": 252,
+   "gcj02_lat_inverse_projection": 30.304661,
+   "gcj02_lng_inverse_projection": 112.253912,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 6,
+   "name": "青山青",
+   "map_x_permille": 714,
+   "map_y_permille": 520,
+   "gcj02_lat_inverse_projection": 30.305011,
+   "gcj02_lng_inverse_projection": 112.254368,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 7,
+   "name": "宋氏鸡汤米线",
+   "map_x_permille": 652,
+   "map_y_permille": 627,
+   "gcj02_lat_inverse_projection": 30.304937,
+   "gcj02_lng_inverse_projection": 112.254399,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 8,
+   "name": "御膳羊府全羊馆",
+   "map_x_permille": 607,
+   "map_y_permille": 673,
+   "gcj02_lat_inverse_projection": 30.304864,
+   "gcj02_lng_inverse_projection": 112.254382,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 9,
+   "name": "九十埠老馄饨",
+   "map_x_permille": 455,
+   "map_y_permille": 668,
+   "gcj02_lat_inverse_projection": 30.304516,
+   "gcj02_lng_inverse_projection": 112.254133,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 10,
+   "name": "一品豆花",
+   "map_x_permille": 438,
+   "map_y_permille": 644,
+   "gcj02_lat_inverse_projection": 30.304462,
+   "gcj02_lng_inverse_projection": 112.254077,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 11,
+   "name": "传统手工坊",
+   "map_x_permille": 430,
+   "map_y_permille": 619,
+   "gcj02_lat_inverse_projection": 30.304429,
+   "gcj02_lng_inverse_projection": 112.254034,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 12,
+   "name": "醒山拾茶",
+   "map_x_permille": 396,
+   "map_y_permille": 584,
+   "gcj02_lat_inverse_projection": 30.30433,
+   "gcj02_lng_inverse_projection": 112.253937,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 13,
+   "name": "胜利街老茶馆",
+   "map_x_permille": 544,
+   "map_y_permille": 454,
+   "gcj02_lat_inverse_projection": 30.304585,
+   "gcj02_lng_inverse_projection": 112.254015,
+   "is_geo_calibration_anchor": true
+  },
+  {
+   "id": 14,
+   "name": "芸香集",
+   "map_x_permille": 330,
+   "map_y_permille": 554,
+   "gcj02_lat_inverse_projection": 30.304161,
+   "gcj02_lng_inverse_projection": 112.253795,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 15,
+   "name": "老曾牛腩",
+   "map_x_permille": 273,
+   "map_y_permille": 481,
+   "gcj02_lat_inverse_projection": 30.303987,
+   "gcj02_lng_inverse_projection": 112.253615,
+   "is_geo_calibration_anchor": true
+  },
+  {
+   "id": 16,
+   "name": "沙市传统米元子",
+   "map_x_permille": 244,
+   "map_y_permille": 448,
+   "gcj02_lat_inverse_projection": 30.3039,
+   "gcj02_lng_inverse_projection": 112.253528,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 17,
+   "name": "严记老南门块子",
+   "map_x_permille": 225,
+   "map_y_permille": 428,
+   "gcj02_lat_inverse_projection": 30.303845,
+   "gcj02_lng_inverse_projection": 112.253473,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 18,
+   "name": "沙市擂茶酥",
+   "map_x_permille": 499,
+   "map_y_permille": 324,
+   "gcj02_lat_inverse_projection": 30.304402,
+   "gcj02_lng_inverse_projection": 112.253785,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 19,
+   "name": "江汉书店书食集",
+   "map_x_permille": 553,
+   "map_y_permille": 195,
+   "gcj02_lat_inverse_projection": 30.304444,
+   "gcj02_lng_inverse_projection": 112.253715,
+   "is_geo_calibration_anchor": true
+  },
+  {
+   "id": 20,
+   "name": "闲拾小筑",
+   "map_x_permille": 295,
+   "map_y_permille": 539,
+   "gcj02_lat_inverse_projection": 30.304073,
+   "gcj02_lng_inverse_projection": 112.25372,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 21,
+   "name": "麒麟轩",
+   "map_x_permille": 251,
+   "map_y_permille": 515,
+   "gcj02_lat_inverse_projection": 30.303958,
+   "gcj02_lng_inverse_projection": 112.253621,
+   "is_geo_calibration_anchor": true
+  },
+  {
+   "id": 22,
+   "name": "时光回忆屋",
+   "map_x_permille": 212,
+   "map_y_permille": 449,
+   "gcj02_lat_inverse_projection": 30.303828,
+   "gcj02_lng_inverse_projection": 112.253478,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 23,
+   "name": "有味沙市明珠承礼",
+   "map_x_permille": 168,
+   "map_y_permille": 412,
+   "gcj02_lat_inverse_projection": 30.303705,
+   "gcj02_lng_inverse_projection": 112.253363,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 24,
+   "name": "宝韵堂",
+   "map_x_permille": 136,
+   "map_y_permille": 400,
+   "gcj02_lat_inverse_projection": 30.303625,
+   "gcj02_lng_inverse_projection": 112.253297,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 25,
+   "name": "莓烦恼",
+   "map_x_permille": 311,
+   "map_y_permille": 543,
+   "gcj02_lat_inverse_projection": 30.304111,
+   "gcj02_lng_inverse_projection": 112.253751,
+   "is_geo_calibration_anchor": false
+  },
+  {
+   "id": 26,
+   "name": "慕方庭",
+   "map_x_permille": 566,
+   "map_y_permille": 321,
+   "gcj02_lat_inverse_projection": 30.304552,
+   "gcj02_lng_inverse_projection": 112.253889,
+   "is_geo_calibration_anchor": false
+  }
+ ]
+}

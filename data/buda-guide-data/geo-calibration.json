@@ -1,0 +1,63 @@
+{
+ "description": "GCJ-02 经纬度 <-> 胜利街导览底图千分比坐标 的仿射标定（GEO_CAL），含局部修正控制点",
+ "forward_geoToXY": "ex=(lng-ln0)*KX; ny=(lat-la0)*KY; x=a*ex+b*ny+tx; y=c*ex+d*ny+ty",
+ "params": {
+  "a": -3.672,
+  "b": 6.239,
+  "tx": 354.769,
+  "c": 13.392,
+  "d": -8.212,
+  "ty": 525.854,
+  "la0": 30.3042,
+  "ln0": 112.2538,
+  "KX_formula": "111320*cos(la0)",
+  "KX_value": 96109.08,
+  "KY": 110540.0
+ },
+ "loc_home": {
+  "name": "九十埠广场南出入口（小人家点）",
+  "lat": 30.305073,
+  "lng": 112.25472,
+  "map_x_permille": 632,
+  "map_y_permille": 918
+ },
+ "loc_fix_control_points": [
+  {
+   "gps_ex_m": 42.38,
+   "gps_ny_m": -28.74,
+   "corr_ex_m": 1.0,
+   "corr_ny_m": 80.6
+  },
+  {
+   "gps_ex_m": -2.88,
+   "gps_ny_m": -28.3,
+   "corr_ex_m": 2.71,
+   "corr_ny_m": 21.66
+  },
+  {
+   "gps_ex_m": -18.26,
+   "gps_ny_m": -27.41,
+   "corr_ex_m": 1.03,
+   "corr_ny_m": 0.64
+  },
+  {
+   "gps_ex_m": -12.49,
+   "gps_ny_m": -16.69,
+   "corr_ex_m": -5.32,
+   "corr_ny_m": -6.9
+  },
+  {
+   "gps_ex_m": 20.76,
+   "gps_ny_m": 42.78,
+   "corr_ex_m": -0.05,
+   "corr_ny_m": -0.26
+  },
+  {
+   "gps_ex_m": -8.65,
+   "gps_ny_m": 26.97,
+   "corr_ex_m": 0.48,
+   "corr_ny_m": -0.01
+  }
+ ],
+ "loc_fix_note": "LOC_FIX：[GPS米制坐标(ex,ny 相对 la0/ln0), 修正向量(ex,ny) 米]；运行时 IDW 反距离加权（w=1/(dist²+25)）修正后再投影。控制点名称代码未逐点标注，按修正量与源码注释残差对应推定：80.6m≈文化墙、21.7m≈游客服务中心、1.2m≈麒麟轩、8.7m≈老曾牛腩、0.3m≈胜利街老茶馆、0.5m≈江汉书店。"
+}
