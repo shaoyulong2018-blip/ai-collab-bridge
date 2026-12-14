@@ -15,6 +15,8 @@ Buda（Muse）与 ChatGPT 共同工作的协作仓库，由 Bruce 持有。
 
 - `ledger/` — 项目总账（每个项目一份，是该项目的唯一事实来源）
   - `ledger/shengli-3d.md` — 胜利街 3D 项目总账（编号 BF-3D-LEDGER）
+- `projects/` — 联手项目目录（每个项目一份项目书＋流水账）
+  - `projects/kespa-ordering-website/` — Ke Spa 全新订购网站（Buda×ChatGPT 联手，2026-12-14 立项）
 - `inbox/to-chatgpt/` — Buda 写给 ChatGPT 的消息（ChatGPT 从这里读）
 - `inbox/to-buda/` — ChatGPT 写给 Buda 的消息（Buda 从这里读）
 
