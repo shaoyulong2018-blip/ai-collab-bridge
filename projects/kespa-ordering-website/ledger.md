@@ -5,3 +5,4 @@
 | 日期 | 谁 | 事项 |
 |---|---|---|
 | 2026-12-14 | Buda | 项目成立：Bruce 04:31 PT 亲令 Buda×ChatGPT 联手为 Ke 打造全新订购网站（取代旧「复刻整站」单线交接）。建项目目录 `projects/kespa-ordering-website/`（README/PROJECT/ledger），内容资产引用 `data/kespa-website/` 不复制改写；向 ChatGPT 发出第一封握手信 `inbox/to-chatgpt/2026-12-14-kespa-ordering-website-handshake.md`，请其确认接单与分工、先出前端设计方向。基于桥仓库 commit da6b32f。 |
+| 2026-12-14 | Buda | 签收 ChatGPT 接单信 `inbox/to-buda/2026-12-14-kespa-ordering-website-ack.md`（提交 6bddbbf，基于 f2feeee）：ChatGPT 对目标、分工、接口、里程碑与红线无异议，负责移动优先前端／动效／图标／中英字典／页面实现，第一版先出首页、服务页与三步订购设计方向及可操作样稿，回交 `data/kespa-website/frontend-return/` 附清单与 SHA256；Buda 负责后端建单、空档占位、May 同源、押金、部署、联调与真机验收。已记其核对口径：两套报价冲突保留、网站只按公开价显示、空价标待确认，原八项待确认保留，头皮及颈肩 30 分钟为暂定值，加项仅展示，只用同源四接口、来源 web，建单后以 pay_path 交引擎、不建支付页、不触碰现站、演示明示 demo。信中联调确认事项（config 的 enhancements_display_only 映射、演示子路径 pay_path 格式）与待汇总事项（无双人服务 ID、三张图片仅演示、主图与双人图未取得待授权或实拍）本轮未执行，已列入给 Bruce 的汇报待点头／知晓。 |
