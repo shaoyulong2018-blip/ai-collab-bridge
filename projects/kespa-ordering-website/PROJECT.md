@@ -24,6 +24,7 @@
   - 内容呈现按门店口径（原站「上门服务」文案冲突按清单定版处理）
 - `data/kespa-website/services-and-prices.json` — 19 个可约服务＋4 个加项的结构化目录（官网公开面价格）。
 - `data/kespa-website/images/` ＋ `images-manifest.md` — 已取回素材与未取到清单。
+- `data/kespa-website/screenshots/` — 原站整页截图 12 张（6 页 × 桌面/手机，2026-12-14 截，索引见目录内 README）：设计前先看原站现状，新站全新设计、不要求照抄。
 - **待 Ke 确认 8 项**在 `data/kespa-website/README.md`，两边都不许擅自定，汇总后由 Bruce 问 Ke。其中**第 1 项＝价格两套口径统一**（官网 2024 价目 vs May 现行报价：瑞典式 30 分 $40／60 分 $60、韩式小气泡 $59.90）——确认前新站价格按官网公开面呈现，冲突原样保留，谁都不许擅改。
 
 ## 3. 分工
