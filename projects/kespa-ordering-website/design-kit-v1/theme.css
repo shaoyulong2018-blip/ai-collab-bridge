@@ -1,0 +1,49 @@
+/* Generated from theme.json by build.py. Do not edit. */
+@font-face{font-family:"BF-ke-spa-v1-1-0-0-title";src:url("assets/display.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"BF-ke-spa-v1-1-0-0-body";src:url("assets/sans.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"BF-ke-spa-v1-1-0-0-body";src:url("assets/bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"BF-ke-spa-v1-1-0-0-navigation";src:url("assets/cabin.woff") format("woff");font-weight:400;font-display:swap}
+[data-bf-ui="v1"][data-bf-brand="ke-spa-v1"] {
+  --bf-page: #FFFAF2;
+  --bf-surface: #FFFEFA;
+  --bf-ink: #332B20;
+  --bf-muted: #655C50;
+  --bf-line: #E5DAC7;
+  --bf-mast-line: #A67E3730;
+  --bf-accent: #8C5C24;
+  --bf-rule: #B9853F;
+  --bf-link: #615E33;
+  --bf-action: #FEDEA9;
+  --bf-on-action: #1D1B19;
+  --bf-action-border: #BB87453B;
+  --bf-hover: #FFEBCD;
+  --bf-on-hover: #211B11;
+  --bf-hover-border: #AF8241;
+  --bf-hover-shadow: #77551A1A;
+  --bf-disabled: #F2E7D7;
+  --bf-on-disabled: #6C5C43;
+  --bf-focus: #B37933;
+  --bf-banner: #FCF2DF;
+  --bf-on-banner: #62461F;
+  --bf-banner-line: #AF8B4A17;
+  --bf-notice: #FAF0E5;
+  --bf-on-notice: #812F1E;
+  --bf-radius-card: 22px;
+  --bf-radius-compact: 16px;
+  --bf-radius-action: 7px;
+  --bf-radius-notice: 10px;
+  --bf-font-title: "BF-ke-spa-v1-1-0-0-title","Songti SC",STSong,"Noto Serif CJK SC",Georgia,serif;
+  --bf-font-body: "BF-ke-spa-v1-1-0-0-body","PingFang SC","Microsoft YaHei",sans-serif;
+  --bf-font-navigation: "BF-ke-spa-v1-1-0-0-navigation","PingFang SC","Microsoft YaHei",sans-serif;
+  --bf-logo-width: 148px;
+  --bf-logo-inset: -23px;
+}
+@media (max-width:965px) {
+  [data-bf-ui="v1"][data-bf-brand="ke-spa-v1"] { --bf-logo-width: 134px; --bf-logo-inset: -12px; }
+}
+@media (max-width:740px) {
+  [data-bf-ui="v1"][data-bf-brand="ke-spa-v1"] { --bf-logo-width: 113px; --bf-logo-inset: -12px; }
+}
+@media (max-width:380px) {
+  [data-bf-ui="v1"][data-bf-brand="ke-spa-v1"] { --bf-logo-width: 102px; --bf-logo-inset: -12px; }
+}

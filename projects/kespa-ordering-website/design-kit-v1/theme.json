@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "brand": "ke-spa-v1",
+  "version": "1.0.0",
+  "logo": {
+    "file": "ke-logo.png",
+    "width": 900,
+    "height": 600,
+    "alt": "KE Beauty Spa",
+    "sha256": "63359390a3d9d3c1f5597570654fd7cd13328dd022b30fded9f280d6b094db4a",
+    "widths": [148,134,113,102],
+    "insets": [-23,-12,-12,-12]
+  },
+  "type": {
+    "title": ["display.woff", "cormorant-OFL.txt"],
+    "body": ["sans.woff", "dm-sans-OFL.txt"],
+    "strong": ["bold.woff", "dm-sans-OFL.txt"],
+    "navigation": ["cabin.woff", "cabin-OFL.txt"]
+  },
+  "color": {
+    "page": "#FFFAF2", "surface": "#FFFEFA",
+    "ink": "#332B20", "muted": "#655C50",
+    "line": "#E5DAC7", "mast-line": "#A67E3730",
+    "accent": "#8C5C24", "rule": "#B9853F", "link": "#615E33",
+    "action": "#FEDEA9", "on-action": "#1D1B19", "action-border": "#BB87453B",
+    "hover": "#FFEBCD", "on-hover": "#211B11", "hover-border": "#AF8241", "hover-shadow": "#77551A1A",
+    "disabled": "#F2E7D7", "on-disabled": "#6C5C43", "focus": "#B37933",
+    "banner": "#FCF2DF", "on-banner": "#62461F", "banner-line": "#AF8B4A17",
+    "notice": "#FAF0E5", "on-notice": "#812F1E"
+  },
+  "radius": {"card": 22, "compact": 16, "action": 7, "notice": 10}
+}
