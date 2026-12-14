@@ -1,0 +1,257 @@
+{
+ "_about": "Ke Spa & Juju Massage bookable services for the new website. Prices = the shop's PUBLIC website price list (Price List 03202024 PDF hosted on her GoDaddy site), per Bruce's ruling for this handover. price_cents=null means the public price list has no price for that item - display 'Price to be confirmed', do NOT invent a price.",
+ "_price_conflict": "May's phone quotes differ (Swedish 30min $40 / 60min $60, Korean Bubble Facial $59.90). Final unified pricing is pending Ke's confirmation; the website presents the public website prices below.",
+ "_deposit": "deposit_cents is a $20 flat PLACEHOLDER for demo. Final deposit amounts per service are pending Ke's confirmation.",
+ "business_name": "Ke Spa & Juju Massage",
+ "hours": {
+  "close": "20:00",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "earliest": "09:30",
+  "open": "10:00"
+ },
+ "hold_minutes": 30,
+ "slot_step_min": 30,
+ "services": [
+  {
+   "id": "swedish-60",
+   "category": "Massage Therapy",
+   "name": "Swedish Massage · 60 min",
+   "name_zh": "瑞典式按摩 · 60 分钟",
+   "duration_min": 60,
+   "price_cents": 8000,
+   "deposit_cents": 2000,
+   "desc": "Light to medium pressure that melts away stress and promotes deep relaxation.",
+   "desc_zh": "轻到中力度，舒缓压力，深度放松。"
+  },
+  {
+   "id": "swedish-90",
+   "category": "Massage Therapy",
+   "name": "Swedish Massage · 90 min",
+   "name_zh": "瑞典式按摩 · 90 分钟",
+   "duration_min": 90,
+   "price_cents": 12000,
+   "deposit_cents": 2000,
+   "desc": "A longer Swedish session for full-body renewal.",
+   "desc_zh": "更充裕的瑞典式全身焕新护理。"
+  },
+  {
+   "id": "swedish-120",
+   "category": "Massage Therapy",
+   "name": "Swedish Massage · 120 min",
+   "name_zh": "瑞典式按摩 · 120 分钟",
+   "duration_min": 120,
+   "price_cents": 16000,
+   "deposit_cents": 2000,
+   "desc": "The complete Swedish experience — unhurried, head to toe.",
+   "desc_zh": "完整的瑞典式体验，从头到脚不慌不忙。"
+  },
+  {
+   "id": "deep-tissue-60",
+   "category": "Massage Therapy",
+   "name": "Deep Tissue Massage · 60 min",
+   "name_zh": "深层组织按摩 · 60 分钟",
+   "duration_min": 60,
+   "price_cents": 8500,
+   "deposit_cents": 2000,
+   "desc": "Firm, focused pressure for chronic tension, knots and tight muscles.",
+   "desc_zh": "强而专注的力度，针对长期紧张、结节与僵硬。"
+  },
+  {
+   "id": "deep-tissue-90",
+   "category": "Massage Therapy",
+   "name": "Deep Tissue Massage · 90 min",
+   "name_zh": "深层组织按摩 · 90 分钟",
+   "duration_min": 90,
+   "price_cents": 12500,
+   "deposit_cents": 2000,
+   "desc": "Extended deep tissue work for stubborn problem areas.",
+   "desc_zh": "更长时间的深层护理，专攻顽固部位。"
+  },
+  {
+   "id": "deep-tissue-120",
+   "category": "Massage Therapy",
+   "name": "Deep Tissue Massage · 120 min",
+   "name_zh": "深层组织按摩 · 120 分钟",
+   "duration_min": 120,
+   "price_cents": 16500,
+   "deposit_cents": 2000,
+   "desc": "Full deep tissue restoration, top to bottom.",
+   "desc_zh": "全身深层修复，彻底放松。"
+  },
+  {
+   "id": "chinese-60",
+   "category": "Massage Therapy",
+   "name": "Chinese Massage · 60 min",
+   "name_zh": "中式按摩 · 60 分钟",
+   "duration_min": 60,
+   "price_cents": 9000,
+   "deposit_cents": 2000,
+   "desc": "Traditional Chinese techniques that restore flow and ease stiffness.",
+   "desc_zh": "传统中式手法，疏通经络，缓解僵硬。"
+  },
+  {
+   "id": "chinese-90",
+   "category": "Massage Therapy",
+   "name": "Chinese Massage · 90 min",
+   "name_zh": "中式按摩 · 90 分钟",
+   "duration_min": 90,
+   "price_cents": 13000,
+   "deposit_cents": 2000,
+   "desc": "A longer Chinese massage session for deeper relief.",
+   "desc_zh": "更长时间的中式按摩，深层舒缓。"
+  },
+  {
+   "id": "chinese-120",
+   "category": "Massage Therapy",
+   "name": "Chinese Massage · 120 min",
+   "name_zh": "中式按摩 · 120 分钟",
+   "duration_min": 120,
+   "price_cents": 17000,
+   "deposit_cents": 2000,
+   "desc": "The full Chinese massage ritual, unhurried and thorough.",
+   "desc_zh": "完整的中式按摩，细致周到，放松到底。"
+  },
+  {
+   "id": "trigger-point-60",
+   "category": "Massage Therapy",
+   "name": "Trigger Point Therapy · 60 min",
+   "name_zh": "触发点理疗 · 60 分钟",
+   "duration_min": 60,
+   "price_cents": 10800,
+   "deposit_cents": 2000,
+   "desc": "Precise pressure on trigger points to release referred pain.",
+   "desc_zh": "精准按压触发点，释放牵涉痛。"
+  },
+  {
+   "id": "trigger-point-90",
+   "category": "Massage Therapy",
+   "name": "Trigger Point Therapy · 90 min",
+   "name_zh": "触发点理疗 · 90 分钟",
+   "duration_min": 90,
+   "price_cents": 16000,
+   "deposit_cents": 2000,
+   "desc": "Extended trigger point work for chronic pain patterns.",
+   "desc_zh": "更长时间的触发点护理，针对慢性疼痛。"
+  },
+  {
+   "id": "trigger-point-120",
+   "category": "Massage Therapy",
+   "name": "Trigger Point Therapy · 120 min",
+   "name_zh": "触发点理疗 · 120 分钟",
+   "duration_min": 120,
+   "price_cents": 21000,
+   "deposit_cents": 2000,
+   "desc": "Comprehensive trigger point therapy for the whole body.",
+   "desc_zh": "全身触发点综合理疗。"
+  },
+  {
+   "id": "hot-stone-60",
+   "category": "Massage Therapy",
+   "name": "Hot Stone Massage · 60 min",
+   "name_zh": "热石按摩 · 60 分钟",
+   "duration_min": 60,
+   "price_cents": null,
+   "deposit_cents": 2000,
+   "desc": "Warm stones melt away stress and stiffness.",
+   "desc_zh": "温热石头舒缓压力与僵硬。"
+  },
+  {
+   "id": "prenatal-60",
+   "category": "Prenatal Care",
+   "name": "Prenatal Massage · 60 min",
+   "name_zh": "孕妇按摩 · 60 分钟",
+   "duration_min": 60,
+   "price_cents": 12800,
+   "deposit_cents": 2000,
+   "desc": "Gentle, safe relief designed to soothe and support expecting mothers.",
+   "desc_zh": "温和安全，专为准妈妈舒缓身心。"
+  },
+  {
+   "id": "prenatal-90",
+   "category": "Prenatal Care",
+   "name": "Prenatal Massage · 90 min",
+   "name_zh": "孕妇按摩 · 90 分钟",
+   "duration_min": 90,
+   "price_cents": 18500,
+   "deposit_cents": 2000,
+   "desc": "A longer prenatal session for deeper comfort.",
+   "desc_zh": "更长时间的孕妇护理，更深层舒适。"
+  },
+  {
+   "id": "prenatal-120",
+   "category": "Prenatal Care",
+   "name": "Prenatal Massage · 120 min",
+   "name_zh": "孕妇按摩 · 120 分钟",
+   "duration_min": 120,
+   "price_cents": 25000,
+   "deposit_cents": 2000,
+   "desc": "The complete prenatal pampering experience.",
+   "desc_zh": "完整的孕妇呵护体验。"
+  },
+  {
+   "id": "korean-bubble",
+   "category": "Facial & Specialty",
+   "name": "Korean Bubble Facial",
+   "name_zh": "韩式小气泡面部护理",
+   "duration_min": 60,
+   "price_cents": null,
+   "deposit_cents": 2000,
+   "desc": "Deep-cleansing oxygen bubble facial for a fresh, bright glow.",
+   "desc_zh": "深层清洁氧气泡泡面部护理，焕亮肌肤。"
+  },
+  {
+   "id": "scalp-30",
+   "category": "Facial & Specialty",
+   "name": "Head & Scalp Treatment",
+   "name_zh": "头部头皮护理",
+   "duration_min": 30,
+   "price_cents": 3500,
+   "deposit_cents": 2000,
+   "desc": "A focused head and scalp treatment that clears the mind.",
+   "desc_zh": "专注头部与头皮的护理，醒神放松。"
+  },
+  {
+   "id": "neck-shoulder-30",
+   "category": "Facial & Specialty",
+   "name": "Neck & Shoulder Relief",
+   "name_zh": "颈肩舒缓护理",
+   "duration_min": 30,
+   "price_cents": 3500,
+   "deposit_cents": 2000,
+   "desc": "Targeted relief for the neck and shoulders — perfect for desk strain.",
+   "desc_zh": "针对颈肩的舒缓护理，适合久坐疲劳。"
+  }
+ ],
+ "enhancements_display_only": [
+  {
+   "name": "CBD Oil",
+   "name_zh": "CBD 精油",
+   "price_cents": 2500
+  },
+  {
+   "name": "Fire Cupping",
+   "name_zh": "火罐",
+   "price_cents": 2500
+  },
+  {
+   "name": "Hot Stones",
+   "name_zh": "热石",
+   "price_cents": 2000
+  },
+  {
+   "name": "Negative Pressure Therapy",
+   "name_zh": "负压理疗",
+   "price_cents": 3500
+  }
+ ],
+ "_enhancements_note": "Add-ons from the same public price list. Display only in v1 (not bookable in the engine yet).",
+ "_duration_assumption": "Head & Scalp / Neck & Shoulder are flat $35 on the price list with no duration printed; 30 min assumed, pending Ke confirmation."
+}
