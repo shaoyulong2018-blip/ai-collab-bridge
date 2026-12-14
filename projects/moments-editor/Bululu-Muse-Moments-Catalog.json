@@ -1,0 +1,117 @@
+{
+  "format": "bululu.content.delivery.v1",
+  "mode": "draft_only",
+  "version": "1.0.0",
+  "auto_enable": false,
+  "live_effects": false,
+  "for_muse": [
+    "在隔离空间注册独立的内容类型，按 id + version + 摘要查重，异内容同版拒绝。",
+    "仅允许手动安装，作者授权并配置后启用。正文由平台私有模型网关按 editor.zh.md 处理，视频可选。",
+    "任何情况下不允许本技能自行发布。任务创建、采用和复制都不代表外部发表。"
+  ],
+  "skills": [
+    {
+      "id": "bf.content.moments-editor",
+      "version": "1.0.0",
+      "kind": "content.editor.v1",
+      "name": "朋友圈数字编辑",
+      "group": "内容运营",
+      "required": false,
+      "execution": "workflow",
+      "trigger_any": [
+        "owner_request",
+        "schedule_due",
+        "copy_checked",
+        "cut_checked",
+        "owner_decision"
+      ],
+      "priority": 50,
+      "depends_on": [],
+      "needs_capabilities": [
+        "scoped_storage",
+        "owner_consent",
+        "schedule",
+        "text_generation",
+        "human_review"
+      ],
+      "optional_capabilities": [
+        "private_media",
+        "video_edit",
+        "review_reminder",
+        "wecom_moments_task"
+      ],
+      "inputs": [
+        "authorized_samples",
+        "verified_events",
+        "author_preferences",
+        "private_asset_refs"
+      ],
+      "tool_permissions": [
+        "scoped_sample.read",
+        "scoped_profile.write",
+        "scoped_draft.write",
+        "scoped_review.read"
+      ],
+      "auto_enable": false,
+      "live_effects": false,
+      "instruction_zh": "本人授权后学习同类样本、当天排列与配图作用。先选题再写，一次一稿。常规使用和商品说明分开。生活类保持独立，收入类须有本人核实的当次事件。",
+      "avoid_zh": "不抓个人朋友圈，不编造体验、收入、功效，不跨作者，不自动发布。",
+      "fallback_zh": "没有合适事实则保留空档。缺成片不展示为已完成。",
+      "example": {
+        "caller_or_scene_zh": "花店换了三条丝带，最后又选了第一条。",
+        "reply_zh": "换了三条丝带\n还是第一条顺眼"
+      },
+      "acceptance_zh": "同一版本分别安装，授权、档案、排期互不影响。仅同一作者同一版的核准稿可备稿。",
+      "output": "owner_review_packet",
+      "config_keys": [
+        "timezone",
+        "weekdays",
+        "slots",
+        "channel",
+        "audience_ref",
+        "avoid",
+        "preferences"
+      ],
+      "contract": {
+        "method": "POST",
+        "path": "/v1/skills/bf.content.moments-editor/invoke",
+        "request_schema": "Invocation",
+        "schema_source": "contracts.py",
+        "writer_prompt": "editor.zh.md",
+        "actions": {
+          "manage": [
+            "install",
+            "disable",
+            "uninstall"
+          ],
+          "owner": [
+            "configure",
+            "enable",
+            "revoke",
+            "learn",
+            "profile",
+            "view",
+            "review",
+            "record"
+          ],
+          "planner": [
+            "due",
+            "plan"
+          ],
+          "writer": [
+            "copy"
+          ],
+          "editor": [
+            "cut"
+          ]
+        },
+        "categories": {
+          "life": "生活日常",
+          "use": "亲自使用",
+          "intro": "产品介绍",
+          "result": "成果分享"
+        }
+      }
+    }
+  ]
+}
