@@ -1,0 +1,89 @@
+{
+  "format": "bululu.moments.reference-adapter.v1",
+  "for_skill": "bf.content.moments-editor",
+  "for_skill_version": "1.0.0",
+  "installable": false,
+  "live_effects": false,
+  "employee_role": "private_assistant",
+  "scope": [
+    "tenant_id",
+    "store_id",
+    "agent_id",
+    "user_id",
+    "installation_id"
+  ],
+  "use_existing_modules": [
+    "report",
+    "training",
+    "settings",
+    "history",
+    "skill_market"
+  ],
+  "host_actions": {
+    "set_schedule": [
+      "configure"
+    ],
+    "draft_copy": [
+      "plan",
+      "copy",
+      "hold"
+    ],
+    "submit_edit_order": [
+      "enqueue_once"
+    ],
+    "edit_status": [
+      "cut",
+      "hold"
+    ],
+    "deliver_draft": [
+      "view",
+      "review"
+    ]
+  },
+  "report_extension": {
+    "section": "moments",
+    "read": "daily",
+    "visibility": "owner_only",
+    "default_time": "first_reminder",
+    "cadence": "daily_local",
+    "on_no_event": "report_only",
+    "external_effects": false
+  },
+  "reference_grants": {
+    "owner": [
+      "configure",
+      "enable",
+      "revoke",
+      "learn",
+      "profile",
+      "daily",
+      "view",
+      "review",
+      "record"
+    ],
+    "manage": [
+      "install",
+      "disable",
+      "uninstall"
+    ],
+    "planner": [
+      "due",
+      "plan"
+    ],
+    "writer": [
+      "copy",
+      "hold"
+    ],
+    "editor": [
+      "cut"
+    ]
+  },
+  "scripts": {
+    "writer": "editor.zh.md",
+    "extractor": "classify.zh.md",
+    "workflow": "employee.py",
+    "demo": "example.py",
+    "request_schema": "contracts.py"
+  },
+  "draft_only": true
+}

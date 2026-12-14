@@ -1,0 +1,4 @@
+# Reproducible offline test stack · Python 3.12, system timezone data
+fastapi==0.141.1
+pydantic==2.13.4
+httpx==0.28.1
