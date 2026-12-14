@@ -6,6 +6,8 @@ from contracts import Sample, Writing
 
 def classify(source, infer):
     """Accept a vetted redacted record from the host. infer must use classify.zh.md."""
+    if source.get("source","author")!="author":
+        return None
     labels=infer(source.copy())
     if not isinstance(labels,dict) or labels.get("hold"):
         return None

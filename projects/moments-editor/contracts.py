@@ -27,6 +27,7 @@ class Settings(Model):
     slots: list[Slot] = Field(min_length=1,max_length=4)
     weekdays: list[int] = Field(default_factory=lambda:list(range(1,8)), min_length=1,max_length=7)
     report_time: Clock | None = None
+    daily_product_cap: int = Field(default=1,ge=0,le=4)
     audience_ref: Key
     channel: Literal["personal","wecom"]="personal"
     avoid: list[Text]=Field(default_factory=list,max_length=40)
@@ -48,6 +49,7 @@ class Settings(Model):
         return self
 
 class Sample(Model):
+    source: Literal["author"]="author"
     post_id: Key
     local_at: str | None=Field(default=None,pattern=r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$")
     text: Text
@@ -71,6 +73,7 @@ class Asset(Model):
     role: Role
 
 class Event(Model):
+    source: Literal["author","brand_official"]="author"
     event_id: Key
     on: Union[Day, Literal["evergreen"]]
     primary: Kind
@@ -86,6 +89,8 @@ class Event(Model):
     allow_invite: bool=False
     @model_validator(mode="after")
     def valid(self):
+        if self.source=="brand_official" and self.primary!="intro":
+            raise ValueError("brand_intro_only")
         if self.on!="evergreen":
             date.fromisoformat(self.on)
         if (self.medium=="text") != (len(self.assets)==0):

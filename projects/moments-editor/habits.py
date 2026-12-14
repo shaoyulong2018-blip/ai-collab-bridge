@@ -77,9 +77,9 @@ def choose(candidates, samples, complete, recent, day, hhmm, cap=1):
             continue
         if k == "use" and not c["use_confirmed"]:
             continue
-        if k in PRODUCT and (sum(x in PRODUCT for x in today) >= cap or last in PRODUCT):
+        if k in PRODUCT and (sum(x in PRODUCT for x in today) >= cap or (cap==1 and last in PRODUCT)):
             continue
-        if k in today or (k=="result" and last=="result"):
+        if (k in today and (k not in PRODUCT or cap<=1)) or (k=="result" and last=="result"):
             continue
         evidence = profile["by_type"].get(k, {})
         same_event = evidence.get("cues",{}).get(c["cue"], 0)

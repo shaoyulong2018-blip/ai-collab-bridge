@@ -218,7 +218,7 @@ class Offline(unittest.TestCase):
         self.copy(j,writing(brief="用同一盆白花的短镜头"))
         self.call("hold",reason="missing_assets",**version(j))
         self.assertIsNone(self.call("daily")["review_ref"])
-        self.assertIn("还缺",self.call("daily")["headline"])
+        self.assertIn("还缺",self.call("daily")["missing"])
         self.call("review",409,decision="adopt",**version(j))
 
     def test_private_scope_date_and_authorization(self):
@@ -305,6 +305,71 @@ class Offline(unittest.TestCase):
         self.assertEqual(r["day"],"2026-03-19")
         self.assertEqual(self.plan()["state"],"hold")
         self.assertEqual(self.plan(event(on="2026-03-19"))["state"],"writing")
+
+    def test_native_report_and_idempotence(self):
+        from platform_adapter import daily_fields
+        self.start()
+        self.now+=timedelta(minutes=30)
+        j=self.copy(self.plan())
+        d=self.call("daily")
+        base=dict(instance_id="demo",date=DAY,body_zh="原摘要",body_en="Original",stats={"calls":2},
+                  growth_zh="原成长记录",growth_en="Growth")
+        r=daily_fields("demo",d,base,owner_allowed=True)
+        self.assertEqual(r["stats"]["calls"],2)
+        self.assertEqual(r["growth_zh"],base["growth_zh"])
+        self.assertEqual(len(r["body_zh"].splitlines()[-7:]),7)
+        self.assertNotIn("白花",str(r))
+        self.now+=timedelta(minutes=15)
+        self.assertIsNone(daily_fields("demo",self.call("daily"),base,r,owner_allowed=True))
+        self.call("review",decision="adopt",**version(j))
+        v=daily_fields("demo",self.call("daily"),base,r,owner_allowed=True)
+        self.assertEqual(v["stats"]["moments"]["today"]["adopted"],1)
+        self.assertEqual(v["stats"]["moments"]["today"]["self_reported"],0)
+        self.assertEqual(v["body_zh"].count("原摘要"),1)
+        with self.assertRaises(PermissionError):
+            daily_fields("demo",d,base,owner_allowed=False)
+        with self.assertRaises(ValueError):
+            daily_fields("elsewhere",d,base,owner_allowed=True)
+        with self.assertRaises(ValueError):
+            daily_fields("demo",d,base,v,owner_allowed=True)
+
+    def test_native_receipt_requires_extra_media_checks(self):
+        from platform_adapter import normalize_ticket
+        saved=dict(skill_id="bf.content.moments-editor",version="1.0.0",installation_id="i",
+                   job_id="j",revision=1,ticket_id="test",order_id="test-order",fact_map={"fact:a":"a"})
+        raw=dict(ticket_id="test",order_id="test-order",skill_version="1.0.0",fact_refs=["fact:a"],
+                 auth_check={"assets_within_install_set":True},missing=[],state="done",output_ref="demo/proof.mp4")
+        with self.assertRaises(PermissionError):
+            normalize_ticket(raw,saved,lambda *_:None)
+        with self.assertRaises(ValueError):
+            normalize_ticket({**raw,"order_id":"stale"},saved,lambda *_:ASSET)
+        with self.assertRaises(ValueError):
+            normalize_ticket({**raw,"fact_refs":["else"]},saved,lambda *_:ASSET)
+        self.assertEqual(normalize_ticket(raw,saved,lambda *_:ASSET)["fact_ids"],["a"])
+        m=normalize_ticket({**raw,"state":"missing_assets"},saved,lambda *_:None)
+        self.assertEqual(m["state"],"missing_assets")
+
+    def test_no_brand_learning_even_after_report(self):
+        from platform_adapter import authorized_samples
+        self.start()
+        self.assertEqual(authorized_samples([sample(source="brand_official")]),[])
+        self.call("learn",422,samples=[sample(source="brand_official")])
+        content=event("intro",source="brand_official")
+        jt=self.copy(self.plan(content),writing("品牌分享了窗台上的白花","intro"))
+        self.call("review",decision="adopt",**version(jt))
+        self.call("record",matches_approved=True,local_at=DAY+"T09:10",**version(jt))
+        self.assertEqual(self.call("profile")["profile"]["posts"],0)
+        self.now+=timedelta(days=1)
+        self.assertEqual(self.call("daily")["yesterday"]["self_reported"],1)
+
+    def test_per_install_product_cap(self):
+        self.start(daily_product_cap=0)
+        self.assertEqual(self.plan(event("intro"))["state"],"hold")
+        self.start(daily_product_cap=2,slots=SETTINGS["slots"]+[dict(write="12:20",remind="12:25")])
+        jt=self.copy(self.plan(event("intro")),writing("窗台上那盆白花","intro"))
+        self.call("review",decision="adopt",**version(jt))
+        self.now+=timedelta(hours=4)
+        self.assertEqual(self.plan(event("use",key="evtB",use_confirmed=True))["state"],"writing")
 
 if __name__=="__main__":
     unittest.main()

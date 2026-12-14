@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 
 from employee import (classify, set_schedule, draft_copy, submit_edit_order,
                       edit_status, report_section, deliver_draft, identity)
+from platform_adapter import daily_fields
 from moments import Context, ROUTE, create_app, GRANTS
 
 def example():
@@ -58,6 +59,10 @@ def example():
             summaries={}
             for _ in range(2):
                 report=report_section(call,call,lambda k,v:summaries.update({k:v}))
+            base=dict(instance_id="demo",date=report["day"],body_zh="",body_en="",growth_zh="",
+                      growth_en="",stats={"messages":0})
+            native=daily_fields("demo",report,base,owner_allowed=True)
+            assert daily_fields("demo",report,base,native,owner_allowed=True) is None
             card=deliver_draft(call,report)
             assert len(summaries)==1 and card["text"]==stub(None,None,None)["text"]
             call("review",**identity(card),decision="adopt")
@@ -65,7 +70,7 @@ def example():
             after=report_section(call,call,lambda k,v:summaries.update({k:v}))
             assert len(summaries)==1 and after["today"]["adopted"]==1 and after["today"]["self_reported"]==0
             print(json.dumps(dict(simulation=True,before=report["headline"],draft=card["text"],
-                                  after=after["headline"],counts=after["today"]),ensure_ascii=False,indent=2))
+                                  after=after["headline"],counts=after["today"],daily_row=native),ensure_ascii=False,indent=2))
 
 if __name__=="__main__":
     example()

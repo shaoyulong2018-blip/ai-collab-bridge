@@ -1,0 +1,78 @@
+{
+  "fictional": true,
+  "authorized_samples": [
+    {
+      "source": "author",
+      "post_id": "history-a",
+      "local_at": null,
+      "text": "小小一束🌿",
+      "primary": "life",
+      "moves": [
+        "life"
+      ],
+      "cue": "flowers",
+      "medium": "photo",
+      "roles": [
+        "scene"
+      ],
+      "ending": "emoji",
+      "direct_invite": false
+    },
+    {
+      "source": "author",
+      "post_id": "history-b",
+      "local_at": "2026-03-12T16:20",
+      "text": "上完课\n终于扎好第一束花\n真喜欢",
+      "primary": "result",
+      "moves": [
+        "study",
+        "result",
+        "feeling"
+      ],
+      "cue": "milestone",
+      "medium": "photo",
+      "roles": [
+        "detail"
+      ],
+      "ending": "feeling",
+      "direct_invite": false
+    }
+  ],
+  "actual_sample_notes": "两个虚构的输入样例。日报实例由 example.py 的虚构场景产生。每次运行的任务和摘要指纹会变化。",
+  "daily_row": {
+    "instance_id": "demo",
+    "date": "2026-03-20",
+    "body_zh": "截至　2026-03-20T09:30+08:00\n已做　已写 1 条，当前待审 1 条，已采用 0 条，本人反馈已发表 0 条。\n建议　我给你备好了一条生活日常，等你看。这条日常可以单独分享，配一句话就够了。\n待审　打开本人审稿卡查看正文与最终素材。看完这版，合适就点采用。也可以告诉我怎么改，或今天不发。\n还缺什么　材料齐了，等你看这一版。\n上次结果　昨天在这里没有采用记录。\n下步安排　明天继续向你汇报。",
+    "body_en": "Moments · 2026-03-20T09:30+08:00\nWritten 1, awaiting review 1, adopted 0, marked posted by you 0.\nOpen your private assistant for the full note in Chinese.",
+    "growth_zh": "",
+    "growth_en": "",
+    "stats": {
+      "messages": 0,
+      "moments": {
+        "today": {
+          "selected": 1,
+          "by_category": {
+            "生活日常": 1
+          },
+          "written": 1,
+          "ready": 1,
+          "editing": 0,
+          "adopted": 0,
+          "self_reported": 0,
+          "skipped": 0,
+          "expired": 0
+        },
+        "yesterday": {
+          "adopted": 0,
+          "self_reported": 0
+        },
+        "review_ref": {
+          "job_id": "fc1b463763de413fa01c8903dc8fc9ea",
+          "revision": 1
+        },
+        "section_version": "0adfd8a432d0ae0e104ecd7f1a00eeafb4fac20574d892d6c95c1a394c45633c"
+      }
+    },
+    "generated_at": "2026-03-20T09:30+08:00"
+  }
+}

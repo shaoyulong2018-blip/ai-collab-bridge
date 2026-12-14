@@ -4,7 +4,18 @@
   "for_skill_version": "1.0.0",
   "installable": false,
   "live_effects": false,
-  "employee_role": "private_assistant",
+  "template_id": "personal-assistant",
+  "profile_type": "personal",
+  "report_table_key": ["instance_id","date"],
+  "report_transform": "platform_adapter.py",
+  "daily_product_cap": 1,
+  "category_map": {
+    "产品介绍":"intro",
+    "效果对比":"result",
+    "团队出货":"result",
+    "品牌动态":"intro",
+    "生活日常":"life"
+  },
   "scope": [
     "tenant_id",
     "store_id",

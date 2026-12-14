@@ -3,7 +3,7 @@ import hashlib
 import json
 from contextlib import closing
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 import re
 import sqlite3
@@ -49,7 +49,7 @@ def digest(obj):
 
 def new_state():
     return dict(iid=uuid4().hex, enabled=False, settings=None, consent=None,
-                samples=[], days=[], recent=[], jobs={}, attempted=[], decisions={}, generation=0)
+                samples=[], days=[], recent=[], jobs={}, attempted=[], self_reported={}, decisions={}, generation=0)
 
 def frame(s, now):
     cfg=s["settings"]
@@ -121,7 +121,7 @@ def run(s,q,now):
             # Historical clock labels must be re-normalized by the host after a timezone change.
             for sample in s["samples"]:
                 sample["local_at"]=None
-            s.update(days=[],recent=[])
+            s.update(days=[],recent=[],self_reported={})
         s.update(settings=q["settings"],consent=q["consent_ref"],enabled=False,jobs={},attempted=[])
         return {"state":"configured_disabled"}
     if a=="disable":
@@ -176,7 +176,7 @@ def run(s,q,now):
         earlier=[dict(day=day,event_id=item["event"]["event_id"],primary=item["event"]["primary"])
                  for key,item in s["jobs"].items() if key.startswith(day+".") and key<slot
                  and item["state"] in ("writing","review","editing","hold")]
-        e=choose(candidates,s["samples"],s["days"],history+earlier,day,slot[-5:])
+        e=choose(candidates,s["samples"],s["days"],history+earlier,day,slot[-5:],s["settings"].get("daily_product_cap",1))
         if not e:
             return {"state":"hold","reason":"no_eligible_event"}
         j=dict(job_id=uuid4().hex,revision=1,state="writing",event=e,
@@ -235,13 +235,18 @@ def run(s,q,now):
         row=dict(post_id=e["event_id"],local_at=q["local_at"],primary=e["primary"],cue=e["cue"],
                  medium=e["medium"],roles=[x["role"] for x in j["final_assets"]],
                  **{k:w[k] for k in ("text","moves","ending","direct_invite")})
+        records=s.setdefault("self_reported",{})
+        s["self_reported"]={k:v for k,v in records.items() if v>=(loc.date()-timedelta(days=1)).isoformat()}
+        s["self_reported"][e["event_id"]]=day
+        j["state"]="self_reported"
+        if e["source"]=="brand_official":
+            return preview(j)
         posts={x["post_id"]:x for x in s["samples"]}
         posts[row["post_id"]]=row
         ordered=sorted(posts.values(),key=lambda p:p["local_at"] or "")
         s["samples"]=ordered[-180:]
         lost={(x["local_at"] or "")[:10] for x in ordered[:-180]}
         s["days"]=[x for x in s["days"] if x not in lost]
-        j["state"]="self_reported"
         return preview(j)
     raise HTTPException(422,"unknown_action")
 
