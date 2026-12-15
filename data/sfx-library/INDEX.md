@@ -120,10 +120,16 @@
 | SFX-CRW-006 | 生活·厨房氛围 | 29.9s | mp3 | CC-BY 3.0 | MedicineStorm | [来源页](https://opengameart.org/content/kitchen-ambience-sfx) |
 | SFX-CRW-007 | 生活·烧水沸腾 | 4.5s | ogg | CC0 | rubberduck | [来源页](https://opengameart.org/content/30-cc0-sfx-loops) |
 | SFX-CRW-008 | 生活·茶馆碗碟 | 0.7s | ogg | CC0 | rubberduck（提交：aijikl） | [来源页](https://opengameart.org/content/100-cc0-sfx) |
+| SFX-CRW-009 | 叫卖·沙市实录叫卖 | 3.1s | mp3 | 项目自有（自采） | 胜利街项目走拍（沙市实地） | 桥仓 `projects/shengli-oldstreet/audio-shashi-voices/cry.mp3` |
+| SFX-CRW-010 | 叫卖·沙市摊位吆喝 | 2.7s | mp3 | 项目自有（自采） | 胜利街项目走拍（沙市实地） | 桥仓 `projects/shengli-oldstreet/audio-shashi-voices/stall.mp3` |
+| SFX-CRW-011 | 人声·沙市摊位现场声 | 3.2s | mp3 | 项目自有（自采） | 胜利街项目走拍（沙市实地） | 桥仓 `projects/shengli-oldstreet/audio-shashi-voices/twist.mp3` |
+| SFX-CRW-012 | 氛围·沙市早市声场 | 20.0s | mp3 | 项目自有（自采） | 胜利街项目走拍（沙市实地） | 桥仓 `projects/shengli-oldstreet/audio-shashi-voices/market.mp3` |
+
+> CRW-009～012 授权口径：项目方在沙市胜利街实地走拍自采、原始走拍由项目方保管，非合成、非克隆人声。可用于内部测试与演练；**正式对外发布前须复核现场可辨人声的使用范围**。
 
 ## 待补缺口（下一批收割目标）
 
 - 木鱼（古风仪式）：OGA/Freesound CC0 未找到干净来源，待补。
-- 茶馆/街道实景氛围（华人市集叫卖声）：现以 SFX-CRW-001 市集人声近似替代，真实采集或干净授权源待补。
+- 茶馆/街道实景氛围（华人市集叫卖声）：2026-12-15 已部分补齐——沙市胜利街项目自采实录叫卖入册 SFX-CRW-009～012（内部/演练可用，正式对外前须复核现场人声授权）；通用场景仍可用 SFX-CRW-001 市集人声近似替代。
 - 笑声（自然人群笑声，非邪笑类）：未找到合适 CC0，待补。
 - Kenney 官方音频包（Interface Sounds 等）：kenney.nl 对本机直连返回 403，本批未收；后续经其他通道补入时另行登记。
