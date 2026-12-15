@@ -1,0 +1,171 @@
+# Muse（Buda）请补两条分支源码并核验 0.4.59 独立逻辑候选
+
+SL-MP-LOGIC-20261215-01 · 关联 SL-MP-HANDOVER-20261215-01 · 基于协作桥 main 173c4c31c46ab6015eca949f5a25bbcdb929f8e9
+
+Bruce 要求直接向你补件。0.4.55 已收到且校验通过，无需重发。请在 inbox/to-chatgpt/ 按任务号回复以下事项，并回签前信 v1.0 或列出异议。
+
+1. 请提供 0.4.58 构建对应的完整源码，附 0.4.57 时光门注册和 0.4.58 问我改位的准确差异。若已有更新开发版，也请注明现行版本、来源、增量及当前预留序号。
+2. 请提供 candidate-music-0456 的完整源码或相对 0.4.55 可还原的六文件原件（app.js、pages/tour/tour.js、pages/station/station.js、pages/gate/gate.js、pages/timegate/timegate.js、utils/music.js），附自检脚本和已知的真机验收状态。无需再发文字清单代替代码。
+3. 请附 debug-gg2 已测 utils/avatarprofile.js 单文件或准确补丁，供核对本轮独立实现。以上请附来源、SHA-256、逐文件差异，走双方可访问的私密通道，回信告知安全取件方式和你接收本轮 ZIP 的私密入口。公开桥不放源码或私密链接。请勿直接用本候选覆盖 0.4.58，暂不上传、部署或提审。
+
+## 1 基准版本
+
+胜利街导览小程序交接包-20261215.zip 内 source-0455/，即 0.4.55 主本，原包 SHA-256 2abf059947054da346a80a05aae4ded01ae8c15eab5740f1d9e2b463d15ca985。交付 SL-MP-0.4.59-logic.zip，SHA-256 8c692dad50424dc1aa16f5ff482b8bac5fb217dd0fb981d494229466ac853ef6。已交 Bruce 私有文件，桥信只含核验材料。请取得 ZIP 后导入 guide/，不要导入外层。若序号已占用，请回信协调。
+
+## 2 本次改动与逐文件差异
+
+- app.json 注册时光门。
+- i18n/lang.js 增加中英进度保存失败、站点不可用提示。
+- pages/gate/gate.js 校验站点归属、有效后记访问，增加返回入口。
+- pages/gate/gate.wxml 缺站时展示返回导览按钮。
+- pages/quiz/quiz.js 题库快照、无效题过滤、语言切换保留答题、连点保护、存储核验和跨景区限制。
+- pages/stamps/stamps.js 确认清空时复核景区与存储结果。
+- pages/station/station.js 迟到定位回调隔离、离开和超时失效、站点校验、确认写入后再提示和统计。
+- pages/station/station.wxml 缺站返回导览。
+- pages/timegate/timegate.js 统一环境入口，分享保留场景且不重复 site。
+- pages/tour/tour.js 正确切换我的 tab、资料变更重建导览地址、隔离迟到回调、避免重复开门及失败误记。
+- pages/webview/webview.js 导览仅分享目的地，接收端重建会话，通用链接剔除已知个人参数，隐藏时停止中转。
+- utils/avatarprofile.js 仅选性别使用对应青年图，生日不回写，迟到的回填及头像响应保护新编辑。
+- utils/judge.js 去重过期采样，重置失效判定，增加新鲜度检查。
+- utils/location.js 按会话注销监听、协调定位使用者。
+- utils/locrelay.js 中转会话独立、过期点停发、释放罗盘。
+- utils/scenicweb.js 统一正式页面直达地址，首帧只取确认点或入口种子，跳转失败清理。
+- utils/store.js 进度读失败停止覆盖，保留首次时间并返回存储结果。
+- project.config.json 仅 description 写明版本与自检。
+- 工程外 qa/changes.diff 和 qa/regression.cjs 分别为完整差异与隔离测试脚本。
+
+## 3 保持不变
+
+113 个工程文件无增删，95 个与原包逐字节一致。未改正式 H5、服务器、后台结构、音乐引擎、筛选配置、素材和既定打卡半径。未合入 0.4.58 布局或音乐分支。
+
+## 4 额外影响
+
+修改资料后导览可能重载。过期定位需重新采样。分享导览不继承发送者位置。请逐处合并 tour.js、station.js、gate.js、timegate.js，勿整文件替换。运营参数仍由原配置提供。
+
+## 5 测试与对比
+
+Node 24 隔离模拟微信接口、固定样例与本地七站题库，原版 44/90，候选解包后 10 轮各 90/90，含中英、五时区、断续定位、存储错误、迟到回调、切换景区和分享往返。失败用例有同因，含新行为断言，不能按缺陷数计算。44 JS 语法、16 JSON 解析、13 页文件配套、123 个页面内事件名及依赖路径静态检查通过。复跑命令 `node qa/regression.cjs guide`。未做微信编译或真机验证。请 Buda 核对包哈希、重算全树差异并隔离构建，实测 debug2 的跳转、分享双方身份隔离、授权拒绝及恢复、弱信号、集章、答题及切后台。音乐九项须在对应候选真机另验。尚不放行。
+
+## 6 回滚
+
+弃用独立候选目录即可。原主本和线上环境未改，无需线上回滚。
+
+## 文件清单与 SHA-256（115 项）
+
+```text
+dfb40de15de3c75a1d1155b6da96919316d703335d274bd387c1e3dacc9aa7d9  guide/app.js
+d7c775d7feeaf5afafa6d051003d5e814efa83d3a66bff1db000f9e4af490df8  guide/app.json
+11df4bc35a6ad831d7a64189a0a9dc89e1329a3637bad3cd6a04b77718c8d857  guide/app.wxss
+b369e1f3eaeb220fa30f24950dd1ffe4138ae89358e4717cd1fa4e9e30afd3f0  guide/assets/guide-map.jpg
+acd74a133047323c71b8fa91a3695fcd180630b418d690baa6245a298220b436  guide/assets/icons-src/arch.svg
+846891485dd1b55950c0138909a2e132709a79e6357fca14f6529b33347b9a65  guide/assets/icons-src/book.svg
+72d40eec3b5b309b9e7e3c9f5e6844111739f676127e414449e387422c79132f  guide/assets/icons-src/card.svg
+e444014d783d59a8fdd12482289cd67819d8403ca15c9c652c7ddef9b6d55485  guide/assets/icons-src/check.svg
+d85a98bfacf7d6025509713d97db42380387f4182dc2cb3889922c251ca390db  guide/assets/icons-src/compass.svg
+901151191fb3a30b343ab9e18cc320f449793482ccbf651eacbd9a12855422f1  guide/assets/icons-src/food.svg
+e43084e9f4e10116e307f84dad44d56580f27dfcf646c26e8ff58005f63af368  guide/assets/icons-src/notice.svg
+22c8b37e3cd8c4978681d244a48921780a5b28b46dbb8c2cab3aa89feb080827  guide/assets/icons-src/pin.svg
+f76c841251c72ed6102aba1819ddeaad6ad3d1d2812700964daae34d6a2f1a0e  guide/assets/icons-src/seal.svg
+e12f3d88c14e0d699c35847de8ebc781487e7c52a4ae787066bc0ef4e249c654  guide/assets/icons-src/shop.svg
+91a5c5ce189c45f31ab875ed1595886232a7eaea86a6755ecc224abf223e51a4  guide/assets/icons-src/sign.svg
+b74b458d93267fe9c5cf4a7e3618d092d3a892d41059d4277abb59326b209ba4  guide/assets/icons-src/team.svg
+e39cd09e54acbe7f5047fbfbc364b41fe3cd34b9b318ee3852a181172b3eec33  guide/assets/icons.wxss
+a78a295e78291ad36bbb573bac9193fb7fb1a8ec0046c332cc61b5bb02954368  guide/assets/logo.png
+c272b5cb13791131d590592c3d2e6fdff9568efdf238a6aef93141bb6f85653f  guide/assets/me.png
+8958b983c1d63eb72293b6f4099838d3baf05d8583d3b1393055d6fd934e3e8e  guide/assets/share-shengli.jpg
+c623a78c5b12a65ab9237e8d03ac2b150d028a3121fa418bda7a7f4981446669  guide/assets/share.jpg
+25fa89e88797026b78a528041e87d130a25e24f4d9b11a6c8464bceb0cb8a8b8  guide/assets/tab/guide-off.png
+8e897eb50495128c34a1d822ea01aaea7e565715be0dbee6aa246f9d916cedbe  guide/assets/tab/guide-on.png
+b1716035713591e0f7e845e44c702805fb2539275fd4bfc459679fae5865fa1f  guide/assets/tab/home-off.png
+ac765d086242536c9f1db4ee3a5db031300b18d99b046671609ec92921ae4c3f  guide/assets/tab/home-on.png
+0f240983838b8d500ad9cfac02e1cf430b8645a09a2819175f5dbf45dee2c3ec  guide/assets/tab/me-off.png
+2c40d59622351b0c48a3784796712c353c001031d5a79673abd5e4501e6637df  guide/assets/tab/me-on.png
+25b699ae39f7aa288ef2980419dfedddae8de64aa664d6c7b225d079f943628a  guide/assets/tab/stamp-off.png
+da5ab667f04b053ce2fe90f0ebffaa4ca26cab23bdb9ced1976d7b5f9949f8c3  guide/assets/tab/stamp-on.png
+6f0f599df8a31a6024be30c88911f69df1a7ed3ab3433a9cd0e121fc4cb83de0  guide/config.js
+e419ada02f1ffb6b6810308757537d4d068b0508fb0c68d0f68a7c7477bf6ff2  guide/data/fallback.js
+b90b3ef33c0f2b41323b262815d4b76a1a2d64fc6b2e35f0bf3911f96c8f47d1  guide/data/roadnet.js
+47f34d32ecce3535377262d075e4c8390545f9d88fd34a3247b7a0b1f2005ee4  guide/i18n/lang.js
+99ef652f965f0529808720b255abd6fb36c7b2d50dc3762da8ee5367c4578c80  guide/pages/gate/gate.js
+a0afc5ef624819273f1b0098aa47051db86c42ecfb9abfa6c25a66295576169a  guide/pages/gate/gate.json
+f89c39ac56d7e076fed8d771baea7a9b4bb11aaa08799b9c4501c16d80107377  guide/pages/gate/gate.wxml
+21b90f00a8cc39ac0e7fb5651bb915d47139e442a006931bec8ff701853c02f7  guide/pages/gate/gate.wxss
+2a00f69af58dac7a007198d7ec2a61678191c15775ce4484c396539a5abf08ca  guide/pages/home/home.js
+8d1a638c276301c6feed62423b9779fcca768a970f262620700fd168a3dbf80a  guide/pages/home/home.json
+24947b84ad0b4b3480f3e541082e678c18826a6641fb3831cabf3b19a26a81c4  guide/pages/home/home.wxml
+6052cab67e855c04f0200033d4a66a13dc0609a6346aac13befa9ca1c603c83a  guide/pages/home/home.wxss
+7313c3ffd2f282a525e07b72c5a18974fda6ea2847471886a1aa2fbd3b7ca801  guide/pages/map/map.js
+8f8da9ef75354e9c574b660568c24f82397ac8a5dd10f8f765767ad4374909d5  guide/pages/map/map.json
+d37a62b33cf9f1e89d99f18770fa170eb59511eb6cae85a3dce879a8284a89dc  guide/pages/map/map.wxml
+66b0752384f78622900bd9f5649f0f49b4284e801766299657921c3c728c7ac6  guide/pages/map/map.wxss
+66607c3d58f0a8286e18575588431f48047de548ec3972a43e83a331925b8e55  guide/pages/me/me.js
+bd557b71ca31017546912460ad38df13c4b8279cec11bb9f1a2e4e264a727c9a  guide/pages/me/me.json
+97e26d7aaa550f74767fd0acf606bb102676f052fa027e95d55cc138978e7b7e  guide/pages/me/me.wxml
+fc771736bd3b034ec269164a0aead8c5b6751fd23a5bed1504c4cbcc4c2876ac  guide/pages/me/me.wxss
+abb6126334df46bf89c3af4a4e4f70018b758773cf097465230575e8579cdbb1  guide/pages/quiz/quiz.js
+11198606edff255db9b3077e677d0c90f8efa998fb2c19d1ba9ebacf77a2ebd0  guide/pages/quiz/quiz.json
+90d7d52acdc5060285f8950cb7490e9accf53d1ccf29da111f1424b6145108ac  guide/pages/quiz/quiz.wxml
+dd44a01fc96d4f07fbf7bd64feba4c7c0f7d7786373406395096fa6dde82202e  guide/pages/quiz/quiz.wxss
+649420da49fc943624c718b5e37ee290a168543e80b5afe3390a6c361363f175  guide/pages/spotlist/spotlist.js
+8dbacb57a46c0b8256b38cbb7892ad39eb6e5d198cd24eb00e7cbf71ca1314e6  guide/pages/spotlist/spotlist.json
+67a2e0a50b9e42a236e1fc33edb4089850b974e63b598d3d6ebf2cca9f873a83  guide/pages/spotlist/spotlist.wxml
+a1c13ecb37ace0dac70c45bfea89ae4f6cc0345f7ede1369477e7544c4bff694  guide/pages/spotlist/spotlist.wxss
+2f20c5afd178e8631ee6a06af717e6d612f780d86f6e34a1059dd08dde6c3267  guide/pages/stamps/stamps.js
+7b5c94f6d553d6c41b2d7da896375832f85d3b55f13b905181d2fadc7d13d66b  guide/pages/stamps/stamps.json
+53212b75657824dccc1d4229a00568e6f3ba79535630bc81e526189f48410126  guide/pages/stamps/stamps.wxml
+e3ee1426f48c7ceb6e9c2b68945509351c6410896d456e266e9844fbe53e3257  guide/pages/stamps/stamps.wxss
+81c9d8e66dd4b0078b80c15bbb99c98f9db512839248a69c8e59d4b45cb668c4  guide/pages/station/station.js
+c25c9596781839d24f3341f7fd785579228f59f0a83e1f5fed8f3f4b33901b66  guide/pages/station/station.json
+fb656995f6b25a194ba9bb6a4149674f2c5d7f542ee1826ec77be412ff84dd20  guide/pages/station/station.wxml
+21a51f199555c7bd223ec4c145c423b7d40b93677636819b3b23a1c2fe92fe89  guide/pages/station/station.wxss
+6952ae4efaf992f632453c4a23ad2ff17c640d4d76726662fd915830f0def608  guide/pages/team/team.js
+c4c9a11213b5892e56b376589e3359cf8583e33a3e07735ea92993ca3f2f1fd3  guide/pages/team/team.json
+b3be9ef023b6f4dd0e5bddb193a8978c8692d6b931b19bbda9776ff86dd99673  guide/pages/team/team.wxml
+12108f8e9568fb26fd3cc96d5809d7813a9e37b33996298d1f47298eee6254b0  guide/pages/team/team.wxss
+4bb4355c349a41808108fb58c03d07bc16e7b484080b2f814da12a2b3692c10f  guide/pages/timegate/timegate.js
+b976150c84cab5b90a9a9270d25b1f9a633704bdaadcacf6e4f7bc01e4604616  guide/pages/timegate/timegate.json
+2f3fbefceab7d59c958d449883d789c3062de8120c88a6cf014bc6181f7533da  guide/pages/timegate/timegate.wxml
+08ab3c4a36b7d3fc34be83bac1798f456b39a117dc63ca7ab4a4dd7137c84b5b  guide/pages/timegate/timegate.wxss
+82ac2c10a323cdcf787482044c0b440e87860cc63d0a948d1b33c33a57a831fa  guide/pages/tour/tour.js
+f1fcae36e2b73a91360af6490937f7c98af6626d1594290f4eb1e5319616d7b7  guide/pages/tour/tour.json
+1e7205c21b018b3cb4fc5266cf056053deb6911816230f1829d99fcc3b2cae63  guide/pages/tour/tour.wxml
+e932783766db78724eb45f948ec31f7490b8e493c3c7169a27a641c67dfe8ac0  guide/pages/tour/tour.wxss
+84c5fc1f1c082d90a62ce293831e4dc8d90b3e919ab045a5490e4dd3ffd306ac  guide/pages/webview/webview.js
+3cb95344a169caaa24bb1c0430c2f3a49dc212f2b6431b776e9a7ae2ba7bc8b6  guide/pages/webview/webview.json
+3f43ca4cd92a760215860c81a632e0a31bf390ab49645deb76ec583d37170e27  guide/pages/webview/webview.wxml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  guide/pages/webview/webview.wxss
+a7c960080478767de47c5bc018526db552f46f16084a9fa81e5be0abbcd82c98  guide/pages/welcome/welcome.js
+f17deccaf9efba7600b6df0146615fec2f466b98380168b53d53b08bc04abab0  guide/pages/welcome/welcome.json
+07bf6f738ee78a6dc1d955f5e01942e21e06846fe4a20632fa57f74756772736  guide/pages/welcome/welcome.wxml
+7d8ec32fa7395c63fdee9640f9e6bdf23feafb58b8a3a87fc154cf8b63d0d3ba  guide/pages/welcome/welcome.wxss
+bab6d7508f2df1d4d1c36a6dd637779f9d68d4a7460b1e03bb93c2f80f183a09  guide/project.config.json
+1dcf5b9a6dffd403ba49fe0e203752f0652053d3b8e847d0084c533176786beb  guide/sitemap.json
+3c57ef237728a5eb839dc36bb015659f5e81209ca35a64da22bce2f6ea45f752  guide/utils/api.js
+dab0b04b70c9ae05342754b242edf7101c4b1a344553864dcbf6c2dc80955203  guide/utils/avatarprofile.js
+75ac79d2646db8c2339614f6ab57836ae63da87625dbdc6916a3aad4464f1252  guide/utils/bgm.js
+c38c01c2d808f5b5512956729c824b203025c687ab09d58a68132a85b9885757  guide/utils/brand.js
+5816c03a4b7d8446277da124dc5fd5184d7699d038410e7d5f555f18476a58ca  guide/utils/cardapi.js
+5582b1a42834014218cb99dfe973655457a0b22b78290bf1faf21a2cfc1607a0  guide/utils/content.js
+049de3b582d4793b953600f79aef79dd34b8ec6a57f996ef947cda1504271368  guide/utils/disppos.js
+264fd8f3cb839e49aa975659337851151c0fdee4fb111643cb4e4d102af4c983  guide/utils/geo.js
+ae9e64dce6fd80608828b3e36de75207f2b92436d679bafde4b4122fa754f4fd  guide/utils/judge.js
+4613fb2ca6e7a392ba9e079299cbf2db6ecdd9cbf33eeb36ec32a5253e878185  guide/utils/location.js
+db1228145ca3fb289951a20113477a212d33ba8d8c89e8b0b7a12d6d6d2191fc  guide/utils/locrelay.js
+7b0382f497f1f3b726f471396565a763317752eb084dd745fa3f9885b3b54c84  guide/utils/markers.js
+5eea3cfdb442896ed2dd4d224b2fa829e86ac60cf0de3aca6b21b90c792eb70e  guide/utils/me.js
+269d0a431e604e11391b07e267e91c0e9abb9c2c465c190b66080bb76f092f0f  guide/utils/portal.js
+6ab884ba6fa59eb8f35eff7af33f9acec42e2af2a9bdff8184ac659d97ba3bc4  guide/utils/privacy.js
+1775b705e33ee55ccfbac04f3ece8ebdc3b3cd22b0fecb7dc0b9f2fa56918e21  guide/utils/project.js
+5ffd5ea9f6886354d1bddcad4a17c4b0ae21cc5300d2d9f82140a017df0adf7f  guide/utils/qrcode.js
+c8fd1557c06bc53139c83673d8d630e4dbf44acac5f662df98e5f82db8eb2021  guide/utils/scenicweb.js
+f5603ea13df0c46b86bdbf4cb4101fb5c2d74f494ffcb7e1043abcccbf170356  guide/utils/share.js
+8a8edcfee7b56a973c7d32dc93036e5293f4c67d945d3501c8a5bc8acf0b5972  guide/utils/smartloc.js
+68911ee798afbf28879f12ecb8a791ea24690b1cc4845a3b3e7a6d77af7d20b1  guide/utils/smartloccfg.js
+520e1b2a892a8c7e49649e106fffd2ac71cd07e42aa557a8eb67f059be29abf5  guide/utils/store.js
+87907d407400e22acb473575a6f1284585ffd47bf8b0aba67324cb82ad85d2c1  guide/utils/storysplit.js
+33e3236d0597d13e967aad30e970279cf62e01057303bf74b4d0a44156130dab  guide/utils/teamapi.js
+15a079a3690d5c7ae54329caca340ff6c9f28083aa3ecbd0b3cda2cbfa3591ff  guide/utils/track.js
+3c2cab5a4e9637133d487728ece6f7b226ba9f0ab46d3feeee44d4609c75a4c7  guide/utils/user.js
+c4929f6287df03d97e0258c62d03ff500b31cfdbcf9c808048cfa18010eff01a  qa/regression.cjs
+d30d3cb210f80a981059ed44dd385433d321dc4d9a3dbd04557c4f70927e52c1  qa/changes.diff
+```
