@@ -1,0 +1,233 @@
+{
+  "project": "gita-game",
+  "work": "《薄伽梵歌 · 阿周那的战场》 epic BGM set (instrumental)",
+  "date_pt": "2026-11-19",
+  "engine": "unifically",
+  "model": "suno-ai/music",
+  "mv": "chirp-hawk",
+  "make_instrumental": true,
+  "channel": "LA server script tools/gen_gita_bgm.py, key read from /opt/makesong/makesong.env on server only",
+  "cost_per_task_usd": 0.06,
+  "tasks": 6,
+  "total_cost_usd": 0.36,
+  "failures": "none; all 6 tasks completed on first submission, no relay needed",
+  "finale_decision": "theme task's unused choice1 (113.6s, -17.5dB) was comparable in energy, but with no audition possible the separate majestic finale task was run per task fallback rule (+$0.06)",
+  "tracks": [
+    {
+      "key": "theme",
+      "title": "Gita Main Theme",
+      "title_cn": "主主题",
+      "use": "map main BGM",
+      "engine": "unifically",
+      "model": "suno-ai/music",
+      "mv": "chirp-hawk",
+      "make_instrumental": true,
+      "task_id": "6ad6d192-ae8a-489c-babe-774a0927ba14",
+      "choices": [
+        {
+          "choice": 1,
+          "clip_id": "a221950d-f5cb-49bc-a44b-6ab2342386aa",
+          "duration_s": 113.6,
+          "mean_volume_db": -17.5,
+          "selected": false
+        },
+        {
+          "choice": 2,
+          "clip_id": "2762dd53-636e-4fc3-a7f0-a1153bdfa08d",
+          "duration_s": 137.0,
+          "mean_volume_db": -17.2,
+          "selected": true
+        }
+      ],
+      "selected_choice": 2,
+      "selected_source_duration_s": 137.0,
+      "selection_basis": "mean volume (energy proxy) + duration, following shengli-game ledger precedent; no human audition by generator",
+      "style": "epic cinematic orchestral, full symphony and choir, heroic and solemn, ancient battlefield dawn, taiko-like war drums under sweeping strings and brass, seamless loop",
+      "cost_usd": 0.06,
+      "final_file": "bgm-theme.mp3",
+      "final_duration_s": 105.0,
+      "processing": "trimmed to 105s loop, loudnorm -20 LUFS, fade in 3s / fade out 5s, 96kbps mp3",
+      "deployed_path": "/home/hatch/workspace/gita-game-build/www/audio/bgm-theme.mp3"
+    },
+    {
+      "key": "fog",
+      "title": "Fog of Despair",
+      "title_cn": "迷雾",
+      "use": "fog of despair scene",
+      "engine": "unifically",
+      "model": "suno-ai/music",
+      "mv": "chirp-hawk",
+      "make_instrumental": true,
+      "task_id": "5040ec81-c8b1-44db-8932-c447064c6a02",
+      "choices": [
+        {
+          "choice": 1,
+          "clip_id": "70008fbe-c6e3-4af1-b974-8523ced09482",
+          "duration_s": 168.8,
+          "mean_volume_db": -16.0,
+          "selected": true
+        },
+        {
+          "choice": 2,
+          "clip_id": "95da0cf2-5aa5-4c10-a962-98a3f09baf8e",
+          "duration_s": 144.0,
+          "mean_volume_db": -17.4,
+          "selected": false
+        }
+      ],
+      "selected_choice": 1,
+      "selected_source_duration_s": 168.8,
+      "selection_basis": "mean volume (energy proxy) + duration, following shengli-game ledger precedent; no human audition by generator",
+      "style": "dark oppressive orchestral, low strings drone, distant war horns, fog of despair on a battlefield, slow, heavy, seamless loop",
+      "cost_usd": 0.06,
+      "final_file": "bgm-fog.mp3",
+      "final_duration_s": 105.0,
+      "processing": "trimmed to 105s loop, loudnorm -20 LUFS, fade in 3s / fade out 5s, 96kbps mp3",
+      "deployed_path": "/home/hatch/workspace/gita-game-build/www/audio/bgm-fog.mp3"
+    },
+    {
+      "key": "dialogue",
+      "title": "The Sacred Dialogue",
+      "title_cn": "对话庄严",
+      "use": "sacred dialogue scene",
+      "engine": "unifically",
+      "model": "suno-ai/music",
+      "mv": "chirp-hawk",
+      "make_instrumental": true,
+      "task_id": "2a411462-7d81-41a8-9253-15fb14708b8b",
+      "choices": [
+        {
+          "choice": 1,
+          "clip_id": "8ff23fcc-84c5-4838-8ed2-38e0abee4d6b",
+          "duration_s": 124.0,
+          "mean_volume_db": -16.7,
+          "selected": false
+        },
+        {
+          "choice": 2,
+          "clip_id": "186e8e7c-576e-4396-869d-dcfd88f62d47",
+          "duration_s": 124.1,
+          "mean_volume_db": -16.6,
+          "selected": true
+        }
+      ],
+      "selected_choice": 2,
+      "selected_source_duration_s": 124.1,
+      "selection_basis": "mean volume (energy proxy) + duration, following shengli-game ledger precedent; no human audition by generator",
+      "style": "serene majestic orchestral, harp and strings dialogue, wise calm sacred conversation mood, gentle tanpura-like drone under warm strings, seamless loop",
+      "cost_usd": 0.06,
+      "final_file": "bgm-dialogue.mp3",
+      "final_duration_s": 105.0,
+      "processing": "trimmed to 105s loop, loudnorm -20 LUFS, fade in 3s / fade out 5s, 96kbps mp3",
+      "deployed_path": "/home/hatch/workspace/gita-game-build/www/audio/bgm-dialogue.mp3"
+    },
+    {
+      "key": "vishva",
+      "title": "Vishvarupa Cosmic Form",
+      "title_cn": "宇宙相",
+      "use": "cosmic form revelation climax",
+      "engine": "unifically",
+      "model": "suno-ai/music",
+      "mv": "chirp-hawk",
+      "make_instrumental": true,
+      "task_id": "210b64d8-948f-4077-915b-da8f4f95832a",
+      "choices": [
+        {
+          "choice": 1,
+          "clip_id": "a2b814be-bcbc-439b-9c1f-037c837454d8",
+          "duration_s": 152.9,
+          "mean_volume_db": -17.2,
+          "selected": false
+        },
+        {
+          "choice": 2,
+          "clip_id": "26d4d7f6-ea8e-47d3-a988-1a562ba34553",
+          "duration_s": 142.8,
+          "mean_volume_db": -17.0,
+          "selected": true
+        }
+      ],
+      "selected_choice": 2,
+      "selected_source_duration_s": 142.8,
+      "selection_basis": "mean volume (energy proxy) + duration, following shengli-game ledger precedent; no human audition by generator",
+      "style": "massive epic orchestral climax, huge choir, cosmic revelation, thousand suns rising, thunderous brass and full symphony at maximum grandeur, seamless loop",
+      "cost_usd": 0.06,
+      "final_file": "bgm-vishva.mp3",
+      "final_duration_s": 105.0,
+      "processing": "trimmed to 105s loop, loudnorm -20 LUFS, fade in 3s / fade out 5s, 96kbps mp3",
+      "deployed_path": "/home/hatch/workspace/gita-game-build/www/audio/bgm-vishva.mp3"
+    },
+    {
+      "key": "dawn",
+      "title": "Dawn of Awakening",
+      "title_cn": "破晓",
+      "use": "dawn of awakening scene",
+      "engine": "unifically",
+      "model": "suno-ai/music",
+      "mv": "chirp-hawk",
+      "make_instrumental": true,
+      "task_id": "8ee652ac-ad82-418e-afc5-7e4ea55eb481",
+      "choices": [
+        {
+          "choice": 1,
+          "clip_id": "fd9a0718-7e5d-4da0-bdb3-5b6021550a4f",
+          "duration_s": 119.3,
+          "mean_volume_db": -19.1,
+          "selected": false
+        },
+        {
+          "choice": 2,
+          "clip_id": "4b835b86-6a16-4aee-b837-0b87a7c8e093",
+          "duration_s": 125.0,
+          "mean_volume_db": -17.8,
+          "selected": true
+        }
+      ],
+      "selected_choice": 2,
+      "selected_source_duration_s": 125.0,
+      "selection_basis": "mean volume (energy proxy) + duration, following shengli-game ledger precedent; no human audition by generator",
+      "style": "triumphant dawn orchestral, golden sunrise after darkness, soaring strings and choir, awakening and resolve, seamless loop",
+      "cost_usd": 0.06,
+      "final_file": "bgm-dawn.mp3",
+      "final_duration_s": 105.0,
+      "processing": "trimmed to 105s loop, loudnorm -20 LUFS, fade in 3s / fade out 5s, 96kbps mp3",
+      "deployed_path": "/home/hatch/workspace/gita-game-build/www/audio/bgm-dawn.mp3"
+    },
+    {
+      "key": "finale",
+      "title": "Gita Finale Theme",
+      "title_cn": "终章",
+      "use": "finale",
+      "engine": "unifically",
+      "model": "suno-ai/music",
+      "mv": "chirp-hawk",
+      "make_instrumental": true,
+      "task_id": "406370d0-2a40-4fbc-a4fb-7101b9044066",
+      "choices": [
+        {
+          "choice": 1,
+          "clip_id": "568090f4-479a-45c0-96d2-2f4be371c91b",
+          "duration_s": 104.4,
+          "mean_volume_db": -18.1,
+          "selected": false
+        },
+        {
+          "choice": 2,
+          "clip_id": "d6f228dd-eec8-48de-a9ac-6c02bd821fff",
+          "duration_s": 117.2,
+          "mean_volume_db": -17.8,
+          "selected": true
+        }
+      ],
+      "selected_choice": 2,
+      "selected_source_duration_s": 117.2,
+      "selection_basis": "mean volume (energy proxy) + duration, following shengli-game ledger precedent; no human audition by generator",
+      "style": "majestic epic orchestral, full triumphant main theme reprise, full symphony and choir, heroic finale, seamless loop",
+      "cost_usd": 0.06,
+      "final_file": "bgm-finale.mp3",
+      "final_duration_s": 105.0,
+      "processing": "trimmed to 105s loop, loudnorm -20 LUFS, fade in 3s / fade out 5s, 96kbps mp3",
+      "deployed_path": "/home/hatch/workspace/gita-game-build/www/audio/bgm-finale.mp3"
+    }
+  ]
+}

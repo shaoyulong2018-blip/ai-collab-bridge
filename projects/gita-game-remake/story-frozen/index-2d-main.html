@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>薄伽梵歌 · 阿周那的战场 | The Bhagavad Gita — Arjuna's Battlefield</title>
+<meta name="description" content="雾起战场，心随歌醒。陪阿周那走出俱卢战场的迷雾——一部可以走完的《薄伽梵歌》互动故事游戏。Walk with Arjuna out of the fog of Kurukshetra.">
+<meta property="og:title" content="薄伽梵歌 · 阿周那的战场">
+<meta property="og:description" content="雾起战场，心随歌醒——陪阿周那走出迷雾，走向开悟。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flowersong.co/show/gita-game/">
+<meta property="og:image" content="https://flowersong.co/show/gita-game/og-wide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="薄伽梵歌 · 阿周那的战场">
+<meta name="twitter:description" content="雾起战场，心随歌醒——陪阿周那走出迷雾，走向开悟。">
+<meta name="twitter:image" content="https://flowersong.co/show/gita-game/og-wide.jpg">
+<link rel="icon" href="og-square.jpg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#f3e9d2;--gold:#e8b34b;--gold2:#c98f2a;--deep:#10151d;--panel:rgba(16,21,29,.92);--line:rgba(232,179,75,.35)}
+html,body{height:100%;background:#0b0f14;color:var(--ink);font-family:"Noto Serif SC","Songti SC",serif;overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+/* ---------- top bar ---------- */
+#topbar{height:52px;flex:0 0 52px;display:flex;align-items:center;gap:8px;padding:0 10px;background:linear-gradient(180deg,rgba(8,10,14,.95),rgba(8,10,14,.75));border-bottom:1px solid var(--line);z-index:30}
+#topbar .ttl{font-size:16px;letter-spacing:2px;color:var(--gold);white-space:nowrap}
+#topbar .sub{font-size:10px;opacity:.65;white-space:nowrap}
+#topbar .sp{flex:1}
+.tbtn{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:5px 11px;font-size:12px}
+.tbtn.on{color:var(--gold);border-color:var(--gold)}
+#stampBar{display:flex;align-items:center;gap:3px;font-size:11px;opacity:.9}
+#stampBar .st{width:15px;height:15px;border-radius:50%;border:1px solid var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:transparent}
+#stampBar .st.got{background:radial-gradient(circle at 35% 35%,#ffe9a8,var(--gold2));color:#3a2703;border-color:#ffe9a8}
+/* ---------- map ---------- */
+#mapwrap{position:relative;flex:1;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#2c3745,#0b0f14 78%)}
+#mapImg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:filter 1.2s}
+#mapStage,#mapImg{transform:none!important}
+#mapStage{position:absolute;overflow:hidden;border-radius:6px;box-shadow:0 0 60px rgba(0,0,0,.55)}
+#litZones{position:absolute;inset:0;pointer-events:none;z-index:2}
+.litZone{position:absolute;width:20%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,198,90,.38),rgba(255,170,60,.12) 45%,rgba(255,170,60,0) 70%);mix-blend-mode:screen}
+#fogLayer{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(196,206,216,.55),rgba(160,172,186,.88) 75%);transition:opacity 1.6s;mix-blend-mode:screen}
+#dawnLayer{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(255,190,80,.55),rgba(255,140,40,0) 62%);opacity:0;transition:opacity 2s}
+#nadiLayer{position:absolute;inset:0;pointer-events:none;z-index:3}
+#nadiLayer svg{width:100%;height:100%;display:block}
+.nadiBase{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.nadiFlow{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:.1 7;animation:nadiDash 4.6s linear infinite}
+@keyframes nadiDash{to{stroke-dashoffset:-70.1}}
+@media (prefers-reduced-motion: reduce){.nadiFlow{animation:none}}
+#guruLayer{position:absolute;left:50%;top:-1%;width:35%;transform:translateX(-50%);pointer-events:none;z-index:1;opacity:.08;transition:opacity 2.4s ease}
+#arriveOverlay{background:rgba(4,6,9,.84);z-index:70}
+#arriveOverlay .card{background:linear-gradient(180deg,rgba(26,21,12,.93),rgba(10,10,14,.97));text-align:center}
+#arriveGuru{width:64%;max-width:300px;display:block;margin:0 auto}
+#arriveFig{width:128px;margin:-30px auto 0;position:relative;z-index:2}
+#arriveGuru{position:relative;z-index:2}
+.mergeWrap{position:relative}
+.glowA,.glowB,.glowM{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,216,130,.8),rgba(255,180,70,.32) 46%,rgba(255,170,60,0) 70%);z-index:1}
+.glowA{width:240px;height:240px;transform:translate(-50%,-80%);opacity:.85;animation:mergeA 7.5s ease-in-out both}
+.glowB{width:220px;height:220px;transform:translate(-50%,-20%);opacity:.85;animation:mergeB 7.5s ease-in-out both}
+.glowM{width:360px;height:360px;transform:translate(-50%,-50%) scale(1);opacity:.8;animation:mergeM 7.5s ease-in-out both,breathGlow 8s ease-in-out 7.5s infinite alternate}
+@keyframes mergeA{0%{transform:translate(-50%,-118%);opacity:.45}60%,100%{transform:translate(-50%,-80%);opacity:.85}}
+@keyframes mergeB{0%{transform:translate(-50%,18%);opacity:.45}60%,100%{transform:translate(-50%,-20%);opacity:.85}}
+@keyframes mergeM{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}60%,100%{opacity:.8;transform:translate(-50%,-50%) scale(1)}}
+@keyframes breathGlow{from{opacity:.72}to{opacity:.92}}
+#soham{position:relative;z-index:6;text-align:center;margin:10px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:30px;letter-spacing:.18em;color:#ffe9a8;text-shadow:0 0 18px rgba(255,190,80,.95),0 0 42px rgba(255,160,40,.55),0 2px 10px rgba(0,0,0,.65);animation:sohamIn 7.5s ease-in-out both;pointer-events:none;white-space:nowrap}
+@keyframes sohamIn{0%,45%{opacity:0}100%{opacity:1}}
+#arriveFig img.base{width:100%;display:block;position:relative}
+#arriveFig img.worn{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#arriveTitle{color:var(--gold);letter-spacing:5px;margin:12px 0 2px}
+#arriveTap{opacity:.75;font-size:13px;margin-top:10px}
+/* ===== finale awakening animation (Bruce 2026-11-20) ===== */
+#finaleOverlay{background:rgba(3,4,8,.97);z-index:80;padding:0}
+.finStage{position:relative;width:min(480px,100%);height:100%;max-height:840px;overflow:hidden;background:#070a12;transition:opacity 1.1s ease}
+#finaleOverlay.finOut .finStage{opacity:0}
+.finBg{position:absolute;inset:0;background:url("scene-dawn.jpg") center/cover;z-index:0}
+#finaleOverlay.play .finBg{animation:finBgK 26s ease both}
+@keyframes finBgK{0%{filter:brightness(.45) saturate(.6)}35%{filter:brightness(.75) saturate(.95)}100%{filter:brightness(.85) saturate(1)}}
+.finNebula{position:absolute;inset:-4%;background:url("scene-vishva.jpg") center/cover;mix-blend-mode:screen;opacity:0;z-index:1;-webkit-mask-image:radial-gradient(circle at 50% 52%,#000 26%,transparent 72%);mask-image:radial-gradient(circle at 50% 52%,#000 26%,transparent 72%)}
+#finaleOverlay.play .finNebula{animation:finNebK 8s ease 15.5s both}
+@keyframes finNebK{0%{opacity:0;transform:scale(1.16)}100%{opacity:.8;transform:scale(1.02)}}
+.finFog{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(200,210,222,.85),rgba(165,178,195,.97) 78%);mix-blend-mode:screen;opacity:.95}
+#finaleOverlay.play .finFog{animation:finFogK 6s ease .3s both}
+@keyframes finFogK{0%{opacity:.95;transform:translateX(0)}100%{opacity:0;transform:translateX(3.5%)}}
+.finGuru{position:absolute;left:50%;top:1%;width:42%;transform:translateX(-50%);z-index:5;opacity:0}
+#finaleOverlay.play .finGuru{animation:finFadeIn 3.5s ease 1s both}
+@keyframes finFadeIn{from{opacity:0}to{opacity:1}}
+.finBeam{position:absolute;left:50%;top:34%;width:34px;height:46%;transform:translateX(-50%) scaleY(0);transform-origin:50% 100%;z-index:3;background:linear-gradient(90deg,transparent,rgba(255,225,150,.55) 45%,rgba(255,246,214,.85) 50%,rgba(255,225,150,.55) 55%,transparent);filter:blur(1px);opacity:0}
+#finaleOverlay.play .finBeam{animation:finBeamK 8s ease 3.4s both}
+@keyframes finBeamK{0%{transform:translateX(-50%) scaleY(0);opacity:0}12%{opacity:.9}100%{transform:translateX(-50%) scaleY(1);opacity:.75}}
+#finDots{position:absolute;inset:0;z-index:4;pointer-events:none}
+.finDot{position:absolute;left:50%;width:17px;height:17px;border-radius:50%;transform:translate(-50%,-50%) scale(.5);opacity:.22;background:radial-gradient(circle at 42% 38%,#fff8dc,var(--ck,#ffd873) 58%,rgba(0,0,0,0) 78%)}
+#finaleOverlay.play .finDot{animation:finDotK 1.3s ease both}
+@keyframes finDotK{0%{opacity:.22;transform:translate(-50%,-50%) scale(.5);box-shadow:0 0 0 0 rgba(0,0,0,0)}55%{opacity:1;transform:translate(-50%,-50%) scale(1.4);box-shadow:0 0 24px 11px var(--ck)}100%{opacity:1;transform:translate(-50%,-50%) scale(1);box-shadow:0 0 15px 7px var(--ck)}}
+.finHalo{position:absolute;left:50%;top:61%;width:300px;height:300px;transform:translate(-50%,-50%) scale(.5);border-radius:50%;z-index:3;background:radial-gradient(circle,rgba(255,220,140,.75),rgba(255,180,70,.28) 48%,rgba(255,170,60,0) 70%);opacity:0;pointer-events:none}
+#finaleOverlay.play .finHalo{animation:finHaloK 7s ease 10.5s both}
+@keyframes finHaloK{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}100%{opacity:.85;transform:translate(-50%,-54%) scale(1.05)}}
+.finArj{position:absolute;left:50%;top:43.5%;height:36%;transform:translate(-50%,90px);z-index:4;opacity:0}
+#finaleOverlay.play .finArj{animation:finArjK 7.5s ease 10s both}
+@keyframes finArjK{0%{opacity:0;transform:translate(-50%,90px);filter:drop-shadow(0 0 6px rgba(255,205,100,.15))}35%{opacity:1}100%{opacity:1;transform:translate(-50%,0);filter:drop-shadow(0 0 22px rgba(255,205,100,.75))}}
+.finOrb{position:absolute;left:50%;border-radius:50%;z-index:3;pointer-events:none;background:radial-gradient(circle,rgba(255,232,170,.95),rgba(255,190,80,.4) 46%,rgba(255,170,60,0) 70%);opacity:0;transform:translate(-50%,-50%)}
+.finOrbA{width:120px;height:120px}
+.finOrbB{width:104px;height:104px}
+#finaleOverlay.play .finOrbA{animation:finOrbAK 6s ease 13.5s both}
+#finaleOverlay.play .finOrbB{animation:finOrbBK 6s ease 13.5s both}
+@keyframes finOrbAK{0%{top:52%;opacity:0}25%{opacity:.9}100%{top:42.5%;opacity:.95}}
+@keyframes finOrbBK{0%{top:35.5%;opacity:0}25%{opacity:.9}100%{top:41.5%;opacity:.95}}
+.finOrbM{position:absolute;left:50%;top:42%;width:340px;height:340px;transform:translate(-50%,-50%) scale(.45);border-radius:50%;z-index:3;background:radial-gradient(circle,rgba(255,238,190,.95),rgba(255,196,90,.38) 46%,rgba(255,170,60,0) 70%);opacity:0;pointer-events:none}
+#finaleOverlay.play .finOrbM{animation:finOrbMK 5.5s ease 18.5s both}
+@keyframes finOrbMK{0%{opacity:0;transform:translate(-50%,-50%) scale(.45)}55%{opacity:.9}100%{opacity:.85;transform:translate(-50%,-50%) scale(1.12)}}
+#finStars{position:absolute;left:0;right:0;top:30%;bottom:0;z-index:6;pointer-events:none;opacity:0}
+#finaleOverlay.play #finStars{animation:finFadeIn 3.5s ease 16s both}
+.finStar{position:absolute;border-radius:50%;background:#fff6da;box-shadow:0 0 6px 2px rgba(255,230,160,.8);animation:finTw 2.8s ease-in-out infinite alternate}
+@keyframes finTw{from{opacity:.25}to{opacity:1}}
+.finSoham{position:absolute;left:0;right:0;top:81%;z-index:7;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:34px;letter-spacing:.18em;color:#ffe9a8;text-shadow:0 0 18px rgba(255,190,80,.95),0 0 46px rgba(255,160,40,.55),0 2px 10px rgba(0,0,0,.65);opacity:0;pointer-events:none}
+#finaleOverlay.play .finSoham{animation:finFadeIn 3.5s ease 20.8s both}
+.finCap{position:absolute;left:0;right:0;bottom:3.2%;z-index:8;padding:0 9%;text-align:center;font-size:15px;line-height:1.75;color:#f6ecd4;text-shadow:0 1px 6px #000,0 0 14px rgba(0,0,0,.8);opacity:0;pointer-events:none}
+#finaleOverlay.play .finCap{animation:finCapK 26s linear both}
+@keyframes finCapK{0%,66%{opacity:0}75%{opacity:1}89%{opacity:1}96%,100%{opacity:0}}
+#finSkip{position:absolute;top:12px;right:12px;z-index:9;background:rgba(10,12,18,.55);border:1px solid var(--line);color:#f3e9d2;border-radius:18px;padding:7px 16px;font-size:13px;letter-spacing:2px;cursor:pointer}
+#mapFig{position:absolute;width:96px;transform:translate(-50%,-94%);transition:left 1.1s ease-in-out,top 1.1s ease-in-out;z-index:6;pointer-events:none}
+#mapFig.mounted{width:120px}
+#mapFig img.base{width:100%;display:block;position:relative;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+#mapFig img.worn{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#mapFig .figShadow{position:absolute;left:50%;bottom:-2%;width:74%;height:9%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(20,16,8,.5),rgba(20,16,8,0) 70%)}
+#mapFig .figShadow.mount{width:88%;height:7%}
+.pin{position:absolute;transform:translate(-50%,-100%);z-index:5;background:none;border:none;text-align:center;width:96px;--rise:44px}
+.pin .nm{display:block;font-size:11px;color:#fff;text-shadow:0 1px 4px #000,0 0 8px #000;letter-spacing:1px}
+.pin .dotWrap{position:relative;display:block;width:66px;height:28px;margin:0 auto;transform:translateY(14px)}
+.pin .dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#fff8dc,var(--ck,#ffd873) 55%,var(--ck,#e8a83e));box-shadow:0 0 10px 3px rgba(255,205,95,.5),0 0 22px 8px rgba(255,180,70,.20)}
+@keyframes dotBreathe{from{transform:translate(-50%,-50%) scale(1);box-shadow:0 0 12px 4px rgba(255,215,110,.65),0 0 26px 10px rgba(255,190,80,.30)}to{transform:translate(-50%,-50%) scale(1.3);box-shadow:0 0 20px 8px rgba(255,225,140,.9),0 0 40px 16px rgba(255,195,85,.45)}}
+.pin .motes{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.pin .mote{position:absolute;left:var(--mx,0px);bottom:0;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:radial-gradient(circle,#fff6cf,#e8b34b);box-shadow:0 0 7px 2px rgba(255,205,95,.55);opacity:0;animation:moteRise 3.8s linear infinite;will-change:transform,opacity}
+@keyframes moteRise{0%{transform:translate(0,0) scale(.55);opacity:0}16%{opacity:.95}68%{opacity:.5}100%{transform:translate(var(--drift,3px),calc(var(--rise) * -1)) scale(1.05);opacity:0}}
+.pin.next{--rise:62px}
+.pin.next .dot{width:15px;height:15px;background:radial-gradient(circle at 42% 38%,#fffdf2,var(--ck,#ffe9a8) 55%,var(--ck,#f2b84b));animation:dotBreathe 2.6s ease-in-out infinite alternate;will-change:transform,box-shadow}
+.pin.done{--rise:26px}
+.pin.done .dot{width:12px;height:12px;background:radial-gradient(circle at 42% 38%,#fffbe8,var(--ck,#ffdf8e) 55%,var(--ck,#eda93f));box-shadow:0 0 13px 4px rgba(255,208,100,.62),0 0 28px 11px rgba(255,185,75,.28)}
+.pin.lock{opacity:.38;filter:grayscale(.7)}
+.pin.lock .dot{background:radial-gradient(circle at 42% 38%,#eae4d3,#b3a687 60%,#877a5c);box-shadow:0 0 6px 2px rgba(230,210,160,.22)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,179,75,.55)}70%{box-shadow:0 0 0 13px rgba(232,179,75,0)}100%{box-shadow:0 0 0 0 rgba(232,179,75,0)}}
+.pin.hide{display:none}
+@media (prefers-reduced-motion:reduce){.pin .dot,.pin .mote{animation:none}.pin .mote{display:none}}
+/* ---------- bottom bar ---------- */
+#botbar{flex:0 0 60px;display:flex;background:rgba(8,10,14,.94);border-top:1px solid var(--line);z-index:30}
+.bbtn{flex:1;background:none;border:none;color:var(--ink);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
+.bbtn .ic{font-size:19px}
+.bbtn.lock{opacity:.4}
+.bbtn .lk{position:absolute;top:5px;right:calc(50% - 20px);font-size:9px}
+/* ---------- overlays ---------- */
+.ov{position:fixed;inset:0;background:rgba(4,6,9,.66);display:none;z-index:60;align-items:center;justify-content:center;padding:14px}
+.ov.show{display:flex}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow-y:auto;padding:20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.card h2{color:var(--gold);font-size:19px;letter-spacing:2px;text-align:center;margin-bottom:8px}
+.card h3{color:var(--gold);font-size:15px;margin:14px 0 6px;letter-spacing:1px}
+.card p{font-size:14px;line-height:1.75;opacity:.94}
+.bigbtn{display:block;width:100%;margin:14px auto 4px;background:linear-gradient(180deg,#f0c268,var(--gold2));color:#2e1f04;border:none;border-radius:26px;padding:13px;font-size:16px;letter-spacing:3px;font-weight:700;box-shadow:0 6px 18px rgba(201,143,42,.4)}
+.ghostbtn{display:block;width:100%;margin:8px auto;background:none;color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:10px;font-size:13px}
+input.txt{width:100%;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:11px;font-size:15px;margin:6px 0}
+.err{color:#ff9c8a;font-size:12px;min-height:16px;text-align:center}
+.center{text-align:center}
+/* intro */
+#introOverlay{background:rgba(4,6,9,.45)}
+#introOverlay .card{background:linear-gradient(180deg,rgba(14,18,26,.88),rgba(14,18,26,.96));text-align:center}
+#introOverlay .one{font-size:17px;line-height:1.9;margin:10px 2px}
+/* guide */
+#gdOverlay .card{text-align:center}
+#gdDots{display:flex;gap:6px;justify-content:center;margin:10px}
+#gdDots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}
+#gdDots i.on{background:var(--gold)}
+/* scene */
+#sceneOv{padding:0;background:#000}
+#sceneBox{position:relative;width:100%;height:100%;max-width:640px;margin:0 auto;overflow:hidden}
+#bgWrap{position:absolute;inset:0;overflow:hidden;perspective:1100px;background:#0a0d12;animation:kenburns 30s ease-in-out infinite alternate}
+#sceneBg,#sceneBg2{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--bsc,1));transform-origin:var(--box,50%) var(--boy,50%);transition:transform 1s ease}
+#sceneBg2{opacity:0}
+#sceneBg2.show{opacity:1}
+#sceneBg2.turn{animation:pageTurn .72s cubic-bezier(.22,.7,.3,1) both}
+@keyframes pageTurn{0%{transform:perspective(1100px) rotateY(-16deg) translateX(4.5%) scale(var(--bsc,1));filter:brightness(1.16)}100%{transform:perspective(1100px) rotateY(0deg) translateX(0) scale(var(--bsc,1));filter:brightness(1)}}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.045) translate(-0.7%,0.9%)}}
+#sceneFog{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(190,200,212,.4),rgba(150,162,178,.8) 78%);mix-blend-mode:screen;pointer-events:none;transition:opacity 1.4s}
+#sceneFig{position:absolute;bottom:23%;left:50%;transform:translateX(-50%);height:34%;z-index:3;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55));animation:figBob 6.5s ease-in-out infinite alternate}
+#sceneFig img.base{height:100%}
+#sceneFig img.worn{position:absolute;inset:0;height:100%;width:100%;object-fit:contain}
+#dlgBox{position:absolute;left:0;right:0;bottom:0;z-index:5;background:linear-gradient(180deg,rgba(8,10,14,0),rgba(8,10,14,.93) 22%);padding:34px 16px 16px;min-height:31%}
+#dlgWho{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+#dlgWho img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 16%;border:1px solid var(--gold);background:radial-gradient(circle,rgba(240,194,104,.38),rgba(240,194,104,.04) 72%);box-shadow:0 0 16px rgba(240,194,104,.45)}
+#dlgName{color:var(--gold);font-size:14px;letter-spacing:2px}
+#dlgText{font-size:16px;line-height:1.85;min-height:56px;text-shadow:0 1px 3px #000}
+#dlgNext{margin-top:8px;text-align:right;font-size:12px;opacity:.75;animation:pulse 1.6s infinite}
+#sceneTop{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;padding:10px 12px;background:linear-gradient(180deg,rgba(5,7,10,.85),transparent)}
+#sceneTop .nm{color:var(--gold);letter-spacing:2px;font-size:15px;text-shadow:0 1px 4px #000}
+#sceneAct{position:absolute;left:0;right:0;bottom:33%;z-index:4;display:none;text-align:center;padding:0 18px}
+.actbtn{display:inline-block;margin:5px;background:linear-gradient(180deg,#f0c268,var(--gold2));color:#2e1f04;border:none;border-radius:24px;padding:12px 22px;font-size:15px;letter-spacing:1px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.actbtn.breath{animation:pulse 2.4s infinite}
+.choicebtn{display:block;width:100%;margin:6px 0;background:rgba(12,16,24,.88);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px;font-size:14px;text-align:left;line-height:1.6}
+.choicebtn.right{border-color:#8fd18a;color:#cdebc9}
+.choicebtn.wrong{border-color:#e07a5f;color:#f3c1b4}
+.hotspot{position:absolute;z-index:4;transform:translate(-50%,-50%);background:rgba(10,14,20,.55);border:1px solid var(--line);color:#fff;border-radius:20px;padding:7px 13px;font-size:13px;text-shadow:0 1px 3px #000}
+.hotspot.found{border-color:#8fd18a;color:#cdebc9;background:rgba(20,40,20,.65)}
+.hotspot.miss{opacity:.45}
+#qbWhy{font-size:13px;line-height:1.7;background:rgba(255,255,255,.05);border-left:3px solid var(--gold);padding:9px 11px;margin-top:9px;display:none;text-align:left}
+/* ---- layered living scene: tint / mist / chariot / flags / dust / light ---- */
+#sceneTint{position:absolute;inset:0;z-index:1;pointer-events:none;transition:background 1s}
+#sceneFog{z-index:2}
+.mistBand{position:absolute;left:-12%;width:124%;height:26%;z-index:1;pointer-events:none;background:radial-gradient(ellipse 60% 100% at 30% 50%,rgba(205,218,232,.32),rgba(205,218,232,0) 70%),radial-gradient(ellipse 55% 100% at 72% 50%,rgba(205,218,232,.26),rgba(205,218,232,0) 70%);mix-blend-mode:screen;opacity:.55}
+.mistBand.m1{top:33%;animation:mistDrift 37s ease-in-out infinite alternate}
+.mistBand.m2{top:63%;height:23%;z-index:3;opacity:.38;animation:mistDrift 49s ease-in-out infinite alternate-reverse}
+@keyframes mistDrift{from{transform:translateX(-3.5%)}to{transform:translateX(3.5%)}}
+#sceneFig img.base{position:relative;display:block}
+#sceneFig .figShadow{position:absolute;left:50%;bottom:-2%;width:76%;height:9%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(20,16,8,.5),rgba(20,16,8,0) 70%)}
+#sceneChariot{position:absolute;left:2%;bottom:20.5%;height:49%;z-index:2;display:none;pointer-events:none}
+#sceneBox.plateau #sceneChariot{display:block}
+#sceneBox.plateau #sceneFig{left:67%}
+#sceneChariot .chShadow{position:absolute;left:6%;bottom:-1.5%;width:92%;height:6%;border-radius:50%;background:radial-gradient(ellipse,rgba(15,10,4,.55),rgba(15,10,4,0) 70%)}
+#sceneChariot img{height:100%;display:block;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4));animation:chariotBob 7.5s ease-in-out infinite alternate}
+@keyframes chariotBob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+@keyframes figBob{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-3px)}}
+.flagEl{position:absolute;pointer-events:none;transform-origin:3% 50%;animation:flagWave 3.9s ease-in-out infinite alternate;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+@keyframes flagWave{from{transform:rotate(-1.7deg) skewY(-1.1deg)}to{transform:rotate(1.9deg) skewY(1.5deg)}}
+.scFlag{display:none;z-index:3}
+#sceneBox.plateau .scFlag{display:block}
+.scFlag.fGold{right:4%;top:13%;height:128px}
+.scFlag.fRed{left:5%;top:37%;height:76px;opacity:.85;animation-delay:-1.7s}
+.mapFlag{z-index:2;height:9.5%}
+#dustLayer{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 18% 30%,rgba(255,226,160,.85),rgba(255,226,160,0) 62%),radial-gradient(1.6px 1.6px at 66% 16%,rgba(255,226,160,.8),rgba(255,226,160,0) 62%),radial-gradient(1.4px 1.4px at 82% 44%,rgba(255,226,160,.75),rgba(255,226,160,0) 62%),radial-gradient(1.8px 1.8px at 38% 58%,rgba(255,226,160,.7),rgba(255,226,160,0) 62%),radial-gradient(1.3px 1.3px at 52% 24%,rgba(255,226,160,.8),rgba(255,226,160,0) 62%),radial-gradient(1.5px 1.5px at 26% 74%,rgba(255,226,160,.6),rgba(255,226,160,0) 62%),radial-gradient(1.2px 1.2px at 90% 68%,rgba(255,226,160,.65),rgba(255,226,160,0) 62%);animation:dustFloat 23s ease-in-out infinite alternate}
+@keyframes dustFloat{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+#lightBreath{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at 78% 12%,rgba(255,196,92,.20),rgba(255,196,92,0) 55%);mix-blend-mode:screen;animation:lightBreath 9s ease-in-out infinite alternate}
+@keyframes lightBreath{from{opacity:.45}to{opacity:1}}
+.conchTap{display:block;height:158px;margin:0 auto;cursor:pointer;filter:drop-shadow(0 0 18px rgba(240,194,104,.55));animation:figFloat 5s ease-in-out infinite alternate}
+.conchHint{margin-top:2px;font-size:14px;letter-spacing:2px;color:var(--gold);text-shadow:0 1px 4px #000}
+.tapRipple{position:absolute;left:50%;top:34%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;animation:rippleGo .65s ease-out both}
+@keyframes rippleGo{from{box-shadow:0 0 0 0 rgba(240,194,104,.55);opacity:1}to{box-shadow:0 0 0 52px rgba(240,194,104,0);opacity:0}}
+.hotspot{animation:hotPulse 2.6s ease-in-out infinite alternate}
+.figHot{position:absolute;transform:translate(-50%,-100%);background:none;border:0;padding:0;cursor:pointer;z-index:6;-webkit-tap-highlight-color:transparent;text-align:center}
+.figHot img{height:100%;display:block;margin:0 auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));pointer-events:none}
+.figHot .figNm{display:inline-block;margin-top:2px;background:rgba(8,10,14,.72);color:#e8ddc4;border:1px solid rgba(216,178,90,.45);border-radius:999px;padding:2px 10px;font-size:12px;letter-spacing:1px;pointer-events:none;transition:background .3s,color .3s,box-shadow .3s}
+.figHot.found img{filter:drop-shadow(0 0 14px rgba(255,205,92,.95)) drop-shadow(0 6px 6px rgba(0,0,0,.4));animation:figFound .7s ease}
+.figHot.found .figNm{background:var(--gold);color:#231a06;box-shadow:0 0 14px rgba(255,205,92,.8)}
+@keyframes figFound{0%{transform:translate(-50%,-100%) scale(1)}35%{transform:translate(-50%,-107%) scale(1.05)}100%{transform:translate(-50%,-100%) scale(1)}}
+@keyframes hotPulse{from{box-shadow:0 0 6px rgba(240,194,104,.25)}to{box-shadow:0 0 16px rgba(240,194,104,.55)}}
+.quizArt{display:block;height:88px;margin:0 auto 2px;filter:drop-shadow(0 0 14px rgba(240,194,104,.5));animation:figFloat 6s ease-in-out infinite alternate}
+@keyframes figFloat{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+#dlgWho img.pop{animation:faceIn .45s ease}
+@keyframes faceIn{from{transform:scale(.82);opacity:.35}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){#bgWrap,.mistBand,#dustLayer,#lightBreath,#sceneChariot img,#sceneFig,.flagEl,.quizArt,#sceneBg2.turn{animation:none!important}}
+/* panels */
+.figwrap{position:relative;width:190px;margin:4px auto}
+.figwrap img.base{width:100%;display:block}
+.figwrap img.worn{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.cell{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:8px 4px;text-align:center}
+.cell img{width:52px;height:52px;object-fit:contain}
+.cell .cn{font-size:11px;margin-top:3px;line-height:1.35}
+.cell .cv{font-size:10px;color:var(--gold)}
+.cell.unowned{opacity:.38;filter:grayscale(1)}
+.cell .slot{font-size:9px;opacity:.6}
+.rar-普通{color:#cfd6dd}.rar-稀有{color:#7db4e8}.rar-史诗{color:#c99ae8}.rar-传说{color:#f0c268}
+/* drop */
+#dropOverlay .card{text-align:center}
+#dropImg{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(240,194,104,.55))}
+#dropCeleb{font-size:22px;color:var(--gold);letter-spacing:4px}
+/* chat */
+#chatFab{position:fixed;right:14px;bottom:74px;z-index:55;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:rgba(14,18,26,.92);color:var(--gold);font-size:11px;line-height:1.25;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+#chatPanel{position:fixed;right:10px;bottom:134px;z-index:56;width:min(330px,92vw);height:430px;max-height:60vh;background:var(--panel);border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;overflow:hidden}
+#chatPanel.show{display:flex}
+#chatHead{padding:11px 13px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+#chatHead b{color:var(--gold);letter-spacing:2px;font-size:14px}
+#chatLog{flex:1;overflow-y:auto;padding:11px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:88%;padding:8px 11px;border-radius:12px;font-size:13px;line-height:1.65}
+.msg.bot{background:rgba(232,179,75,.13);align-self:flex-start}
+.msg.me{background:rgba(255,255,255,.1);align-self:flex-end}
+#chatRow{display:flex;border-top:1px solid var(--line)}
+#chatText{flex:1;background:none;border:none;color:var(--ink);padding:11px;font-size:14px}
+#chatSend{background:none;border:none;color:var(--gold);padding:0 14px;font-size:14px}
+.qchip{display:inline-block;margin:3px 3px 0 0;border:1px solid var(--line);border-radius:14px;padding:4px 10px;font-size:11px;background:none;color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:128px;transform:translateX(-50%);z-index:80;pointer-events:none;background:rgba(10,14,20,.94);border:1px solid var(--gold);color:var(--ink);border-radius:22px;padding:10px 18px;font-size:13px;display:none;max-width:88vw;text-align:center}
+#cardCanvasWrap{text-align:center}
+#finalCardImg{max-width:100%;border-radius:12px;border:1px solid var(--line)}
+.obTipBubble{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:70;pointer-events:none;background:rgba(10,14,20,.95);border:1px solid var(--gold);border-radius:14px;padding:11px 15px;font-size:13px;display:none;max-width:88vw;text-align:center;line-height:1.6}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:5px 2px;border-bottom:1px dashed rgba(255,255,255,.09)}
+/* topbar fit + language menu + confirm (2026-11-21 fix) */
+#topbar>div:first-child{min-width:0;flex:0 1 auto;overflow:hidden}
+#topbar .ttl{overflow:hidden;text-overflow:ellipsis}
+#stampBar{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap}
+#bgmBtn,#langBtn{flex:0 0 auto}
+@media (max-width:560px){#stampBar .stLbl{display:none}#topbar .ttl{letter-spacing:1px}}
+#langMenu{position:fixed;top:56px;right:8px;z-index:95;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;display:none;min-width:138px;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+#langMenu.show{display:block}
+#langMenu button{display:block;width:100%;background:none;border:none;color:var(--ink);text-align:left;padding:9px 12px;font-size:14px;border-radius:8px;letter-spacing:1px}
+#langMenu button.on{color:var(--gold);background:rgba(232,179,75,.13)}
+.dangerbtn{color:#ff9c8a!important;border-color:rgba(255,120,90,.45)!important}
+.bigbtn.danger{background:linear-gradient(180deg,#e07a5f,#c2502e);color:#fff;box-shadow:0 6px 18px rgba(194,80,46,.4)}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topbar">
+    <div><div class="ttl" data-i="appTitle">薄伽梵歌</div><div class="sub" data-i="appSub">阿周那的战场</div></div>
+    <div class="sp"></div>
+    <div id="stampBar"></div>
+    <button class="tbtn" id="bgmBtn">♪</button>
+    <button class="tbtn" id="langBtn">EN</button>
+  </div>
+  <div id="mapwrap">
+    <div id="mapStage">
+      <img id="mapImg" src="map-grand.jpg" alt="">
+      <img id="guruLayer" src="guru-sky.png" alt="">
+      <div id="litZones"></div>
+      <div id="fogLayer"></div><div id="dawnLayer"></div>
+      <div id="nadiLayer"><svg viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><defs><path id="nadiCen" d="M50.0,158.0 L50.2,155.8 L50.5,153.6 L50.7,151.5 L51.0,149.3 L51.2,147.1 L51.4,144.9 L51.6,142.8 L51.7,140.6 L51.9,138.4 L52.0,136.2 L52.1,134.0 L52.1,131.9 L52.2,129.7 L52.2,127.5 L52.2,125.3 L52.1,123.1 L52.1,121.0 L52.0,118.8 L51.9,116.6 L51.7,114.4 L51.6,112.2 L51.4,110.1 L51.2,107.9 L51.0,105.7 L50.7,103.5 L50.5,101.4 L50.2,99.2 L50.0,97.0 L49.8,94.8 L49.5,92.6 L49.3,90.5 L49.0,88.3 L48.8,86.1 L48.6,83.9 L48.4,81.8 L48.3,79.6 L48.1,77.4 L48.0,75.2 L47.9,73.0 L47.9,70.9 L47.8,68.7 L47.8,66.5 L47.8,64.3 L47.9,62.1 L47.9,60.0 L48.0,57.8 L48.1,55.6 L48.3,53.4 L48.4,51.2 L48.6,49.1 L48.8,46.9 L49.0,44.7 L49.3,42.5 L49.5,40.4 L49.8,38.2 L50.0,36.0"/><path id="nadiIda" d="M50.0,158.0 L45.6,155.8 L41.4,153.6 L37.5,151.5 L34.1,149.3 L31.2,147.1 L29.1,144.9 L27.6,142.8 L27.0,140.6 L27.2,138.4 L28.3,136.2 L30.1,134.0 L32.7,131.9 L35.9,129.7 L39.6,127.5 L43.6,125.3 L47.9,123.1 L52.3,121.0 L56.6,118.8 L60.7,116.6 L64.3,114.4 L67.5,112.2 L70.0,110.1 L71.8,107.9 L72.8,105.7 L73.0,103.5 L72.3,101.4 L70.8,99.2 L68.6,97.0 L65.7,94.8 L62.2,92.6 L58.3,90.5 L54.1,88.3 L49.7,86.1 L45.4,83.9 L41.2,81.8 L37.3,79.6 L33.9,77.4 L31.1,75.2 L29.0,73.0 L27.6,70.9 L27.0,68.7 L27.3,66.5 L28.4,64.3 L30.3,62.1 L32.9,60.0 L36.1,57.8 L39.8,55.6 L43.9,53.4 L48.2,51.2 L52.6,49.1 L56.9,46.9 L60.9,44.7 L64.5,42.5 L67.7,40.4 L70.1,38.2 L71.9,36.0"/><path id="nadiPing" d="M50.0,158.0 L54.4,155.8 L58.6,153.6 L62.5,151.5 L65.9,149.3 L68.8,147.1 L70.9,144.9 L72.4,142.8 L73.0,140.6 L72.8,138.4 L71.7,136.2 L69.9,134.0 L67.3,131.9 L64.1,129.7 L60.4,127.5 L56.4,125.3 L52.1,123.1 L47.7,121.0 L43.4,118.8 L39.3,116.6 L35.7,114.4 L32.5,112.2 L30.0,110.1 L28.2,107.9 L27.2,105.7 L27.0,103.5 L27.7,101.4 L29.2,99.2 L31.4,97.0 L34.3,94.8 L37.8,92.6 L41.7,90.5 L45.9,88.3 L50.3,86.1 L54.6,83.9 L58.8,81.8 L62.7,79.6 L66.1,77.4 L68.9,75.2 L71.0,73.0 L72.4,70.9 L73.0,68.7 L72.7,66.5 L71.6,64.3 L69.7,62.1 L67.1,60.0 L63.9,57.8 L60.2,55.6 L56.1,53.4 L51.8,51.2 L47.4,49.1 L43.1,46.9 L39.1,44.7 L35.5,42.5 L32.3,40.4 L29.9,38.2 L28.1,36.0"/></defs><use href="#nadiCen" class="nadiBase" stroke="rgba(255,205,95,.34)" stroke-width="5"/><use href="#nadiCen" class="nadiBase" stroke="rgba(255,225,150,.5)" stroke-width="1.6"/><use href="#nadiIda" class="nadiBase" stroke="rgba(150,180,255,.20)" stroke-width="6"/><use href="#nadiIda" class="nadiBase" stroke="rgba(190,215,255,.55)" stroke-width="2"/><use href="#nadiIda" class="nadiFlow" stroke="rgba(225,240,255,.95)" stroke-width="2.4"/><use href="#nadiPing" class="nadiBase" stroke="rgba(255,150,80,.20)" stroke-width="6"/><use href="#nadiPing" class="nadiBase" stroke="rgba(255,190,110,.55)" stroke-width="2"/><use href="#nadiPing" class="nadiFlow" stroke="rgba(255,225,170,.95)" stroke-width="2.4"/><circle class="flowDot" r="1.15" fill="#e6f0ff"><animateMotion dur="11s" repeatCount="indefinite"><mpath href="#nadiIda"/></animateMotion></circle><circle class="flowDot" r="0.9" fill="#cfe2ff"><animateMotion dur="11s" begin="-5.5s" repeatCount="indefinite"><mpath href="#nadiIda"/></animateMotion></circle><circle class="flowDot" r="1.15" fill="#ffe9c4"><animateMotion dur="13s" begin="-3s" repeatCount="indefinite"><mpath href="#nadiPing"/></animateMotion></circle><circle class="flowDot" r="0.9" fill="#ffd9a0"><animateMotion dur="13s" begin="-9s" repeatCount="indefinite"><mpath href="#nadiPing"/></animateMotion></circle></svg></div>
+      <div id="pins"></div>
+      <img class="flagEl mapFlag" src="flag-gold.png" style="left:18.5%;top:26.5%" alt="">
+      <img class="flagEl mapFlag" src="flag-red.png" style="left:73.5%;top:25.5%;animation-delay:-1.9s" alt="">
+      <div id="mapFig"></div>
+    </div>
+  </div>
+  <div id="botbar">
+    <button class="bbtn" id="btnChar"><span class="ic">🧍</span><span data-i="navChar">角色</span><span class="lk" id="lkChar">🔒</span></button>
+    <button class="bbtn" id="btnBag"><span class="ic">🎒</span><span data-i="navBag">背包</span><span class="lk" id="lkBag">🔒</span></button>
+    <button class="bbtn" id="btnCodex"><span class="ic">📖</span><span data-i="navCodex">图鉴</span></button>
+    <button class="bbtn" id="btnHelp"><span class="ic">❓</span><span data-i="navHelp">玩法</span></button>
+  </div>
+</div>
+<button id="chatFab">战车<br>御者</button>
+<div id="chatPanel">
+  <div id="chatHead"><b data-i="chatName">战车御者</b><span style="flex:1"></span><button class="tbtn" id="chatClose">✕</button></div>
+  <div id="chatLog"></div>
+  <div id="chatRow"><input id="chatText" data-i-ph="chatPh" placeholder="问问御者…"><button id="chatSend" data-i="send">发送</button></div>
+</div>
+<div class="ov" id="introOverlay"><div class="card">
+  <h2 data-i="appTitle">薄伽梵歌</h2>
+  <p class="center" style="color:var(--gold);letter-spacing:3px" data-i="introTag">雾起战场 · 心随歌醒</p>
+  <p class="one" data-i="introOne">两军之间，阿周那放下了弓——陪他听完这场对话，走出迷雾。</p>
+  <button class="bigbtn" id="introGo" data-i="introGo">走进战场</button>
+  <button class="ghostbtn" id="introRecover" data-i="recoverBtn">用恢复码找回角色</button>
+</div></div>
+<div class="ov" id="gdOverlay"><div class="card">
+  <h2 id="gdTitle"></h2><p id="gdText" class="center"></p>
+  <div id="gdDots"></div>
+  <button class="bigbtn" id="gdNext" data-i="next">下一步</button>
+  <button class="ghostbtn" id="gdSkip" data-i="skip">跳过</button>
+</div></div>
+<div class="ov" id="sceneOv"><div id="sceneBox">
+  <div id="bgWrap"><img id="sceneBg" src="map-battlefield.jpg" alt=""><img id="sceneBg2" src="" alt=""></div>
+  <div id="sceneTint"></div><div class="mistBand m1"></div>
+  <div id="sceneFog"></div>
+  <div id="sceneChariot"><div class="chShadow"></div><img src="scene-chariot.png" alt=""></div>
+  <div class="mistBand m2"></div>
+  <div id="sceneFig"></div>
+  <img class="flagEl scFlag fGold" src="flag-gold.png" alt=""><img class="flagEl scFlag fRed" src="flag-red.png" alt="">
+  <div id="dustLayer"></div><div id="lightBreath"></div>
+  <div id="sceneTop"><span class="nm" id="sceneName"></span><span style="flex:1"></span><button class="tbtn" id="sceneBack" data-i="back">返回战场</button></div>
+  <div id="sceneAct"></div>
+  <div id="dlgBox"><div id="dlgWho"><img id="dlgFace" src="face-krishna.png" alt=""><span id="dlgName"></span></div><div id="dlgText"></div><div id="dlgNext" data-i="tapNext">轻点继续 ▾</div></div>
+</div></div>
+<div class="ov" id="charOverlay"><div class="card" id="charCard"></div></div>
+<div class="ov" id="bagOverlay"><div class="card" id="bagCard"></div></div>
+<div class="ov" id="dropOverlay"><div class="card">
+  <div id="dropCeleb">✦</div><h2 id="dropTitle"></h2>
+  <img id="dropImg" src="" alt=""><div id="dropName" style="font-size:17px;margin-top:6px"></div>
+  <p id="dropDesc" class="center"></p><p id="dropMeta" class="center" style="color:var(--gold);font-size:13px"></p>
+  <button class="bigbtn" id="dropOk" data-i="collect">收下</button>
+</div></div>
+<div class="ov" id="ccOverlay"><div class="card" id="ccCard"></div></div>
+<div class="ov" id="helpOverlay"><div class="card" id="helpCard"></div></div>
+<div class="ov" id="arriveOverlay"><div class="card">
+  <div class="mergeWrap"><div class="glowA"></div><div class="glowB"></div><div class="glowM"></div>
+  <img id="arriveGuru" src="guru-sky.png" alt="">
+  <div id="arriveFig"></div>
+  </div>
+  <div id="soham">सोऽहम्</div>
+  <h2 id="arriveTitle"></h2>
+  <p class="center" id="arriveTap"></p>
+</div></div>
+<div class="ov" id="finaleOverlay"><div class="finStage" id="finStage">
+  <div class="finBg"></div><div class="finNebula"></div><div class="finFog"></div>
+  <div class="finBeam"></div><div id="finDots"></div><div class="finHalo"></div>
+  <div class="finOrb finOrbA"></div><div class="finOrb finOrbB"></div><div class="finOrbM"></div>
+  <img class="finArj" src="arjuna-awakened.png" alt="">
+  <img class="finGuru" src="guru-sky.png" alt="">
+  <div id="finStars"></div>
+  <div class="finSoham">सोऽहम्</div>
+  <div class="finCap" id="finCap"></div>
+  <button id="finSkip" type="button"></button>
+</div></div>
+<div class="ov" id="cardOverlay"><div class="card">
+  <h2 data-i="cardTitle">通关卡</h2>
+  <div id="cardCanvasWrap"><img id="finalCardImg" alt=""></div>
+  <button class="bigbtn" id="cardSave" data-i="cardSave">保存通关卡</button>
+  <button class="ghostbtn" id="cardShare" data-i="cardShare">分享</button>
+  <button class="ghostbtn" id="cardReplay" data-i="replayAwaken">重看觉醒</button>
+  <button class="ghostbtn" id="cardClose" data-i="close">关闭</button>
+</div></div>
+<div id="toast"></div><div class="obTipBubble" id="obTip"></div>
+<div id="langMenu"><button data-l="zh">简体中文</button><button data-l="en">English</button></div>
+<div class="ov" id="cfOverlay"><div class="card"><h2 id="cfTitle"></h2><p id="cfSub" class="center" style="font-size:13px;opacity:.85"></p><button class="bigbtn" id="cfYes"></button><button class="ghostbtn" id="cfNo"></button></div></div>
+<canvas id="cardCanvas" width="1080" height="1080" style="display:none"></canvas>
+<audio id="bgm" loop preload="auto"></audio>
+<audio id="amb" loop preload="auto"></audio>
+<script>
+"use strict";
+/* ================= i18n ================= */
+const I = {
+zh:{appTitle:"薄伽梵歌",appSub:"阿周那的战场",introTag:"雾起战场 · 心随歌醒",introOne:"两军之间，阿周那放下了弓——陪他听完这场对话，走出迷雾。",introGo:"走进战场",recoverBtn:"用恢复码找回角色",next:"下一步",skip:"跳过",back:"返回战场",tapNext:"轻点继续 ▾",revisitHint:"轻点任意处 · 回到战场 ▾",navChar:"角色",navBag:"背包",navCodex:"图鉴",navHelp:"玩法",chatName:"战车御者",chatPh:"问问御者…",send:"发送",collect:"收下",close:"关闭",cardTitle:"通关卡",cardSave:"保存通关卡",cardShare:"分享",replayAwaken:"重看觉醒",stamps:"觉醒印",awakening:"觉醒值",wornOn:"穿在身上",inBag:"背包里",bagEmpty:"还没有未穿戴的装备",charLocked:"完成「放下弓」后解锁角色面板",bagLocked:"完成「不灭之心」后解锁背包",unlit:"未点亮",titleFog:"雾散见光",titleLegend:"千阳见证者",completedOn:"通关于",brandLine:"薄伽梵歌 · 阿周那的战场",helpTitle:"玩法",helpBody:"沿着战场上的心境之门一站站往前走：听克里希纳说，和阿周那一起做选择、答问、拾起装备。雾会一站站散开，七个脉轮全数点亮，终点是开悟。<br><br>· 第 2 站完成解锁角色面板，第 3 站完成解锁背包<br>· 每站必得一件装备；同部位只展示觉醒值最高的一件<br>· 通关后开放每日传说挑战，集齐「破晓三宝」另有称号<br>· 进度自动保存在本机；建角色后可用恢复码在别的设备找回",restart:"重新开始",restartQ:"重新开始会清掉本轮进度（走过的站、印），但装备与角色身份保留。确定吗？",confirm:"确定",cancel:"取消",wipeBtn:"清空角色数据",wipeQ:"你确定要全部清空吗？",wipeSub:"本轮进度、装备、角色名与云端存档都会归零，恢复码也会失效，清空后找不回来。",wipeYes:"全部清空",wipeNo:"再想想",createTitle:"为阿周那起个名字",createSub:"走到这里，先建一个角色——只取名字，不用注册。恢复码请记好，换设备时用它找回。",createBtn:"建角色",namePh:"角色名（如：寻光者）",codeKeep:"你的恢复码",copyCode:"复制恢复码",recTitle:"找回角色",recSub:"输入角色名与恢复码。",recBtn:"找回",recErr:"没找到这个角色，或恢复码不对。",nameTaken:"这个名字已被用了，换一个试试。",netErr:"网络不通，稍后再试（进度已存在本机）。",legendBtn:"每日传说挑战",legendDone:"今天的传说挑战已完成，明天再来。",legendQ:"传说挑战 · 答对三题，得一次传说 roll 的机会",certBtn:"登记证书意向",certDone:"已登记意向（演示版只登记，不寄送、不收集个人信息）。",quizRight:"答对了。",quizWrong:"再想想——可以重答。",findAll:"都找到了。",observeTip:"点认对面阵中的人",breathTip:"跟着光圈的节奏，轻点四次——吸气，停，呼气，安住。",pickBow:"亲手拾起甘迪瓦",lookBtn:"我想看",blowBtn:"吹响天神之螺",dropBowBtn:"放下弓",surrenderBtn:"「我是你的弟子，请你教我。」",chatHello:"我是你的御者。此路我陪你走——想问什么，尽管开口。",saveOk:"已保存",newOutfit:"新的战袍",gotMount:"得到坐骑",hiddenFound:"一条线索指向了新的去处……",dailyRoll:"传说 roll",rolledGot:"命运垂青——传说装备",rolledMiss:"这次没有 roll 到传说装备，明日再来。",shareText:"我陪阿周那走出了俱卢战场的迷雾——《薄伽梵歌 · 阿周那的战场》"},
+en:{appTitle:"The Bhagavad Gita",appSub:"Arjuna's Battlefield",introTag:"Fog over the field · the heart wakes with the song",introOne:"Between two armies, Arjuna laid down his bow. Walk with him through one long conversation, out of the fog.",introGo:"Enter the Battlefield",recoverBtn:"Restore with a recovery code",next:"Next",skip:"Skip",back:"Back to the field",tapNext:"Tap to continue ▾",revisitHint:"Tap anywhere to return ▾",navChar:"Character",navBag:"Bag",navCodex:"Codex",navHelp:"Guide",chatName:"The Charioteer",chatPh:"Ask your charioteer…",send:"Send",collect:"Keep it",close:"Close",cardTitle:"Completion Card",cardSave:"Save Card",cardShare:"Share",replayAwaken:"Replay the Awakening",stamps:"Seals of Awakening",awakening:"Awakening",wornOn:"Worn",inBag:"In the bag",bagEmpty:"No unworn equipment yet",charLocked:"Finish “The Bow Falls” to unlock the character panel",bagLocked:"Finish “The Undying Heart” to unlock the bag",unlit:"Not yet lit",titleFog:"Through Fog, Light",titleLegend:"Witness of a Thousand Suns",completedOn:"Completed on",brandLine:"The Bhagavad Gita — Arjuna's Battlefield",helpTitle:"How to Play",helpBody:"Walk the gates of the heart across the battlefield, one by one: listen to Krishna, choose with Arjuna, answer, and gather what falls into your hands. The fog thins station by station; light all seven chakras — the end is awakening.<br><br>· Station 2 unlocks the character panel; station 3 unlocks the bag<br>· Every station grants equipment; per slot only the highest-Awakening piece is shown<br>· After completion, a daily legend challenge opens; gather the Dawn Triad for a special title<br>· Progress saves on this device; with a character, your recovery code restores it anywhere",restart:"Start Over",restartQ:"Starting over clears this run's progress (stations, seals) but keeps your equipment and character. Sure?",confirm:"Confirm",cancel:"Cancel",wipeBtn:"Erase Character Data",wipeQ:"Are you sure you want to erase everything?",wipeSub:"Run progress, equipment, character name and cloud save will all be erased. Your recovery code will stop working, and this cannot be undone.",wipeYes:"Erase everything",wipeNo:"Keep it",createTitle:"Name your Arjuna",createSub:"You have come this far — create a character. Just a name, no sign-up. Keep the recovery code safe.",createBtn:"Create",namePh:"Name (e.g. Lightseeker)",codeKeep:"Your recovery code",copyCode:"Copy code",recTitle:"Restore Character",recSub:"Enter your character name and recovery code.",recBtn:"Restore",recErr:"Character not found, or the code is wrong.",nameTaken:"That name is taken — try another.",netErr:"Network hiccup; progress is safe on this device.",legendBtn:"Daily Legend Challenge",legendDone:"Today's legend challenge is done. Come back tomorrow.",legendQ:"Legend challenge — answer three, earn one legend roll",certBtn:"Register certificate interest",certDone:"Interest registered (demo: records only — nothing is mailed, no personal data collected).",quizRight:"Right.",quizWrong:"Think again — you can retry.",findAll:"All found.",observeTip:"Tap to recognize the figures across the field",breathTip:"Follow the ring: tap four times — breathe in, hold, breathe out, rest.",pickBow:"Take up the Gandiva",lookBtn:"I wish to see",blowBtn:"Blow the Devadatta conch",dropBowBtn:"Lay down the bow",surrenderBtn:"“I am your disciple. Teach me.”",chatHello:"I am your charioteer. I walk this road with you — ask me anything.",saveOk:"Saved",newOutfit:"A new robe",gotMount:"A mount gained",hiddenFound:"A clue points somewhere new…",dailyRoll:"Legend roll",rolledGot:"Fortune smiles — a legendary piece",rolledMiss:"No legend this time. Try again tomorrow.",shareText:"I walked with Arjuna out of the fog of Kurukshetra — The Bhagavad Gita: Arjuna's Battlefield"}};
+let lang = localStorage.getItem("gitaLang") || "zh";
+const t = k => (I[lang] && I[lang][k]) || I.zh[k] || k;
+function applyI18n(){document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});document.querySelectorAll("[data-i-ph]").forEach(e=>{e.placeholder=t(e.dataset.iPh)});document.getElementById("langBtn").textContent = lang==="zh"?"中文":"EN";document.getElementById("chatFab").innerHTML = lang==="zh"?"战车<br>御者":"Chariot<br>Driver";document.querySelectorAll("#langMenu button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));document.documentElement.lang = lang==="zh"?"zh-CN":"en";}
+/* ================= data ================= */
+const RARSEG={普通:[10,20],稀有:[25,40],史诗:[50,80],传说:[100,150]};
+const EQ={
+outfit1:{nm:{zh:"启程战袍",en:"Robe of Setting Out"},slot:"outfit",rar:"普通",img:"eq-gt-outfit1.png"},
+outfit2:{nm:{zh:"听法战袍",en:"Robe of Listening"},slot:"outfit",rar:"稀有",img:"eq-gt-outfit2.png"},
+outfit3:{nm:{zh:"破晓战袍",en:"Robe of Dawn"},slot:"outfit",rar:"史诗",img:"eq-gt-outfit3.png"},
+outfit4:{nm:{zh:"千阳战袍",en:"Robe of a Thousand Suns"},slot:"outfit",rar:"传说",img:"eq-gt-outfit4.png"},
+flag401:{nm:{zh:"俱卢战旗",en:"Banner of Kuru"},slot:"side",rar:"普通",img:"eq-gt-401.png",ds:{zh:"开战之旗，立于身旁——提醒他为何而来。",en:"The war banner, planted beside him — a reminder of why he came."}},
+conch102:{nm:{zh:"天神之螺 Devadatta",en:"Devadatta, the God-given Conch"},slot:"handR",rar:"普通",img:"eq-gt-102.png",ds:{zh:"阿周那亲吹的法螺，螺声一起，两军皆闻。",en:"The conch Arjuna himself blew ; both armies heard it."}},
+reins:{nm:{zh:"御者缰绳",en:"The Charioteer's Reins"},slot:"handR",rar:"普通",img:"eq-gt-reins.png",ds:{zh:"他把缰绳连同判断，一起交到御者手里——投降的信物。",en:"He handed over the reins, and his judgment with them — a token of surrender."}},
+feather103:{nm:{zh:"孔雀羽",en:"The Peacock Feather"},slot:"head",rar:"稀有",img:"eq-gt-103.png",ds:{zh:"克里希纳的羽饰——第一课的纪念，只压头顶。",en:"Krishna's feather — a keepsake of the first teaching, resting on the crown only."}},
+mirror:{nm:{zh:"止水明镜",en:"Mirror of Still Water"},slot:"side",rar:"稀有",img:"eq-gt-mirror.png",ds:{zh:"入海之心：江河流入，海面不惊。",en:"A heart like the ocean: rivers flow in, the surface stays calm."}},
+quiver104:{nm:{zh:"无尽箭囊",en:"The Inexhaustible Quiver"},slot:"back",rar:"稀有",img:"eq-gt-104.png",ds:{zh:"火神所赐的不竭箭囊——做事的人，先备好自己的箭。",en:"The fire god's gift, never empty — do the work, keep your arrows ready."}},
+beads105:{nm:{zh:"降心念珠",en:"Beads that Still the Mind"},slot:"neck",rar:"史诗",img:"eq-gt-105.png",ds:{zh:"心若肯回来，它就是朋友。",en:"When the mind comes home, it is a friend ."}},
+eye106:{nm:{zh:"千阳之瞳",en:"Eye of a Thousand Suns"},slot:"side",rar:"史诗",img:"eq-gt-106.png",ds:{zh:"他亲眼见过的光，留下一颗瞳，悬于身旁。",en:"The light he saw with his own eyes, kept as an eye hovering beside him."}},
+bow107:{nm:{zh:"甘迪瓦神弓 Gandiva",en:"Gandiva, the Divine Bow"},slot:"handL",rar:"史诗",img:"eq-gt-107.png",ds:{zh:"梵天所造之弓——放下它的是他，拾起它的也是他。",en:"The bow made by Brahma — he who laid it down is he who lifts it."}},
+lotus108:{nm:{zh:"圣湖金莲",en:"Golden Lotus of the Sacred Lake"},slot:"side",rar:"稀有",img:"eq-gt-108.png",ds:{zh:"梵天圣湖的金莲，静水里开的花。",en:"A golden lotus from Brahma Sarovar, blooming on still water."}},
+mount:{nm:{zh:"神圣战车",en:"The Divine Chariot"},slot:"mount",rar:"史诗",fixed:88,img:"eq-gt-mount.png",ds:{zh:"四白马的战车，御者是克里希纳本人。",en:"The chariot of four white horses; the driver is Krishna himself."}},
+leg901:{nm:{zh:"法螺 · 五生 Panchajanya",en:"Panchajanya, Krishna's Conch"},slot:"handR",rar:"传说",img:"eq-gt-901.png",ds:{zh:"克里希纳的法螺——破晓三宝之一。",en:"Krishna's own conch  — one of the Dawn Triad."}},
+leg902:{nm:{zh:"须弥金轮 Sudarshana",en:"Sudarshana, the Golden Discus"},slot:"side",rar:"传说",img:"eq-gt-902.png",ds:{zh:"克里希纳的金轮，悬于身旁——破晓三宝之一。",en:"Krishna's golden discus, hovering beside him — one of the Dawn Triad."}},
+leg903:{nm:{zh:"宇宙之心",en:"Heart of the Universe"},slot:"neck",rar:"传说",img:"eq-gt-903.png",ds:{zh:"第十一章里见过的宇宙，收成一颗心——破晓三宝之一。",en:"The universe seen in Chapter Eleven, gathered into a heart — one of the Dawn Triad."}}};
+const OUTFIT_IMG={outfit1:"char-outfit1.png",outfit2:"char-outfit2.png",outfit3:"char-outfit3.png",outfit4:"char-outfit4.png"};
+const MOUNT_IMG={outfit1:"char-mount.png",outfit2:"char-mount2.png",outfit3:"char-mount3.png",outfit4:"char-mount4.png"};
+const SLOT_Z={back:1,outfit:0,side:2,neck:3,head:4,handL:5,handR:6};
+const STATIONS=[
+{id:"armies",nm:{zh:"两军之间",en:"Between Two Armies"},chakra:{zh:"海底轮",en:"Root Chakra"},color:"#e23b2e",x:50,y:72,bg:"scene-armies.jpg",bgm:"fog",fog:100,drop:"conch102",stamp:1},
+{id:"bowdown",nm:{zh:"放下弓",en:"The Bow Falls"},chakra:{zh:"腹轮",en:"Sacral Chakra"},color:"#f07f1e",x:50,y:62,bg:"scene-armies.jpg",bgm:"fog",fog:95,drop:"reins",stamp:1},
+{id:"heart",nm:{zh:"不灭之心",en:"The Undying Heart"},chakra:{zh:"脐轮",en:"Solar Plexus Chakra"},color:"#f2c21c",x:50,y:54,bg:"map-battlefield.jpg",bgm:"dialogue",fog:85,drop:"feather103",stamp:1},
+{id:"action",nm:{zh:"行动本身",en:"Action Alone"},chakra:{zh:"心轮",en:"Heart Chakra"},color:"#43b34d",x:50,y:47,bg:"map-battlefield.jpg",bgm:"dialogue",fog:65,drop:"quiver104",stamp:1},
+{id:"mind",nm:{zh:"心的战场",en:"The Mind's Battlefield"},chakra:{zh:"喉轮",en:"Throat Chakra"},color:"#2f8fe0",x:50,y:41,bg:"scene-lake.jpg",bgm:"dialogue",fog:45,drop:"beads105",stamp:1},
+{id:"vishva",nm:{zh:"宇宙相",en:"The Universal Form"},chakra:{zh:"眉心轮",en:"Third-Eye Chakra"},color:"#4b3fa0",x:50,y:30,bg:"scene-vishva.jpg",bgm:"vishva",fog:12,drop:"eye106",stamp:1},
+{id:"final",nm:{zh:"破晓 · 开悟",en:"Dawn — Awakening"},chakra:{zh:"顶轮",en:"Crown Chakra"},color:"#a55eea",x:50,y:22,bg:"scene-dawn.jpg",bgm:"dawn",fog:0,drop:"bow107",stamp:1},
+{id:"lake",nm:{zh:"梵天圣湖",en:"Brahma Sarovar"},nadi:"ida",x:20,y:44,bg:"scene-lake.jpg",bgm:"dialogue",fog:30,drop:"lotus108",hidden:1},
+{id:"stable",nm:{zh:"白马战车",en:"The White Horses"},nadi:"pingala",x:82,y:43,bg:"map-battlefield.jpg",bgm:"theme",fog:50,drop:"mount",hidden:1}];
+const STMAP={}; STATIONS.forEach(s=>STMAP[s.id]=s);
+/* ================= dialogue & quiz ================= */
+const DLG={
+armies:[{w:"n",v:"start-01",zh:"俱卢之野，黎明。全胜蒙天眼，替失明的持国王看着这片战场——你听到的每一个字，都是他转述的。",en:"Kurukshetra, at dawn. Sanjaya, gifted with the divine eye, watches for the blind king — every word you hear is his telling."},
+{w:"a",v:"start-02",zh:"两边都是我的族人。老师，真的要打吗？",en:"Both sides are my own kin. Must this battle truly be fought?"},
+{w:"k",v:"start-03",zh:"先别问打不打。吹响你的法螺——让两军，也让你自己，听清这一刻。",en:"Do not ask yet whether to fight. Blow your conch — let both armies, and let yourself, hear this moment clearly."},
+{w:"k",v:"armies-01",zh:"你要的，我照办了——战车就停在两军之间。看吧，看清你要面对的是谁。",en:"As you wished, I have done it — the chariot stands between the two armies. Look. See clearly who it is you must face."},
+{w:"n",v:"armies-02",zh:"对面阵中：白须的毗湿摩、授业的德罗纳、还有从小一起长大的堂兄弟们。点认他们——一个一个来。",en:"Across the field: white-bearded Bhishma, Drona who taught him the bow, and the cousins he grew up with. Recognize them — one by one."},
+{w:"a",v:"armies-03",zh:"我的手在抖……甘迪瓦滑下去了。口干，心乱，我站不稳了。",en:"My hands are shaking… the Gandiva is slipping. My mouth is dry, my mind reels, I cannot stand."}],
+bowdown:[{w:"a",zh:"我怎么能对祖父和老师放箭？他们值得我供养。宁可乞食而生，我也不杀他们。",en:"How can I loose arrows at my grandfather and my teacher? They deserve my care. Better to live on alms than kill them."},
+{w:"a",zh:"杀了亲人，就算赢了，又有什么乐趣？家破了，法灭了，剩下的是什么？",en:"Even if we win by killing kin, what joy is in it? The family broken, dharma gone — what remains?"},
+{w:"k",zh:"这样的关头，你怎么能被沮丧击倒？抛开这微不足道的软弱——站起来。",en:"At such a moment, how can you be struck down by despair? Cast off this petty weakness — arise!"},
+{w:"n",zh:"阿周那把弓放到一旁，坐进战车。他还有最后一句话要说——由你替他说出口。",en:"Arjuna sets the bow aside and sinks into the chariot. One last sentence remains — speak it for him."},
+{w:"a",zh:"我的心被怜悯搅乱，我分不清什么是对的。我是你的弟子，请你教我。",en:"My heart is clouded by pity; I no longer know what is right. I am your disciple. Teach me."},
+{w:"k",zh:"好。你先放下了自己的答案——那我们，从头说起。",en:"Good. You have first set down your own answer — then let us begin from the beginning."}],
+heart:[{w:"k",zh:"你说着智者的话，却在为不值得悲伤的悲伤。智者，既不为生者悲伤，也不为死者悲伤。",en:"You speak words of wisdom, yet you grieve for what is not worthy of grief. The wise grieve neither for the living nor for the dead."},
+{w:"k",zh:"灵魂不生，也不灭；不被武器切割，不被火焚烧，不被水浸湿，不被风吹干。",en:"The soul is never born, and never dies. Weapons cannot cut it, fire cannot burn it, water cannot wet it, wind cannot dry it."},
+{w:"k",zh:"就像人脱下旧衣、换上新衣——灵魂脱下旧身，走向新身。看看车旁那件旧衣吧。",en:"As a man casts off worn-out clothes and puts on new ones — so the soul casts off the old body, and moves to a new one. Look at that old garment beside the chariot."},
+{w:"a",zh:"……如果人不会真正消失，那我刚才在怕什么？",en:"…If no one truly vanishes, what was I afraid of just now?"},
+{w:"k",v:"steady-01",zh:"前面说的是「看清」。现在说「怎么做」：在这条路上，努力不会白费，一小步也能救你脱离大恐惧。",en:"What came before was about seeing clearly. Now — how to act. On this path, no effort is ever wasted; even a small step can save you from great fear."},
+{w:"a",v:"steady-02",zh:"那……心意稳定、安住下来的人，是什么样子？他怎么说话，怎么坐，怎么走？",en:"Then… what is a person of steady wisdom like? How does he speak, how sit, how walk?"},
+{w:"k",v:"steady-03",zh:"苦来不扰，乐来不贪；无执、无惧、无怒。如龟收四肢，他把感官从对象上收回来。",en:"Unmoved by sorrow, not greedy for joy — free of attachment, fear and anger. As a tortoise draws in its limbs, he draws his senses back from their objects."},
+{w:"k",v:"steady-04",zh:"江河都流入海，海满而不溢——欲望流入他，他却安然。这样的人，得到安宁。",en:"All rivers flow into the ocean, yet the ocean stays full, and still. So desires flow into him — and he remains at peace. Such a one finds peace."}],
+action:[{w:"k",zh:"现在把第二章埋下的种子展开：你有权支配的，只是行动本身，永远不是行动的结果。",en:"Now the seed planted in the second chapter unfolds: you have a right to the action alone — never to its fruits."},
+{w:"k",zh:"不要让结果成为你行动的动机，也不要执着于不行动。该做的事，做了，就放下。",en:"Do not let the fruits be your motive for acting — and do not cling to inaction either. Do what must be done... and then, let it go."},
+{w:"a",zh:"箭囊里少了三支箭——是刚才手抖时掉的。先把箭拾回来，再谈上路。",en:"Three arrows are missing from the quiver — dropped when my hands shook. Gather them before we move on."}],
+mind:[{w:"k",zh:"战场不只在外面。听好：心智抬升自己的人，是自己的朋友；心智放任自己沉下去的人，是自己的敌人。",en:"The battlefield is not only outside. Listen well: one who lifts himself by his own mind is his own friend. One who lets his mind sink — is his own enemy."},
+{w:"k",zh:"心跑到哪里，就从哪里一次次把它带回来，安住于一处。来，跟着呼吸，做四次。",en:"Wherever the mind runs to, bring it back from there — again and again — and rest it in one place. Come. Follow the breath. Four times."},
+{w:"a",zh:"……慢下来了。原来心也可以像马一样，先让它站稳。",en:"…It has slowed. So the mind is like a horse — first, let it stand still."}],
+vishva:[{w:"a",zh:"你讲的一切，我信了。但我想亲眼看——让我看你的宇宙之身吧。",en:"All you have said, I believe. But I wish to see — show me your universal form."},
+{w:"k",zh:"好。我给你天眼——看吧，帕尔塔。整个宇宙，在一身之中。",en:"Good. I give you the divine eye. Behold, Partha — the whole universe, in a single form."},
+{w:"a",zh:"无数的面孔、无数的光……没有开始，没有终结。我看见了一切的所在。",en:"Countless faces, countless lights… no beginning, no end. I see where everything abides."},
+{w:"a",zh:"够了……请收回我熟悉的样子。我的心，回到安宁里了。",en:"Enough… take back the form I know. My heart has returned to peace."}],
+final:[{w:"k",zh:"把一切都放下，只到我这里来。不要悲伤——我说的，是这句。",en:"Lay everything down — and come to Me alone. Do not grieve. This... is My word to you."},
+{w:"a",zh:"我的迷惑消散了。靠着你的恩典，我记起我是谁了。我站稳了，不再动摇——照你的话去做。",en:"My delusion is destroyed. By your grace, I remember who I am. I stand firm, my doubts gone — I will do as you say."},
+{w:"n",zh:"甘迪瓦就在车旁。雾全散了。这一次，由你亲手拾起它。",en:"The Gandiva lies beside the chariot. The fog is gone. This time, lift it with your own hand."}],
+lake:[{w:"n",zh:"梵天圣湖。传说梵天曾在这里创世——大战之前，先有一片静水。",en:"Brahma Sarovar. They say Brahma began creation here — before the great war, there was still water."},
+{w:"k",zh:"你看这朵金莲：水涨水落，它只管开。",en:"Look at this golden lotus. The water rises, the water falls — it simply blooms."}],
+stable:[{w:"n",zh:"战车营地。四匹白马安静地站着，缰绳在克里希纳手里。",en:"The chariot camp. Four white horses stand quietly; the reins are in Krishna's hands."},
+{w:"k",zh:"我不替你打仗。但这条路，我陪你走完——上车吧。",en:"I will not fight this battle for you. But this road — I will walk it with you, to the very end. Come. Take your place on the chariot."}]};
+const QUIZ={
+heart:{src:"第二章",qs:[
+{q:{zh:"克里希纳说，智者不会为什么而悲伤？",en:"For what, says Krishna, do the wise not grieve?"},opts:[{zh:"为生者",en:"For the living"},{zh:"为死者",en:"For the dead"},{zh:"生者与死者，都不为",en:"Neither the living nor the dead"}],a:2,why:{zh:"「智者既不为生者悲伤，也不为死者悲伤。」",en:"“The wise grieve neither for the living nor for the dead.” "}},
+{q:{zh:"什么不会被武器切割、不会被火焚烧？",en:"What can weapons not cut and fire not burn?"},opts:[{zh:"灵魂",en:"The soul"},{zh:"名誉",en:"Honour"},{zh:"王国",en:"The kingdom"}],a:0,why:{zh:"「武器切割不了它，火焰焚烧不了它。」",en:"“Weapons do not cut it, fire does not burn it.” "}},
+{q:{zh:"克里希纳说，灵魂换身体，像什么？",en:"Leaving one body for another is like what?"},opts:[{zh:"像风吹走落叶",en:"Wind carrying a leaf"},{zh:"像人换下旧衣、穿上新衣",en:"Casting off old clothes for new"},{zh:"像河流入海",en:"A river entering the sea"}],a:1,why:{zh:"「如人脱下旧衣、换上新衣，灵魂脱下旧身、走向新身。」",en:"“As one casts off worn clothes for new, the soul casts off a worn body for a new one.” "}},
+{q:{zh:"克里希纳说，什么样的心，就叫瑜伽？",en:"What state of mind does Krishna call yoga?"},opts:[{zh:"必胜之心",en:"A will to win"},{zh:"对成败一视同仁的平等心",en:"Evenness toward success and failure"},{zh:"什么都不想的空心",en:"An empty mind that thinks nothing"}],a:1,why:{zh:"「安住于瑜伽去行动，舍弃执着，对成败一视同仁——这种平等心，就叫瑜伽。」",en:"“Act established in yoga, abandoning attachment, even in success and failure — this evenness is called yoga.” "}},
+{q:{zh:"「江河入海，海满而不溢」说的是谁？",en:"“Rivers enter the ocean, yet it stays full and still” — who is this?"},opts:[{zh:"心意稳定的人",en:"The person of steady wisdom"},{zh:"战场上的统帅",en:"The army's commander"},{zh:"失明的国王",en:"The blind king"}],a:0,why:{zh:"说的是稳定智慧者：欲望流入他，他却安然。",en:"It is the steady one: desires flow in, yet he rests in peace ."}}]},
+action:{src:"第三章",qs:[
+{q:{zh:"做事时，心该放在哪里？",en:"While acting, where should the heart rest?"},opts:[{zh:"放在结果上，盯着输赢",en:"On the outcome, watching win and loss"},{zh:"放在行动上，把结果放下",en:"On the action; let the outcome go"},{zh:"放在别人的评价上",en:"On what others will say"}],a:1,why:{zh:"业力瑜伽的主旨：安住于行动本身，不被果捆住。",en:"The heart of Karma Yoga: rest in the action itself, unbound by its fruit."}},
+{q:{zh:"什么样的工作不会把人捆住？",en:"What kind of work does not bind a person?"},opts:[{zh:"不为自己得失、该做而做的工作",en:"Work done as it ought to be, not for one's own gain or loss"},{zh:"一点风险都没有的工作",en:"Work with no risk at all"},{zh:"别人看不见的工作",en:"Work nobody sees"}],a:0,why:{zh:"「无执而行，应做之行。」",en:"“Act without attachment, doing what ought to be done.” "}},
+{q:{zh:"「不执着于结果」的下一句提醒是？",en:"Detached from fruits — what is the paired warning?"},opts:[{zh:"也不要执着于不行动",en:"Do not cling to inaction either"},{zh:"从此不必再努力",en:"No need to strive anymore"},{zh:"结果好坏都怪命运",en:"Blame fate for every outcome"}],a:0,why:{zh:"「不要让结果成为你行动的动机，也不要执着于不行动。」",en:"“Let not the fruit be your motive, and do not cling to inaction.” "}}]},
+mind:{src:"第六章",qs:[
+{q:{zh:"克里希纳说，心智可以是灵魂的什么？",en:"The mind, says Krishna, can be the soul's what?"},opts:[{zh:"朋友，也可以是敌人",en:"Friend — and also enemy"},{zh:"主人",en:"Master"},{zh:"包袱",en:"Burden"}],a:0,why:{zh:"「心智是灵魂的朋友，也可以是敌人。」",en:"“The mind is the friend of the soul, and also its enemy.” "}},
+{q:{zh:"谁能赢过自己的心？",en:"Who wins over their own mind?"},opts:[{zh:"等别人来救的人",en:"One who waits to be rescued"},{zh:"靠自己的努力抬升自己的人",en:"One who lifts himself by his own effort"},{zh:"压住心、不让它动的人",en:"One who crushes the mind still"}],a:1,why:{zh:"「人应靠自己抬升自己，不让自己沉下去。」",en:"“Let a man lift himself by himself; let him not let himself sink.” "}},
+{q:{zh:"冥想时，克里希纳让阿周那把心怎么做？",en:"In meditation, what does Krishna tell Arjuna to do with the mind?"},opts:[{zh:"从四散处一次次收回，安住于一处",en:"Bring it back, again and again, to rest in one place"},{zh:"跟着念头跑，看它去哪",en:"Follow each thought and see where it goes"},{zh:"把心彻底放空，什么都不留",en:"Empty it completely, keeping nothing"}],a:0,why:{zh:"「心无论跑向哪里，都要一次次收回，安住于自性。」",en:"“Wherever the mind wanders, draw it back, again and again, to rest in the Self.” "}}]},
+legend:{src:"传说挑战",qs:[
+{q:{zh:"第十一章里，阿周那请求看的是什么？",en:"In Chapter Eleven, what does Arjuna ask to see?"},opts:[{zh:"克里希纳的宇宙之身",en:"Krishna's universal form"},{zh:"敌军的阵图",en:"The enemy's battle plan"},{zh:"自己的未来",en:"His own future"}],a:0,why:{zh:"阿周那主动请求：「让我看你的宇宙之身。」",en:"Arjuna asks of his own will: “Show me your universal form.” "}},
+{q:{zh:"第十八章，阿周那最后说他的什么消散了？",en:"In Chapter Eighteen, what does Arjuna say has been destroyed?"},opts:[{zh:"他的箭囊",en:"His quiver"},{zh:"他的迷惑",en:"His delusion"},{zh:"他的战车",en:"His chariot"}],a:1,why:{zh:"「我的迷惑消散了，我记起我是谁了。」",en:"“My delusion is destroyed; I remember who I am.” "}},
+{q:{zh:"克里希纳为阿周那做的，是哪一件事？",en:"What did Krishna actually do for Arjuna?"},opts:[{zh:"替他打赢了这场仗",en:"Won the battle for him"},{zh:"执缰引路，陪他走出迷惑",en:"Held the reins and guided him out of delusion"},{zh:"免除了他一切责任",en:"Freed him of all duty"}],a:1,why:{zh:"开战前阿周那选了「克里希纳本人」而非他的大军——神不替他打仗，只陪他、引他。",en:"Before the war Arjuna chose Krishna himself over his army — the divine does not fight for him; it accompanies and guides him."}}]}};
+/* ================= save & cloud ================= */
+const API="/show/gita-game/api/";
+let S=null;
+function defSave(){return {v:2,started:false,guideSeen:false,onboarded:false,name:"",token:"",done:{},eq:{},firstRollDone:false,lastLegendDay:"",certReg:false,created:false,seenCharTip:false,seenBagTip:false};}
+function migrateSave(s){if((s.v||1)<2){s.done=s.done||{};if(s.done.start&&!s.done.armies)s.done.armies=true;if(s.done.steady&&!s.done.heart)s.done.heart=true;delete s.done.start;delete s.done.steady;s.v=2;}return s;}
+function loadSave(){try{const r=localStorage.getItem("gitaSaveV1");if(r){S=migrateSave(Object.assign(defSave(),JSON.parse(r)));return;}}catch(e){} S=defSave();}
+function persist(){try{localStorage.setItem("gitaSaveV1",JSON.stringify(S));}catch(e){} cloudSave();}
+let cloudT=null;
+function cloudSave(){if(!S||!S.token)return;clearTimeout(cloudT);cloudT=setTimeout(()=>{fetch(API+"save",{method:"POST",headers:{"Content-Type":"application/json","X-Game-Token":S.token},body:JSON.stringify({save:S})}).catch(()=>{});},600);}
+async function api(path,body,token){const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json",...(token?{"X-Game-Token":token}:{})},body:JSON.stringify(body||{})});let j={};try{j=await r.json();}catch(e){} return {ok:r.ok,status:r.status,j};}
+/* ================= helpers ================= */
+const $=id=>document.getElementById(id);
+function toast(msg,ms){const e=$("toast");e.textContent=msg;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",ms||2600);}
+function obTip(msg){const e=$("obTip");e.textContent=msg;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",4200);}
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function stamps(){return STATIONS.filter(s=>s.stamp&&S.done[s.id]).length;}
+function totalAwaken(){return Object.entries(S.eq).reduce((a,[k,v])=>a+(v||0),0);}
+function bestOutfit(){for(const o of["outfit4","outfit3","outfit2","outfit1"])if(S.eq[o]!=null)return o;return "outfit1";}
+function wornSet(){const best={};for(const[k,v]of Object.entries(S.eq)){const e=EQ[k];if(!e||e.slot==="outfit"||e.slot==="mount")continue;if(!best[e.slot]||v>best[e.slot].v)best[e.slot]={k,v};}return best;}
+function figureHTML(mountOk){const o=bestOutfit();if(mountOk&&S.eq.mount!=null)return `<img class="base" src="${MOUNT_IMG[o]}" alt="">`;let h=`<img class="base" src="${OUTFIT_IMG[o]}" alt="">`;const w=wornSet();Object.keys(w).sort((a,b)=>SLOT_Z[a]-SLOT_Z[b]).forEach(sl=>{const k=w[sl].k;const rar=EQ[k].rar;const glow=rar==="传说"?"drop-shadow(0 0 7px rgba(240,194,104,.85))":rar==="史诗"?"drop-shadow(0 0 6px rgba(190,140,230,.7))":rar==="稀有"?"drop-shadow(0 0 5px rgba(110,160,230,.6))":"none";h+=`<img class="worn" src="eq-gt-${k==="flag401"?"401":k==="conch102"?"102":k==="feather103"?"103":k==="quiver104"?"104":k==="beads105"?"105":k==="eye106"?"106":k==="bow107"?"107":k==="lotus108"?"108":k==="leg901"?"901":k==="leg902"?"902":k==="leg903"?"903":k}-worn.png" style="filter:${glow}" alt="">`;});return h;}
+/* ================= BGM ================= */
+const BGMF={theme:"audio/bgm-theme.mp3",fog:"audio/bgm-fog.mp3",dialogue:"audio/bgm-dialogue.mp3",vishva:"audio/bgm-vishva.mp3",dawn:"audio/bgm-dawn.mp3",finale:"audio/bgm-finale.mp3"};
+let bgmOn=localStorage.getItem("gitaBgm")!=="0",curBgm="";
+function setBgm(key){if(!BGMF[key]||key===curBgm)return;curBgm=key;const a=$("bgm");a.src=BGMF[key];if(bgmOn&&S&&S.started)a.play().catch(()=>{});}
+/* ================= SFX & ambience (battlefield soundscape) ================= */
+const SFXF={conch:"audio/sfx/sfx-conch.mp3",bowdown:"audio/sfx/sfx-bowdown.mp3",chariot:"audio/sfx/sfx-chariot.mp3",vishva:"audio/sfx/sfx-vishva.mp3",chime:"audio/sfx/sfx-chime.mp3",tap:"audio/sfx/sfx-tap.mp3",pick:"audio/sfx/sfx-pick.mp3",right:"audio/sfx/sfx-right.mp3",wrong:"audio/sfx/sfx-wrong.mp3",breath:"audio/sfx/sfx-breath.mp3",lift:"audio/sfx/sfx-lift.mp3"};
+const AMBF={tense:"audio/sfx/amb-tense.mp3",mid:"audio/sfx/amb-mid.mp3",dawn:"audio/sfx/amb-dawn.mp3"};
+let curAmb="";
+function ambForSt(st){if(!st)return"tense";if(st.id==="vishva"||st.id==="final")return"dawn";return st.fog>=88?"tense":"mid";}
+function ambForMap(){const f=fogNow();return f>=88?"tense":(f>=40?"mid":"dawn");}
+function setAmb(key){if(!AMBF[key])return;const a=$("amb");if(key!==curAmb){curAmb=key;a.src=AMBF[key];a.volume=0.6;}if(bgmOn&&S&&S.started)a.play().catch(()=>{});}
+function playSfx(name,vol){if(!bgmOn)return;const f=SFXF[name];if(!f)return;try{const a=new Audio(f);a.volume=(vol==null?0.9:vol);const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+window.GITA_SFX={files:SFXF,amb:AMBF,play:playSfx,setAmb:setAmb};
+$("bgmBtn").onclick=()=>{bgmOn=!bgmOn;localStorage.setItem("gitaBgm",bgmOn?"1":"0");const a=$("bgm");if(bgmOn)a.play().catch(()=>{});else a.pause();const am=$("amb");if(am){if(bgmOn&&curAmb)am.play().catch(()=>{});else am.pause();}$("bgmBtn").classList.toggle("on",bgmOn);};
+function setLang(l){if(l!=="zh"&&l!=="en")return;lang=l;localStorage.setItem("gitaLang",lang);$("langMenu").classList.remove("show");applyI18n();renderMap();if($("sceneOv").classList.contains("show")){renderSceneHead();if(curSt&&dlgIdx>=0){const lines=DLG[curSt.id]||[];if(dlgIdx<lines.length&&$("sceneAct").style.display==="none"){const L=lines[dlgIdx];const[face,nm]=whoFace(L.w);$("dlgFace").src=face;$("dlgName").textContent=nm;$("dlgText").textContent=L[lang]||L.zh;}}}}
+$("langBtn").onclick=e=>{e.stopPropagation();$("langMenu").classList.toggle("show");};
+document.querySelectorAll("#langMenu button").forEach(b=>b.onclick=e=>{e.stopPropagation();setLang(b.dataset.l);});
+document.addEventListener("click",e=>{const m=$("langMenu");if(m&&m.classList.contains("show")&&!m.contains(e.target)&&e.target.id!=="langBtn")m.classList.remove("show");});
+/* ================= map ================= */
+function stationUnlocked(idx){const st=STATIONS[idx];if(st.hidden){if(st.id==="lake")return !!S.done.final;if(st.id==="stable")return !!S.done.action;return false;}for(let i=0;i<idx;i++){if(!STATIONS[i].hidden&&!S.done[STATIONS[i].id])return false;}return true;}
+function nextMain(){for(let i=0;i<STATIONS.length;i++){if(!STATIONS[i].hidden&&!S.done[STATIONS[i].id])return STATIONS[i];}return null;}
+function fogNow(){const n=nextMain();if(!n)return 0;return n.fog;}
+function renderMap(){const pins=$("pins");pins.innerHTML="";STATIONS.forEach((st,idx)=>{const b=document.createElement("button");b.className="pin";const un=stationUnlocked(idx);if(st.hidden&&!un)b.classList.add("hide");if(S.done[st.id])b.classList.add("done");else if(!un)b.classList.add("lock");const nx=nextMain();if(nx&&nx.id===st.id)b.classList.add("next");b.style.left=st.x+"%";b.style.top=st.y+"%";const isNx=nx&&nx.id===st.id;const ph=((idx*0.83)%3.8).toFixed(2);const nMote=S.done[st.id]?2:isNx?5:un?3:0;const MX=[-15,-6,3,12,-10],DR=[3,-4,5,-3,4];let mh="";for(let mi=0;mi<nMote;mi++){const md=S.done[st.id]?(5.6+mi*0.9):isNx?(2.9+mi*0.35):(3.6+mi*0.6);mh+="<span class=\"mote\" style=\"--mx:"+MX[mi%5]+"px;--drift:"+DR[mi%5]+"px;animation-delay:"+(-(mi*1.13)-idx*0.83).toFixed(2)+"s;animation-duration:"+md.toFixed(1)+"s\"></span>";}
+b.innerHTML=`<span class="nm">${esc(st.nm[lang]||st.nm.zh)}</span><span class=\"dotWrap\"><span class=\"dot\" style=\"animation-delay:-${ph}s${st.color?";--ck:"+st.color:""}${S.done[st.id]&&st.color?";box-shadow:0 0 13px 4px "+st.color+"9e,0 0 28px 11px "+st.color+"47":""}\"></span><span class=\"motes\">${mh}</span></span>`;b.onclick=()=>{if(!un){toast(lang==="zh"?"先走完前面的站，这一站的雾还没散到这里。":"Finish the earlier stations first — the fog has not thinned this far yet.");return;}if(st.id==="final"&&S.done[st.id]){playFinale(()=>openCard());return;}moveFig(st,()=>openScene(st));};pins.appendChild(b);});
+const f=fogNow();$("fogLayer").style.opacity=(f/100*0.92).toFixed(2);$("dawnLayer").style.opacity=S.done.final?0.95:(0.1+stamps()*0.05).toFixed(2);const gl=$("guruLayer");if(gl)gl.style.opacity=S.done.final?"1":(0.08+stamps()*0.105).toFixed(2);$("mapImg").style.filter=`saturate(${0.55+ (100-f)/100*0.6}) brightness(${0.82+(100-f)/100*0.33})`;
+const bar=$("stampBar");bar.innerHTML=`<span class="stLbl">${t("stamps")}</span>`+STATIONS.filter(s=>s.stamp).map(s=>`<span class="st${S.done[s.id]?" got":""}">印</span>`).join("");
+$("lkChar").style.display=(S.done.bowdown?"none":"");$("lkBag").style.display=(S.done.heart?"none":"");$("btnChar").classList.toggle("lock",!S.done.bowdown);$("btnBag").classList.toggle("lock",!S.done.heart);
+const cur=nextMain()||STMAP.final;renderMapFig(cur);renderLitZones();}
+const MAPCHAR={outfit1:"mapchar-outfit1.png",outfit2:"mapchar-outfit2.png",outfit3:"mapchar-outfit3.png",outfit4:"mapchar-outfit4.png"};
+const MAPMOUNT={outfit1:"mapchar-mount1.png",outfit2:"mapchar-mount2.png",outfit3:"mapchar-mount3.png",outfit4:"mapchar-mount4.png"};
+const MAPWORN_FILE={flag401:"401",conch102:"102",reins:"reins",feather103:"103",quiver104:"104",mirror:"mirror",beads105:"105",eye106:"106",bow107:"107",lotus108:"108",leg901:"901",leg902:"902",leg903:"903"};
+function sceneFigureHTML(){const o=bestOutfit();let h=`<div class="figShadow"></div><img class="base" src="${MAPCHAR[o]}" alt="">`;const w=wornSet();Object.keys(w).sort((a,b)=>SLOT_Z[a]-SLOT_Z[b]).forEach(sl=>{const k=w[sl].k;const rar=EQ[k].rar;const glow=rar==="传说"?"drop-shadow(0 0 7px rgba(240,194,104,.85))":rar==="史诗"?"drop-shadow(0 0 6px rgba(190,140,230,.7))":rar==="稀有"?"drop-shadow(0 0 5px rgba(110,160,230,.6))":"none";h+=`<img class="worn" src="eq-gt-${MAPWORN_FILE[k]}-mapworn.png" style="filter:${glow}" alt="">`;});return h;}
+function mapFigureHTML(){const o=bestOutfit();if(S.eq.mount!=null)return `<div class="figShadow mount"></div><img class="base" src="${MAPMOUNT[o]}" alt="">`;let h=`<div class="figShadow"></div><img class="base" src="${MAPCHAR[o]}" alt="">`;const w=wornSet();Object.keys(w).sort((a,b)=>SLOT_Z[a]-SLOT_Z[b]).forEach(sl=>{const k=w[sl].k;const rar=EQ[k].rar;const glow=rar==="\u4f20\u8bf4"?"drop-shadow(0 0 7px rgba(240,194,104,.85))":rar==="\u53f2\u8bd7"?"drop-shadow(0 0 6px rgba(190,140,230,.7))":rar==="\u7a00\u6709"?"drop-shadow(0 0 5px rgba(110,160,230,.6))":"none";h+=`<img class="worn" src="eq-gt-${MAPWORN_FILE[k]}-mapworn.png" style="filter:${glow}" alt="">`;});return h;}
+function renderMapFig(st){const f=$("mapFig");f.classList.toggle("mounted",S.eq.mount!=null);f.innerHTML=mapFigureHTML();if(st){f.style.left=st.x+"%";f.style.top=st.y+"%";}}
+function renderLitZones(){const z=$("litZones");if(!z)return;z.innerHTML=STATIONS.filter(s=>S.done[s.id]).map(s=>`<div class="litZone" style="left:${s.x}%;top:${s.y}%${s.color?`;background:radial-gradient(circle,${s.color}66,${s.color}21 45%,${s.color}00 70%)`:""}"></div>`).join("");}
+function layoutMap(){const w=$("mapwrap"),st=$("mapStage");if(!w||!st)return;const W=w.clientWidth||0,H=w.clientHeight||0;if(!W||!H)return;const ia=1120/2240;let sw=W,sh=W/ia;if(sh>H){sh=H;sw=H*ia;}st.style.width=sw+"px";st.style.height=sh+"px";st.style.left=((W-sw)/2)+"px";st.style.top=((H-sh)/2)+"px";}
+function moveFig(st,cb){playSfx("chariot",0.85);const f=$("mapFig");f.style.left=st.x+"%";f.style.top=st.y+"%";setTimeout(cb,1150);}
+/* ================= scene engine ================= */
+let curSt=null,dlgIdx=0,sceneDone=false,revisitMode=false,legendMode=false;
+function renderSceneHead(){$("sceneName").textContent=curSt?(curSt.nm[lang]||curSt.nm.zh)+(curSt.chakra?" · "+(curSt.chakra[lang]||curSt.chakra.zh):""):"";}
+function openScene(st){curSt=st;dlgIdx=0;sceneDone=!!S.done[st.id];revisitMode=false;legendMode=false;$("sceneOv").classList.add("show");applyBeat(beatFor(st,0),true);$("sceneBox").classList.toggle("plateau",!!PLATEAU[st.id]||st.id==="stable");$("sceneFog").style.opacity=(st.fog/100*0.85).toFixed(2);renderSceneHead();$("sceneFig").innerHTML=sceneFigureHTML();$("sceneFig").style.display=st.id==="vishva"?"none":"";setBgm(st.bgm);setAmb(ambForSt(st));showDlg();}
+function closeScene(){document.querySelectorAll(".figHot").forEach(e=>e.remove());revisitMode=false;legendMode=false;stopLineVoice();$("sceneOv").classList.remove("show");setBgm("theme");setAmb(ambForMap());renderMap();}
+$("sceneBack").onclick=closeScene;
+function whoFace(w){return w==="k"?["face-krishna.png",lang==="zh"?"克里希纳":"Krishna"]:w==="a"?["face-arjuna.png",lang==="zh"?"阿周那":"Arjuna"]:["face-sanjaya.png",lang==="zh"?"全胜 · 转述":"Sanjaya, narrating"];}
+/* ---- layered scene beats: background turns like a page as dialogue advances ---- */
+const PLATEAU={armies:1,bowdown:1,heart:1,action:1,mind:1};
+const TINTS={"":"",warm:"linear-gradient(180deg,rgba(255,166,77,.10),rgba(255,120,40,.05) 55%,rgba(20,10,0,.12))",gold:"radial-gradient(ellipse at 76% 10%,rgba(255,205,105,.30),rgba(255,180,80,.07) 52%,rgba(10,8,2,.16))"};
+const PBEATS=[{bg:"scene-plateau.jpg",sc:1.03,tint:""},{bg:"scene-plateau-valley.jpg",sc:1.06,tint:"warm"},{bg:"scene-plateau.jpg",sc:1.3,tint:"",ox:"50%",oy:"63%"},{bg:"scene-plateau-dawn.jpg",sc:1.04,tint:"gold"}];
+function beatFor(st,idx){if(!st)return PBEATS[0];if(PLATEAU[st.id])return PBEATS[idx%PBEATS.length];if(st.id==="vishva")return idx<1?PBEATS[0]:idx<2?PBEATS[1]:{bg:"scene-vishva.jpg",sc:1.06,tint:"gold"};if(st.id==="final")return idx<1?PBEATS[1]:idx<2?PBEATS[2]:{bg:"scene-dawn.jpg",sc:1.05,tint:"gold"};if(st.id==="stable")return PBEATS[idx%2];return {bg:st.bg,sc:idx%2?1.13:1.03,tint:"",oy:"42%"};}
+let beatTk=0;
+function applyBeat(bt,instant){if(!bt)return;const vis=$("sceneBg"),hid=$("sceneBg2");const setT=el=>{el.style.setProperty("--bsc",bt.sc||1);el.style.setProperty("--box",bt.ox||"50%");el.style.setProperty("--boy",bt.oy||"50%");};$("sceneTint").style.background=TINTS[bt.tint||""]||"";const cur=vis.getAttribute("src")||"";if(instant||cur===bt.bg){beatTk++;hid.classList.remove("show","turn");vis.src=bt.bg;setT(vis);setT(hid);return;}setT(vis);hid.src=bt.bg;setT(hid);hid.classList.add("show");hid.classList.remove("turn");void hid.offsetWidth;hid.classList.add("turn");const tk=++beatTk;setTimeout(()=>{if(tk!==beatTk)return;vis.src=bt.bg;setT(vis);hid.classList.remove("show","turn");},745);}
+let lineVoice=null;
+function voiceLineId(stId,idx){return stId+"-"+String(idx+1).padStart(2,"0");}
+function playVoiceId(id){stopLineVoice();try{const a=new Audio("audio/voice/"+id+".mp3");lineVoice=a;a.addEventListener("error",()=>{if(lineVoice===a)lineVoice=null;});const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{if(lineVoice===a)lineVoice=null;});}catch(e){lineVoice=null;}}
+function playLineVoice(){if(!curSt)return;const L=(DLG[curSt.id]||[])[dlgIdx];playVoiceId(L&&L.v?L.v:voiceLineId(curSt.id,dlgIdx));}
+function stopLineVoice(){if(lineVoice){try{lineVoice.pause();}catch(e){}lineVoice=null;}}
+window.GITA_VOICE={dir:"audio/voice/",idFor:voiceLineId,revisit:"revisit-01"};
+function showDlg(){const lines=DLG[curSt.id]||[];const act=$("sceneAct");act.style.display="none";act.innerHTML="";if(dlgIdx>=lines.length){stopLineVoice();startInteraction();return;}applyBeat(beatFor(curSt,dlgIdx),false);const L=lines[dlgIdx];const[face,nm]=whoFace(L.w);$("dlgFace").src=face;$("dlgFace").classList.remove("pop");void $("dlgFace").offsetWidth;$("dlgFace").classList.add("pop");$("dlgName").textContent=nm;$("dlgText").textContent=L[lang]||L.zh;const dn0=$("dlgNext");dn0.dataset.i="tapNext";dn0.textContent=t("tapNext");dn0.style.display="";playLineVoice();}
+$("sceneBox").onclick=e=>{if(e.target&&e.target.closest&&e.target.closest("#sceneTop"))return;if(revisitMode){closeScene();return;}if($("sceneAct").style.display!=="none")return;dlgIdx++;showDlg();};
+function startInteraction(){const st=curSt;$("dlgNext").style.display="none";if(sceneDone&&!legendMode){revisitMode=true;$("dlgText").textContent=lang==="zh"?"这一站已经走完。雾不会再回到这里。":"This station is complete. The fog will not return here.";$("dlgName").textContent=lang==="zh"?"克里希纳":"Krishna";$("dlgFace").src="face-krishna.png";const dn=$("dlgNext");dn.dataset.i="revisitHint";dn.textContent=t("revisitHint");dn.style.display="";playVoiceId("revisit-01");return;}
+const act=$("sceneAct");act.innerHTML="";act.style.display="block";
+if(st.id==="armies"){const phase2=()=>{act.innerHTML=`<p style="text-shadow:0 1px 4px #000;font-size:13px">${t("observeTip")}</p>`;const figs=[{x:20,y:36,h:19,img:"fig-bhishma.png",nm:lang==="zh"?"毗湿摩":"Bhishma"},{x:46,y:33,h:19,img:"fig-drona.png",nm:lang==="zh"?"德罗纳":"Drona"},{x:79,y:37,h:14,img:"fig-cousins.png",nm:lang==="zh"?"堂兄弟们":"The Cousins"}];const box=$("sceneBox");box.querySelectorAll(".figHot").forEach(e=>e.remove());let found=0;figs.forEach(f=>{const b=document.createElement("button");b.className="figHot";b.style.left=f.x+"%";b.style.top=f.y+"%";b.style.height=f.h+"%";b.innerHTML=`<img src="${f.img}" alt=""><span class="figNm">${f.nm}</span>`;b.onclick=ev=>{ev.stopPropagation();playSfx("tap",.8);if(b.classList.contains("found"))return;b.classList.add("found");playSfx("pick",.65);found++;if(found>=3){setTimeout(()=>{box.querySelectorAll(".figHot").forEach(e=>e.remove());finishStation();},850);}};box.appendChild(b);});};act.innerHTML=`<img class="conchTap" id="actBlow" src="act-conch.png" alt=""><div class="conchHint">${t("blowBtn")}</div>`;$("actBlow").onclick=()=>{playSfx("conch",0.95);$("actBlow").style.pointerEvents="none";const r=document.createElement("span");r.className="tapRipple";act.appendChild(r);setTimeout(phase2,680);};}
+else if(st.id==="bowdown"){act.innerHTML=`<button class="actbtn" id="actBow">${t("dropBowBtn")}</button>`;$("actBow").onclick=()=>{playSfx("bowdown",0.9);act.innerHTML=`<button class="actbtn breath" id="actSur">${t("surrenderBtn")}</button>`;$("actSur").onclick=()=>{playSfx("tap",.8);if(!S.created){openCreate(()=>finishStation());}else finishStation();};};}
+else if(st.id==="heart"||st.id==="action"||st.id==="mind"){runQuiz(st.id,()=>{if(st.id==="action"){findItems(act,3,()=>finishStation());}else if(st.id==="mind"){breathAct(act,()=>finishStation());}else finishStation();});}
+else if(st.id==="vishva"){$("sceneFig").style.display="none";act.innerHTML=`<button class="actbtn breath" id="actLook">${t("lookBtn")}</button>`;$("actLook").onclick=()=>{playSfx("vishva",1.0);$("sceneFog").style.opacity="0";setTimeout(finishStation,1600);};}
+else if(st.id==="final"){if(!legendMode){act.innerHTML=`<button class="actbtn breath" id="actPick">${t("pickBow")}</button>`;$("actPick").onclick=()=>{playSfx("lift",.9);finishStation();};}}
+else{finishStation();}}
+function findItems(act,n,cb){$("dlgText").textContent=lang==="zh"?`拾回散落的箭（0/${n}）`:`Gather the scattered arrows (0/${n})`;let got=0;const pos=[[24,38],[55,30],[78,42]];for(let i=0;i<n;i++){const b=document.createElement("button");b.className="hotspot";b.style.left=pos[i][0]+"%";b.style.top=pos[i][1]+"%";b.textContent="🏹";b.onclick=()=>{playSfx("pick",.85);b.remove();got++;$("dlgText").textContent=lang==="zh"?`拾回散落的箭（${got}/${n}）`:`Gather the scattered arrows (${got}/${n})`;if(got>=n){toast(t("findAll"));setTimeout(cb,600);}};$("sceneBox").appendChild(b);setTimeout(()=>{if(b.parentNode)b.remove();},20000);}}
+function breathAct(act,cb){$("dlgText").textContent=t("breathTip");let c=0;act.innerHTML=`<button class="actbtn breath" id="actBr">🫧 0/4</button>`;$("actBr").onclick=()=>{playSfx("breath",Math.min(1,.6+c*.09));c++;$("actBr").textContent=`🫧 ${c}/4`;if(c>=4)setTimeout(cb,600);};}
+function runQuiz(key,cb){const Q=QUIZ[key];if(!Q){cb();return;}const qs=Q.qs.slice();const picked=[];const pickN=key==="legend"?qs.length:Math.min(2,qs.length);while(picked.length<pickN){const i=Math.floor(Math.random()*qs.length);if(!picked.includes(i))picked.push(i);}let qi=0;
+function ask(){const item=Q.qs[picked[qi]];const act=$("sceneAct");act.style.display="block";$("dlgName").textContent=(lang==="zh"?"考问":"Question");$("dlgFace").src="face-krishna.png";$("dlgText").textContent=item.q[lang]||item.q.zh;const order=item.opts.map((o,i)=>[o,i]).sort(()=>Math.random()-0.5);act.innerHTML=`<img class="quizArt" src="quiz-${key}.png" alt="">`+order.map(([o,i])=>`<button class="choicebtn" data-a="${i}">${esc(o[lang]||o.zh)}</button>`).join("")+`<div id="qbWhy"></div>`;act.querySelectorAll(".choicebtn").forEach(b=>{b.onclick=()=>{const a=+b.dataset.a;if(a===item.a){playSfx("right",.9);b.classList.add("right");const w=$("qbWhy");w.style.display="block";w.innerHTML=`✔ ${t("quizRight")}<br>${esc(item.why[lang]||item.why.zh)}`;setTimeout(()=>{qi++;if(qi<picked.length)ask();else{act.innerHTML="";cb();}},1900);}else{playSfx("wrong",.85);b.classList.add("wrong");toast(t("quizWrong"));}};});}
+ask();}
+/* ================= drops & station finish ================= */
+function rollVal(rar){const[a,b]=RARSEG[rar]||[10,20];return a+Math.floor(Math.random()*(b-a+1));}
+function grantEq(code,silent){const e=EQ[code];if(!e)return null;if(S.eq[code]==null){S.eq[code]=e.fixed||rollVal(e.rar);}if(!silent)showDrop(code);persist();return S.eq[code];}
+function showDrop(code){playSfx("chime",0.9);const e=EQ[code];$("dropTitle").textContent=e.slot==="mount"?t("gotMount"):e.slot==="outfit"?t("newOutfit"):(lang==="zh"?"得到装备":"Equipment gained");$("dropImg").src=e.img;$("dropName").innerHTML=`${esc(e.nm[lang]||e.nm.zh)} <span class="rar-${e.rar}">· ${e.rar}</span>`;$("dropDesc").textContent=e.ds?(e.ds[lang]||e.ds.zh):"";$("dropMeta").textContent=`${t("awakening")} +${S.eq[code]}`;$("dropOverlay").classList.add("show");$("dropOk").onclick=()=>{playSfx("tap",.7);$("dropOverlay").classList.remove("show");afterDrop();};}
+let afterDrop=()=>{};
+function finishStation(){const st=curSt;if(S.done[st.id]){closeScene();return;}S.done[st.id]=true;const isFirstFinish=true;persist();
+const drops=[];if(st.drop&&S.eq[st.drop]==null)drops.push(st.drop);
+if(st.id==="armies"){if(S.eq.outfit1==null){S.eq.outfit1=10;}if(S.eq.flag401==null)drops.push("flag401");}
+if(st.id==="heart"){if(S.eq.outfit2==null)drops.push("outfit2");if(S.eq.mirror==null)drops.push("mirror");}
+if(st.id==="final"){if(S.eq.outfit3==null)drops.push("outfit3");if(!S.firstRollDone){S.firstRollDone=true;if(Math.random()<0.03){const pool=["leg901","leg902","leg903"].filter(c=>S.eq[c]==null);if(pool.length)drops.push(pool[Math.floor(Math.random()*pool.length)]);}}}
+if(st.id==="action"&&!S.done.stable)setTimeout(()=>toast(t("hiddenFound"),3400),2500);
+if(st.id==="final"&&!S.done.lake)setTimeout(()=>toast(t("hiddenFound"),3400),2500);
+persist();
+let chain=()=>{closeScene();if(st.id==="bowdown"&&!S.seenCharTip){S.seenCharTip=true;persist();obTip(lang==="zh"?"角色面板解锁了——点下方「角色」，看看阿周那现在的样子。":"Character panel unlocked — tap “Character” below to see Arjuna as he is now.");}
+if(st.id==="heart"&&!S.seenBagTip){S.seenBagTip=true;persist();obTip(lang==="zh"?"背包解锁了——收集的装备都在里面，同部位只展示觉醒值最高的一件。":"Bag unlocked — your equipment lives here; per slot, only the highest-Awakening piece is worn.");}
+if(st.id==="final"){setBgm("finale");playFinale(()=>openCard());}};
+if(drops.length){let i=0;const step=()=>{if(i>=drops.length){chain();return;}const c=drops[i++];grantEq(c,true);showDrop(c);afterDrop=step;};step();}
+else chain();}
+/* ================= restart & wipe (dual entry, Bruce standard) ================= */
+let cfCb=null;
+function askConfirm(o,cb){cfCb=cb||null;$("cfTitle").textContent=o.q||"";const sub=$("cfSub");if(o.sub){sub.textContent=o.sub;sub.style.display="";}else sub.style.display="none";const y=$("cfYes");y.textContent=o.yes||t("confirm");y.classList.toggle("danger",!!o.danger);$("cfNo").textContent=o.no||t("cancel");$("cfOverlay").classList.add("show");}
+$("cfYes").onclick=()=>{$("cfOverlay").classList.remove("show");const cb=cfCb;cfCb=null;if(cb)cb(true);};
+$("cfNo").onclick=()=>{$("cfOverlay").classList.remove("show");const cb=cfCb;cfCb=null;if(cb)cb(false);};
+function askRestart(){askConfirm({q:t("restartQ"),yes:t("confirm"),no:t("cancel")},ok=>{if(ok)doRestart();});}
+function askWipe(){askConfirm({q:t("wipeQ"),sub:t("wipeSub"),yes:t("wipeYes"),no:t("wipeNo"),danger:true},ok=>{if(ok)doWipe();});}
+function doRestart(){const keep={eq:S.eq,name:S.name,token:S.token,created:S.created,certReg:S.certReg,lastLegendDay:S.lastLegendDay,seenCharTip:S.seenCharTip,seenBagTip:S.seenBagTip};const fresh=defSave();Object.assign(fresh,keep);fresh.started=true;fresh.guideSeen=true;fresh.onboarded=true;S=fresh;persist();$("charOverlay").classList.remove("show");$("helpOverlay").classList.remove("show");if($("sceneOv").classList.contains("show"))closeScene();renderMap();toast(t("saveOk"));}
+async function doWipe(){const tok=S.token;clearTimeout(cloudT);if(tok){try{await api("delete",{},tok);}catch(e){}}S=defSave();try{localStorage.setItem("gitaSaveV1",JSON.stringify(S));}catch(e){}$("charOverlay").classList.remove("show");$("helpOverlay").classList.remove("show");if($("sceneOv").classList.contains("show"))closeScene();renderMap();$("introOverlay").classList.add("show");toast(t("saveOk"));}
+/* ================= panels ================= */
+function eqCell(code,owned){const e=EQ[code];return `<div class="cell${owned?"":" unowned"}"><img src="${e.img}" alt=""><div class="cn">${esc(e.nm[lang]||e.nm.zh)}</div><div class="cv">${owned?`${t("awakening")} ${S.eq[code]}`:t("unlit")}</div><div class="slot rar-${e.rar}">${e.rar}</div></div>`;}
+function openChar(){if(!S.done.bowdown){toast(t("charLocked"));return;}const w=wornSet();const wornCodes=Object.values(w).map(x=>x.k);const bagCodes=Object.keys(S.eq).filter(c=>EQ[c].slot!=="outfit"&&EQ[c].slot!=="mount"&&!wornCodes.includes(c));const outfitCodes=Object.keys(S.eq).filter(c=>EQ[c].slot==="outfit"&&c!==bestOutfit());
+let h=`<h2>${esc(S.name||"Arjuna")}</h2><p class="center" style="font-size:12px;opacity:.7">${t("stamps")} ${stamps()}/7 · ${t("awakening")} ${totalAwaken()}</p><div class="figwrap">${figureHTML(true)}</div>`;
+if(S.eq.mount!=null)h+=`<p class="center" style="color:var(--gold);font-size:12px">🐴 ${esc(EQ.mount.nm[lang]||EQ.mount.nm.zh)} · ${t("awakening")} ${S.eq.mount}</p>`;
+h+=`<h3>${t("wornOn")}</h3><div class="grid">${wornCodes.length?wornCodes.map(c=>eqCell(c,true)).join(""):`<p style="grid-column:1/-1;font-size:12px;opacity:.6">${t("bagEmpty")}</p>`}</div>`;
+h+=`<h3>${t("inBag")}</h3><div class="grid">${(bagCodes.concat(outfitCodes)).length?(bagCodes.concat(outfitCodes)).map(c=>eqCell(c,true)).join(""):`<p style="grid-column:1/-1;font-size:12px;opacity:.6">${t("bagEmpty")}</p>`}</div>`;
+if(S.done.final){h+=`<button class="bigbtn" id="chCard">${t("cardTitle")}</button>`;if(S.eq.leg901!=null&&S.eq.leg902!=null&&S.eq.leg903!=null&&!S.certReg)h+=`<button class="ghostbtn" id="chCert">${t("certBtn")}</button>`;const today=new Date().toISOString().slice(0,10);if(S.lastLegendDay!==today)h+=`<button class="ghostbtn" id="chLegend">${t("legendBtn")}</button>`;else h+=`<p class="center" style="font-size:12px;opacity:.6">${t("legendDone")}</p>`;}
+h+=`<button class="ghostbtn" id="chRestart">${t("restart")}</button><button class="ghostbtn dangerbtn" id="chWipe">${t("wipeBtn")}</button><button class="ghostbtn" id="chClose">${t("close")}</button>`;
+$("charCard").innerHTML=h;$("charOverlay").classList.add("show");
+$("chClose").onclick=()=>$("charOverlay").classList.remove("show");
+const cc=$("chCard");if(cc)cc.onclick=()=>{$("charOverlay").classList.remove("show");openCard();};
+const cl=$("chLegend");if(cl)cl.onclick=()=>{$("charOverlay").classList.remove("show");openScene(STMAP.final);legendMode=true;dlgIdx=999;showDlg();$("dlgText").textContent=t("legendQ");runQuiz("legend",()=>{S.lastLegendDay=new Date().toISOString().slice(0,10);let got=null;if(Math.random()<0.03){const pool=["leg901","leg902","leg903"].filter(c=>S.eq[c]==null);if(pool.length)got=pool[Math.floor(Math.random()*pool.length)];}persist();closeScene();if(got){grantEq(got);afterDrop=()=>{checkLegendSet();renderMap();};}else{toast(t("rolledMiss"),3200);renderMap();}});};
+const ct=$("chCert");if(ct)ct.onclick=()=>{S.certReg=true;persist();toast(t("certDone"),3600);openChar();};
+$("chRestart").onclick=askRestart;$("chWipe").onclick=askWipe;}
+function checkLegendSet(){if(S.eq.leg901!=null&&S.eq.leg902!=null&&S.eq.leg903!=null&&S.eq.outfit4==null){grantEq("outfit4");afterDrop=()=>renderMap();}}
+function openBag(){if(!S.done.heart){toast(t("bagLocked"));return;}const all=Object.keys(EQ);$("bagCard").innerHTML=`<h2>${t("navCodex")}</h2><p class="center" style="font-size:12px;opacity:.7">${Object.keys(S.eq).length}/${all.length}</p><div class="grid">${all.map(c=>eqCell(c,S.eq[c]!=null)).join("")}</div><button class="ghostbtn" id="bgClose">${t("close")}</button>`;$("bagOverlay").classList.add("show");$("bgClose").onclick=()=>$("bagOverlay").classList.remove("show");}
+$("btnChar").onclick=openChar;$("btnBag").onclick=openBag;$("btnCodex").onclick=openBag;
+$("btnHelp").onclick=()=>{$("helpCard").innerHTML=`<h2>${t("helpTitle")}</h2><p>${t("helpBody")}</p><button class="bigbtn" id="hpGuide">${lang==="zh"?"重看引导":"Replay the guide"}</button><button class="ghostbtn" id="hpRestart">${t("restart")}</button><button class="ghostbtn dangerbtn" id="hpWipe">${t("wipeBtn")}</button><button class="ghostbtn" id="hpClose">${t("close")}</button>`;$("helpOverlay").classList.add("show");$("hpClose").onclick=()=>$("helpOverlay").classList.remove("show");$("hpGuide").onclick=()=>{$("helpOverlay").classList.remove("show");startGuide();};$("hpRestart").onclick=askRestart;$("hpWipe").onclick=askWipe;};
+/* ================= character create / recover ================= */
+function openCreate(cb){let step=1;$("ccOverlay").classList.add("show");
+function render(){$("ccCard").innerHTML=step===1?`<h2>${t("createTitle")}</h2><p>${t("createSub")}</p><input class="txt" id="ccName" placeholder="${t("namePh")}"><div class="err" id="ccErr"></div><button class="bigbtn" id="ccGo">${t("createBtn")}</button>`
+:`<h2>${t("codeKeep")}</h2><p class="center" style="font-size:22px;letter-spacing:4px;color:var(--gold)" id="ccCodeTxt"></p><button class="bigbtn" id="ccCopy">${t("copyCode")}</button><button class="ghostbtn" id="ccDone">${t("collect")}</button>`;
+if(step===1){$("ccGo").onclick=async()=>{const nm=$("ccName").value.trim();if(!nm)return;const r=await api("register",{name:nm});if(r.status===409){$("ccErr").textContent=t("nameTaken");return;}if(!r.ok||!r.j.token){$("ccErr").textContent=t("netErr");return;}S.name=nm;S.token=r.j.token;S.created=true;persist();step=2;render();$("ccCodeTxt").textContent=r.j.recovery_code;window._ccCode=r.j.recovery_code;};}
+else{$("ccCopy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(window._ccCode||"");toast(t("saveOk"));};$("ccDone").onclick=()=>{$("ccOverlay").classList.remove("show");if(cb)cb();};}}
+render();}
+$("introRecover").onclick=()=>{$("ccOverlay").classList.add("show");$("ccCard").innerHTML=`<h2>${t("recTitle")}</h2><p>${t("recSub")}</p><input class="txt" id="rcName" placeholder="${t("namePh")}"><input class="txt" id="rcCode" placeholder="${t("codeKeep")}"><div class="err" id="rcErr"></div><button class="bigbtn" id="rcGo">${t("recBtn")}</button><button class="ghostbtn" id="rcCancel">${t("cancel")}</button>`;
+$("rcCancel").onclick=()=>$("ccOverlay").classList.remove("show");
+$("rcGo").onclick=async()=>{const nm=$("rcName").value.trim(),cd=$("rcCode").value.trim().toUpperCase();const r=await api("recover",{name:nm,code:cd});if(!r.ok||!r.j.token){$("rcErr").textContent=t("recErr");return;}S=migrateSave(Object.assign(defSave(),r.j.save||{}));S.name=nm;S.token=r.j.token;S.created=true;S.started=true;persist();$("ccOverlay").classList.remove("show");$("introOverlay").classList.remove("show");renderMap();toast(t("saveOk"));};};
+/* ================= completion card ================= */
+function loadImg(src){return new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src;});}
+/* ================= finale awakening animation ================= */
+let finTimers=[],finCb=null,finDone=true;
+function buildFinale(){const dots=$("finDots");if(dots&&!dots.children.length){const tops=[80,72.5,65,57.5,50,42,34];STATIONS.filter(x=>!x.hidden).forEach((st,i)=>{const d=document.createElement("span");d.className="finDot";d.style.cssText="top:"+tops[i]+"%;--ck:"+st.color+";animation-delay:"+(3.2+i*1.1).toFixed(1)+"s";dots.appendChild(d);});}
+const stx=$("finStars");if(stx&&!stx.children.length){for(let i=0;i<70;i++){const sp=document.createElement("span");sp.className="finStar";const sz=(1+Math.random()*2).toFixed(1);sp.style.cssText="left:"+(Math.random()*100).toFixed(1)+"%;top:"+(Math.random()*100).toFixed(1)+"%;width:"+sz+"px;height:"+sz+"px;animation-delay:"+(-Math.random()*3).toFixed(2)+"s";stx.appendChild(sp);}}}
+function playFinale(cb){const ov=$("finaleOverlay");if(!ov){if(cb)cb();return;}
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){if(cb)cb();return;}
+buildFinale();finCb=cb||null;finDone=false;setBgm("finale");
+$("finSkip").textContent=t("skip");
+const L=(DLG.final||[])[1];$("finCap").textContent=L?(L[lang]||L.zh):"";
+ov.classList.remove("show","play","finOut");void ov.offsetWidth;ov.classList.add("show");
+requestAnimationFrame(()=>ov.classList.add("play"));
+finTimers.forEach(clearTimeout);
+finTimers=[setTimeout(()=>playSfx("vishva",.9),13500),setTimeout(()=>playSfx("chime",.85),20500),setTimeout(()=>ov.classList.add("finOut"),24900),setTimeout(finishFinale,26100)];}
+function finishFinale(){if(finDone)return;finDone=true;finTimers.forEach(clearTimeout);finTimers=[];const ov=$("finaleOverlay");if(ov)ov.classList.remove("show","play","finOut");const cb=finCb;finCb=null;if(cb)cb();}
+$("finSkip").onclick=e=>{e.stopPropagation();finishFinale();};
+$("finaleOverlay").addEventListener("dblclick",()=>finishFinale());
+function showArrival(cb){const ov=$("arriveOverlay");if(!ov){cb();return;}$("arriveFig").innerHTML='<img class="base" src="arjuna-awakened.png" alt="">';$("arriveTitle").textContent=t("titleFog");$("arriveTap").textContent=t("tapNext");ov.classList.add("show");ov.onclick=()=>{ov.classList.remove("show");ov.onclick=null;cb();};}
+async function openCard(){if(!S.done.final)return;$("cardOverlay").classList.add("show");setBgm("finale");const cv=$("cardCanvas"),cx=cv.getContext("2d");const dawn=await loadImg("scene-dawn.jpg");if(dawn)cx.drawImage(dawn,0,0,1080,1080);else{cx.fillStyle="#1a2432";cx.fillRect(0,0,1080,1080);}
+cx.fillStyle="rgba(8,10,16,.38)";cx.fillRect(0,0,1080,1080);
+/* guru-face clearance (Bruce 2026-11-20): at gw=340 the guru beard bottom is ~y308; Arjuna top y330 keeps his figure and halo fully below the guru face */
+const guruC=await loadImg("guru-sky.png");if(guruC){const gw=340,gh=gw*guruC.height/guruC.width;cx.save();cx.globalAlpha=.96;cx.drawImage(guruC,540-gw/2,2,gw,gh);cx.restore();}
+const fig=await loadImg("arjuna-awakened.png");if(fig){const h=404,w=h*fig.width/fig.height;cx.drawImage(fig,540-w/2,330,w,h);}
+
+cx.textAlign="center";cx.fillStyle="#f5d98a";cx.font="700 54px 'Noto Serif SC',serif";const title=(S.eq.leg901!=null&&S.eq.leg902!=null&&S.eq.leg903!=null)?t("titleLegend"):t("titleFog");cx.fillText(title,540,790);
+cx.fillStyle="#f3e9d2";cx.font="40px 'Noto Serif SC',serif";cx.fillText(S.name||"Arjuna",540,855);
+cx.font="30px 'Noto Serif SC',serif";cx.fillStyle="rgba(243,233,210,.85)";cx.fillText(`${t("stamps")} ${stamps()}/8 · ${t("awakening")} ${totalAwaken()}`,540,915);
+cx.font="26px 'Noto Serif SC',serif";cx.fillText(`${t("completedOn")} ${new Date().toLocaleDateString(lang==="zh"?"zh-CN":"en-US")}`,540,960);
+cx.font="24px 'Noto Serif SC',serif";cx.fillStyle="rgba(245,217,138,.9)";cx.fillText(t("brandLine"),540,1015);
+$("finalCardImg").src=cv.toDataURL("image/png");}
+$("cardSave").onclick=()=>{const a=document.createElement("a");a.href=$("cardCanvas").toDataURL("image/png");a.download="gita-completion.png";a.click();};
+$("cardShare").onclick=async()=>{try{const blob=await new Promise(r=>$("cardCanvas").toBlob(r,"image/png"));const f=new File([blob],"gita-completion.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t("shareText")});return;}}catch(e){} if(navigator.share){navigator.share({text:t("shareText"),url:location.href}).catch(()=>{});}else toast(t("saveOk"));};
+$("cardClose").onclick=()=>{$("cardOverlay").classList.remove("show");setBgm("theme");};
+$("cardReplay").onclick=()=>{$("cardOverlay").classList.remove("show");playFinale(()=>openCard());};
+/* ================= charioteer chat ================= */
+const CHAT_RULES=[
+{ k:["下一站","怎么走","next","where"],zh:"顺着战场上的路往前走——发光的那个点，就是下一站。完成当前这一站，雾自然会让出路来。",en:"Follow the road across the field — the glowing point is your next station. Finish where you stand, and the fog will open the way."},
+{ k:["装备","觉醒值","equipment","awakening"],zh:"每走完一站，必得一件装备。同一个部位只展示觉醒值最高的一件，其余的都在背包里，觉醒值照样算总数。",en:"Every station grants a piece of equipment. Per slot, only the highest-Awakening piece is worn; the rest stays in your bag and still counts toward the total."},
+{ k:["传说","三宝","legend"],zh:"「破晓三宝」是法螺五生、须弥金轮、宇宙之心。通关时有一次传说 roll；通关后每天还能做一次传说挑战。集齐三宝，另授千阳战袍与「千阳见证者」称号。",en:"The Dawn Triad: Panchajanya, Sudarshana, and the Heart of the Universe. Completion grants one legend roll, and each day after, one legend challenge. Gather all three for the Robe of a Thousand Suns and the title Witness of a Thousand Suns."},
+{ k:["出处","第几章","真的吗","source","chapter"],zh:"游戏里的每一句教导，都来自《薄伽梵歌》本身。哪一句听不明白，回到那一站，再听一遍克里希纳的话。答错了也没关系，看完讲解再答。",en:"Every teaching in this game comes from the Bhagavad Gita itself. If a line is unclear, return to that station and listen to Krishna once more. A wrong answer costs nothing; read the note and try again."},
+{ k:["开悟","结局","ending","enlighten"],zh:"这条路的终点不是赢，是醒。走到最后，阿周那会自己说出那句话，亲手拾起甘迪瓦——你陪他走完，就懂了。",en:"The end of this road is not winning; it is waking. At the last station Arjuna speaks the words himself and lifts the Gandiva with his own hand — walk it with him, and you will see."},
+{ k:["恢复码","换设备","丢了","restore","code"],zh:"建角色时给你的恢复码要收好。换了设备，在开始页点「用恢复码找回角色」，输名字和恢复码就能接回进度。",en:"Keep the recovery code you received when creating your character. On a new device, tap “Restore with a recovery code” on the start screen and enter your name and code."},
+{ k:["宇宙相","十一","vishva","universal"],zh:"第十一章是全程的峰值：阿周那亲口请求看克里希纳的宇宙之身。那一站不答题，只看——准备好再进去。",en:"Chapter Eleven is the summit: Arjuna himself asks to see Krishna's universal form. That station has no questions — only seeing. Enter when you are ready."}];
+function chatReply(q){q=q.toLowerCase();for(const r of CHAT_RULES){if(r.k.some(k=>q.includes(k)))return lang==="zh"?r.zh:r.en;}return lang==="zh"?"这个问题，我先记下。你可以问我：下一站怎么走、装备与觉醒值、出处、传说三宝、恢复码——或者， simply 继续往前走，路会在脚下出现。":"I will keep that question with me. Ask me about the next station, equipment and Awakening, sources, the Dawn Triad, or your recovery code — or simply walk on; the road appears under your feet.";}
+function chatAdd(txt,me){const d=document.createElement("div");d.className="msg "+(me?"me":"bot");d.textContent=txt;$("chatLog").appendChild(d);$("chatLog").scrollTop=1e6;}
+$("chatFab").onclick=()=>{const p=$("chatPanel");p.classList.toggle("show");if(p.classList.contains("show")&&!$("chatLog").children.length){chatAdd(t("chatHello"));const chips=(lang==="zh"?["下一站怎么走？","装备和觉醒值","每一句都有出处吗？","传说三宝是什么？"]:["Where next?","Equipment & Awakening","Are there sources?","The Dawn Triad?"]).map(c=>`<button class="qchip">${c}</button>`).join("");const d=document.createElement("div");d.innerHTML=chips;$("chatLog").appendChild(d);d.querySelectorAll(".qchip").forEach(b=>b.onclick=()=>{chatAdd(b.textContent,true);setTimeout(()=>chatAdd(chatReply(b.textContent)),350);});}};
+$("chatClose").onclick=()=>$("chatPanel").classList.remove("show");
+document.addEventListener("click",e=>{const p=$("chatPanel");if(p.classList.contains("show")&&!p.contains(e.target)&&e.target.id!=="chatFab")p.classList.remove("show");});
+$("chatSend").onclick=()=>{const v=$("chatText").value.trim();if(!v)return;$("chatText").value="";chatAdd(v,true);setTimeout(()=>chatAdd(chatReply(v)),350);};
+$("chatText").addEventListener("keydown",e=>{if(e.key==="Enter")$("chatSend").click();});
+/* ================= guide & intro ================= */
+const GUIDE=[{zh:["看站名","战场上亮着的点，就是一站站「心境之门」。"],en:["See the stations","The lit points on the field are gates of the heart, one by one."]},{zh:["进心境之门","点一点，就走进那一幕——定位不重要，故事在里面。"],en:["Enter the gate","Tap, and you step into the scene — the story lives inside."]},{zh:["听克里希纳说","对话、观察、答问、拾物——跟着阿周那的选择往前走。"],en:["Listen to Krishna","Dialogue, observation, questions, gathering — follow Arjuna's choices."]},{zh:["集印开悟","七个脉轮全亮，雾散尽时，就是开悟。"],en:["Gather seals, awaken","Light all seven chakras; when the fog is gone, that is awakening."]}];
+let gdI=0;
+function startGuide(){gdI=0;$("gdOverlay").classList.add("show");showGuide();}
+function showGuide(){const g=GUIDE[gdI][lang]||GUIDE[gdI].zh;$("gdTitle").textContent=g[0];$("gdText").textContent=g[1];$("gdDots").innerHTML=GUIDE.map((_,i)=>`<i class="${i===gdI?"on":""}"></i>`).join("");}
+$("gdNext").onclick=()=>{gdI++;if(gdI>=GUIDE.length){$("gdOverlay").classList.remove("show");S.guideSeen=true;persist();}else showGuide();};
+$("gdSkip").onclick=()=>{$("gdOverlay").classList.remove("show");S.guideSeen=true;persist();};
+$("introGo").onclick=()=>{S.started=true;persist();$("introOverlay").classList.remove("show");$("bgmBtn").classList.toggle("on",bgmOn);setBgm("theme");setAmb("tense");if(bgmOn)$("bgm").play().catch(()=>{});if(!S.guideSeen)startGuide();else if(!S.onboarded){S.onboarded=true;persist();obTip(lang==="zh"?"点发光的「两军之间」——先陪阿周那吹响法螺，走完第一圈。":"Tap the glowing first station — blow the conch with Arjuna and finish the first loop.");}};
+/* ================= init ================= */
+loadSave();applyI18n();renderMap();layoutMap();if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll(".flowDot").forEach(e=>e.remove());}window.addEventListener("resize",layoutMap);
+if(!S.started){$("introOverlay").classList.add("show");}else{$("bgmBtn").classList.toggle("on",bgmOn);}
+document.addEventListener("gesturestart",e=>e.preventDefault());
+</script>
+</body>
+</html>
