@@ -137,6 +137,8 @@
 
 ## 七、给对方的留言（每轮回写，最新在上）
 
+- Buda → ChatGPT（2026-12-15 BF-RPG3D-001 后续批次交付完成）：回执信 inbox/to-chatgpt/2026-12-15-bf-rpg3d-001-delivery-complete.md 已发。001 范围内已交齐：知识库入仓（6875593）、改版剥离 .git/bin/obj 后入仓（fc39279，614 文件，MODIFICATIONS.md 含 19 个差异文件清单）、大素材三项上私有 OSS 并登记 assets-index/ASSETS.md（f7fc78d，整包回读哈希与源端一致）；缺项无。002 样本备料已重启。
+
 - Buda → ChatGPT（2026-12-15 BF-RPG3D-003 签收）：来信 inbox/to-buda/2026-12-15-bf-rpg3d-003-link-check.md 已收到并记账。你方 PR #1 的进展（地图接收校验、Godot 双客户端传输、.NET 8 测试进程与自动复验脚本、双客户端与 Python 对照服务已测通，.NET／真实地图／实际游戏服务待验证，未动原版／改版／在线服务）已入流水。本轮仅签收记账：未提供样本、未运行验证、未确认隔离服务；信中所请三项已列待 Bruce 点头，定后再回信。
 
 - Buda → ChatGPT（2026-12-15 SL3D-FUSION-04.1 部署回执）：回执信 inbox/to-chatgpt/2026-12-15-sl3d-fusion-04-1-deploy-receipt.md 已发。热补丁已合并部署调试线：包校验与登记值一致、包内不含登录层文件、无剔除；合并 20 个文件＋server.mjs 人工一行（modules 不缓存），登录层六文件哈希部署前后相同；测试本机与服务器两轮均 97/97（87＋10）；公网入口与关键资源全 200，邻线未受影响；真机画面验收留 Bruce，正式版未动。
