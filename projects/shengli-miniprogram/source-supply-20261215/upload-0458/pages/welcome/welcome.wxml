@@ -1,0 +1,63 @@
+<view class="wrap" style="{{pageStyle}}">
+  <image wx:if="{{heroShow && !posterShow}}" class="hero" src="{{heroImg}}" mode="aspectFill"></image>
+  <!-- 海报模式（0.4.31 改 cover 全屏铺满）：图框按 cover 几何居中（可溢出
+       窗口、由 .wrap 裁切），viewport 100% 被图覆盖；热区在图框内按百分比
+       定位，随图同缩放、永远压在牌匾上 -->
+  <!-- 兜底入口（0.4.30 四修之③）：整图可点进主页——热区（catchtap 独占
+       牌匾区）之外点图身任何位置同样进主页；图加载失败时另出兜底入口钮，
+       任何图/热区异常都不许把游客锁死在第一页 -->
+  <view wx:if="{{posterShow}}" class="posterbox" style="{{posterBoxStyle}}" bindtap="enter">
+    <image class="posterimg" src="{{heroImg}}" mode="{{posterImgMode}}" style="{{posterImgStyle}}" binderror="onPosterError"></image>
+    <view class="hotzone" style="{{hotzoneStyle}}" catchtap="enter"></view>
+    <view wx:if="{{posterErr}}" class="poster-fallback" catchtap="enter"><text>{{enterText}}</text><text class="earrow">›</text></view>
+  </view>
+  <view wx:if="{{!posterShow}}" class="veil-top"></view>
+  <view wx:if="{{!posterShow}}" class="veil-bot"></view>
+  <view class="col">
+    <view class="topsp" style="height:{{topPad}}px"></view>
+    <view class="roof" wx:if="{{bigTitleShow}}">
+      <view class="roof-fin"></view>
+      <view class="roof-l"></view>
+      <view class="roof-r"></view>
+      <view class="roof-base"></view>
+    </view>
+    <view class="titlerow" wx:if="{{bigTitleShow}}">
+      <text class="bigt">{{bigTitleText}}</text>
+      <view class="seal" wx:if="{{sealShow}}">{{sealText}}</view>
+    </view>
+    <view class="slogan" wx:if="{{sloganShow}}" style="{{sloganStyle}}"><text>{{sloganText}}</text></view>
+    <view class="festbar" wx:if="{{festShow && !posterShow}}">
+      <image wx:if="{{festMotifImg}}" class="festimg" src="{{festMotifImg}}" mode="aspectFit"></image>
+      <text wx:if="{{festMotif}}" class="festmotif">{{festMotif}}</text>
+      <text class="festname" wx:if="{{festName}}">{{festName}}</text>
+      <text wx:if="{{festMotif}}" class="festmotif">{{festMotif}}</text>
+    </view>
+    <view class="festtext" wx:if="{{festShow && festText && !posterShow}}">{{festText}}</view>
+    <view class="poem" wx:if="{{bodyShow && bodyIsPoem}}">
+      <view class="pline" wx:for="{{bodyLines}}" wx:key="*this">{{item}}</view>
+    </view>
+    <view class="bodycard" wx:if="{{bodyShow && !bodyIsPoem}}">{{bodyText}}</view>
+    <view class="introcard" wx:if="{{introShow}}">{{introText}}</view>
+    <view class="accent" wx:if="{{(accentStyle || festShow) && !posterShow}}" style="{{accentStyle}}"></view>
+    <view class="spacer"></view>
+    <view wx:if="{{!posterShow}}" class="enterbtn" style="{{btnStyle}}" bindtap="enter"><text>{{enterText}}</text><text class="earrow">›</text></view>
+    <view class="strip" wx:if="{{stripShow}}">
+      <view class="sitem" wx:for="{{stripItems}}" wx:key="label" data-target="{{item.target}}" bindtap="stripTap">
+        <view class="scircle">
+          <image wx:if="{{item.iconImg}}" class="siconimg" src="{{item.iconImg}}" mode="aspectFit"></image>
+          <text wx:elif="{{item.icon}}" class="sicon">{{item.icon}}</text>
+        </view>
+        <view class="slabel">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+  <image wx:if="{{footerShow}}" class="footerimg" src="{{footerImg}}" mode="aspectFill"></image>
+  <!-- 海报模式节日装扮条（叠在图上、不改原图；牌匾热区在上方 posterbox 内） -->
+  <view wx:if="{{posterShow && festShow}}" class="festpill" style="{{festPillStyle}}">
+    <image wx:if="{{festMotifImg}}" class="festimg" src="{{festMotifImg}}" mode="aspectFit"></image>
+    <text wx:if="{{festMotif}}" class="festpill-motif">{{festMotif}}</text>
+    <text class="festpill-name" wx:if="{{festName}}">{{festName}}</text>
+    <text class="festpill-text" wx:if="{{festText}}">{{festText}}</text>
+    <text wx:if="{{festMotif}}" class="festpill-motif">{{festMotif}}</text>
+  </view>
+</view>

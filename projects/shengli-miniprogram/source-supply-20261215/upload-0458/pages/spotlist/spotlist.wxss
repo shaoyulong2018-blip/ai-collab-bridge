@@ -1,0 +1,17 @@
+/* 原生站点列表（门户模板标配页） */
+.page { min-height: 100vh; }
+.spot { display: flex; align-items: center; gap: 20rpx; background: #FFFBF0; border: 1.5px solid #E3D5B8; border-radius: 16rpx; padding: 20rpx; margin-bottom: 18rpx; }
+.spotimg { width: 168rpx; height: 128rpx; border-radius: 10rpx; flex: none; }
+.spotph { background: #EFE6D2; color: #A7472D; font-size: 52rpx; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.sectitle { display: flex; align-items: center; gap: 12rpx; margin: 26rpx 0 16rpx; }
+.sectitle .bar { width: 8rpx; height: 34rpx; background: #A7472D; border-radius: 4rpx; flex: none; }
+.sectitle .tx { font-size: 32rpx; font-weight: 700; }
+.spotmid { flex: 1; }
+.spotname { font-size: 30rpx; font-weight: 700; }
+.spotdone { display: inline-block; width: 30rpx; height: 30rpx; margin-left: 10rpx; vertical-align: -4rpx; }
+.spotplace { font-size: 23rpx; color: #A7472D; margin-top: 6rpx; }
+.spothook { font-size: 23rpx; color: #8a7a5f; margin-top: 5rpx; line-height: 1.45; }
+.spotstamp { font-size: 22rpx; color: #9A8B76; margin-top: 6rpx; }
+.spotgo { font-size: 36rpx; color: #c9b68f; font-weight: 800; }
+.loadfail { text-align: center; padding: 70rpx 30rpx; }
+.loadfailtext { font-size: 27rpx; color: #8a7a5f; }

@@ -1,0 +1,6 @@
+{
+  "enablePullDownRefresh": false,
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "欢迎",
+  "backgroundColor": "#f7f2e7"
+}

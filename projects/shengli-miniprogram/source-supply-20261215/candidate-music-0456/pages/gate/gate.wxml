@@ -1,0 +1,21 @@
+<view class="gate" wx:if="{{s}}" bindtap="onAnyTap">
+  <image class="gatebg" wx:if="{{gateImg}}" src="{{gateImg}}" mode="aspectFill" binderror="onGateBgErr"></image>
+  <view class="gateshade" wx:if="{{gateImg}}"></view>
+  <view class="gateinner">
+    <view class="skip" bindtap="enter">{{t.gateSkip}} ›</view>
+    <view class="rings">
+      <view class="ring r1"></view>
+      <view class="ring r2"></view>
+      <view class="ring r3"></view>
+      <view class="door"></view>
+      <view class="core">{{s.icon}}</view>
+    </view>
+    <view class="found">{{t.gateFound}}</view>
+    <view class="line">{{line}}</view>
+    <image class="npc {{greetPlaying ? 'speaking' : ''}}" wx:if="{{s.npcImg && !npcImgErr}}" src="{{s.npcImg}}" mode="aspectFit" binderror="onGateNpcErr"></image>
+    <view class="npcname">{{s.npcName}} · {{s.npcRole}}</view>
+    <view class="greet {{greetPlaying ? 'on' : ''}}">「{{s.greet}}」</view>
+    <button class="greetbtn {{needTap ? 'pulse' : ''}}" wx:if="{{hasGreetAudio}}" bindtap="toggleGreet">{{greetPlaying ? '⏸ ' + t.pauseStory : '▶ ' + t.greetPlay}}</button>
+    <button class="enter" bindtap="enter">{{t.gateEnter}}</button>
+  </view>
+</view>

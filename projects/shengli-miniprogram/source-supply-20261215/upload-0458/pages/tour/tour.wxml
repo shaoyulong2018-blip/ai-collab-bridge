@@ -1,0 +1,141 @@
+<view class="langbar" bindtap="onAnyTap"><text class="langbtn sitesbtn" bindtap="goHome">⌂ {{t.allSites}}</text><text class="langbtn bgmbtn {{bgmOn ? 'on' : ''}}" wx:if="{{bgmAvail}}" bindtap="onBgmToggle">♪ {{t.music}} · {{bgmOn ? t.musicOn : t.musicOff}}</text><text class="langbtn" bindtap="toggleLang">{{t.langBtn}}</text></view>
+<view class="autonote" wx:if="{{autoNote}}"><text class="autonotetext">{{autoNote}}</text><text class="autonotex" bindtap="closeAutoNote">✕</text></view>
+<view class="wrap" bindtap="onAnyTap">
+  <view class="dirpending" wx:if="{{dirPending}}">{{pendingText}}</view>
+  <view class="lochint" wx:if="{{locHint}}" bindtap="onLocHintTap">{{locHint}}</view>
+  <view class="teambar" wx:if="{{teamOn}}" bindtap="openTeam"><text class="teamico">👥</text><text class="teambartext">{{teamBarText}}</text><text class="teamgo">›</text></view>
+  <view class="teambar" wx:if="{{profLabel}}" bindtap="openProfile"><text class="teambartext">{{profLabel}}</text><text class="teamgo">›</text><text class="profbarx" catchtap="closeProfBar">✕</text></view>
+  <view class="loadfail" wx:if="{{loadFailed}}">
+    <view class="loadfailtext">{{t.contentLoadFail}}</view>
+    <button class="btn loadretry" bindtap="onRetryLoad">{{t.loadRetry}}</button>
+  </view>
+  <block wx:if="{{!loadFailed}}">
+  <!-- 切换条两种模式都在流内常驻（0.4.37）：旧版导览图模式下原生切换条
+       消失、列表被顶着上下移位（Bruce 09:23 录屏亲点）；常驻后切换全程
+       页面骨架（标题/进度/横幅/切换条/列表）纹丝不动，只换地图框内容。 -->
+  <view class="segrow" wx:if="{{!dirPending}}">
+    <view class="seg">
+      <view class="segbtn {{viewMode === 'guide' ? 'on' : ''}}" data-mode="guide" bindtap="setView">{{t.viewGuide}}</view>
+      <view class="segbtn {{viewMode === 'real' ? 'on' : ''}}" data-mode="real" bindtap="setView">{{t.viewReal}}</view>
+    </view>
+    <view class="progmini">{{t.progress}} {{got}} / {{total}} {{t.total}}</view>
+  </view>
+  <!-- 导览图模式（0.4.34 起内嵌；0.4.37 纯地图化）：就在本页原地切换，
+       不跳任何独立页。web-view 嵌网页导览的嵌入纯地图模式（embed=mp：
+       网页只剩地图本体），其余元素全部由原生 cover-view 提供——整副
+       骨架复刻（头部卡＋切换条，0.4.38）、实时人数行（stats 同源、30 秒
+       刷新）、底部六按钮（官方动线/找卫生间/找吃的/找喝的/找景点/时光
+       门，点击只改 web-view 地址的 hash 发指令、不重载）、头部卡按钮
+       行内的问我入口（0.4.58 改位：原右下漂浮问我圆钮已去掉，问一问
+       收进头部卡与语言钮同排）与右下回小人位钮。切换第一段先亮与实景
+       地图同高的占位框（静态导览图），
+       不许白屏、不许跳。 -->
+  <block wx:if="{{viewMode === 'guide' && !dirPending && !loadFailed}}">
+    <view class="mpframe" wx:if="{{!guideWebShow}}">
+      <image class="mpframeimg" src="{{guideMap}}" mode="aspectFill"></image>
+      <view class="mpframetip">{{t.mpLoading}}</view>
+    </view>
+    <web-view wx:if="{{guideWebShow && guideWebUrl}}" src="{{guideWebUrl}}" bindload="onGuideWebLoad"></web-view>
+    <!-- 骨架复刻（0.4.38，Bruce 10:04 录屏亲定「整条按钮固定、不要跳」）：
+         web-view 全屏插入后会盖住整页流内骨架——0.4.37 导览图模式下头部卡
+         整块消失、只剩旧浮动切换条被顶到页面最上方，切换时整页跳。本版
+         在导览图模式下用 cover-view 把整副骨架复刻一份：与流内骨架同一套
+         class（langbar/h1/sub/prog/lochint/teambar/seg…，尺寸只此一份定义）、
+         同一套数据与 wx:if 条件、同序排列，头部卡与切换条在两模式下的布局
+         参数逐项相同；人数行改为挂在复刻骨架下方（地图框内沿），不再占
+         骨架上方位置。流内骨架保留不动（实景模式＋导览图第一段占位帧用）。 -->
+    <cover-view class="mphead" wx:if="{{guideWebShow}}">
+      <cover-view class="mpheadcard" bindtap="onAnyTap">
+        <cover-view class="langbar">
+          <cover-view class="langbtn sitesbtn" bindtap="goHome">⌂ {{t.allSites}}</cover-view>
+          <cover-view class="langbtn bgmbtn {{bgmOn ? 'on' : ''}}" wx:if="{{bgmAvail}}" bindtap="onBgmToggle">♪ {{t.music}} · {{bgmOn ? t.musicOn : t.musicOff}}</cover-view>
+          <cover-view class="langbtn" bindtap="toggleLang">{{t.langBtn}}</cover-view>
+          <cover-view class="langbtn askbtn" wx:if="{{!askOpen}}" bindtap="onMpAsk">{{t.mpAsk}}</cover-view>
+          <cover-view class="langbtn askclose" wx:if="{{askOpen}}" bindtap="onMpAskClose">✕ 关闭问我</cover-view>
+        </cover-view>
+        <cover-view class="autonote" wx:if="{{autoNote}}">
+          <cover-view class="autonotetext">{{autoNote}}</cover-view>
+          <cover-view class="autonotex" bindtap="closeAutoNote">✕</cover-view>
+        </cover-view>
+        <cover-view class="mpheadwrap">
+          <cover-view class="dirpending" wx:if="{{dirPending}}">{{pendingText}}</cover-view>
+          <cover-view class="lochint" wx:if="{{locHint}}" bindtap="onLocHintTap">{{locHint}}</cover-view>
+          <cover-view class="teambar" wx:if="{{teamOn}}" bindtap="openTeam"><cover-view class="teamico">👥</cover-view><cover-view class="teambartext">{{teamBarText}}</cover-view><cover-view class="teamgo">›</cover-view></cover-view>
+          <cover-view class="teambar" wx:if="{{profLabel}}" bindtap="openProfile"><cover-view class="teambartext">{{profLabel}}</cover-view><cover-view class="teamgo">›</cover-view><cover-view class="profbarx" catchtap="closeProfBar">✕</cover-view></cover-view>
+          <cover-view class="segrow" wx:if="{{!dirPending}}">
+            <cover-view class="seg">
+              <cover-view class="segbtn on">{{t.viewGuide}}</cover-view>
+              <cover-view class="segbtn" data-mode="real" bindtap="setView">{{t.viewReal}}</cover-view>
+            </cover-view>
+            <cover-view class="progmini">{{t.progress}} {{got}} / {{total}} {{t.total}}</cover-view>
+          </cover-view>
+        </cover-view>
+      </cover-view>
+      <cover-view class="mpbusy inhead" wx:if="{{busyText}}">{{busyText}}</cover-view>
+    </cover-view>
+    <cover-view class="mpdock" wx:if="{{guideWebShow && !askOpen}}">
+      <cover-view class="mpcenter" bindtap="onMpCenter" bindlongpress="onLocDbgToggle">◎</cover-view>
+    </cover-view>
+    <cover-view class="opchip mp" wx:if="{{guideWebShow && opShow}}" bindtap="onOpeningChip">{{opText}}</cover-view>
+    <!-- 定位调试面板（仅开发者环境、长按◎钮开关）：引擎全量状态＋模拟工具 -->
+    <cover-view class="locdbgcv" wx:if="{{locDbgOn}}">
+      <cover-view class="locdbgtext">{{locDbgText}}</cover-view>
+      <cover-view class="locdbgbtns">
+        <cover-view class="locdbgbtn" bindtap="onDbgDrift">模拟漂移</cover-view>
+        <cover-view class="locdbgbtn" bindtap="onDbgMute">模拟中断</cover-view>
+        <cover-view class="locdbgbtn" bindtap="onLocDbgToggle">关闭</cover-view>
+      </cover-view>
+    </cover-view>
+    <cover-view class="mpbtns" wx:if="{{guideWebShow}}">
+      <cover-view class="mpbtnrow">
+        <cover-view class="mpbtn {{mpFilter === 'route' ? 'on' : ''}}" bindtap="onMpRoute">{{t.mpRoute}}</cover-view>
+        <cover-view class="mpbtn {{mpFilter === 'wc' ? 'on' : ''}}" bindtap="onMpWc">{{t.mpWc}}</cover-view>
+        <cover-view class="mpbtn {{mpFilter === 'food' ? 'on' : ''}}" bindtap="onMpFood">{{t.mpFood}}</cover-view>
+      </cover-view>
+      <cover-view class="mpbtnrow">
+        <cover-view class="mpbtn {{mpFilter === 'drink' ? 'on' : ''}}" bindtap="onMpDrink">{{t.mpDrink}}</cover-view>
+        <cover-view class="mpbtn {{mpFilter === 'sights' ? 'on' : ''}}" bindtap="onMpSights">{{t.mpSights}}</cover-view>
+        <cover-view class="mpbtn" bindtap="onMpTimegate">{{t.mpTimegate}}</cover-view>
+      </cover-view>
+    </cover-view>
+  </block>
+  <view class="realwrap" wx:if="{{viewMode === 'real'}}">
+    <map id="realmap" class="map" latitude="{{center.lat}}" longitude="{{center.lng}}" scale="18"
+         markers="{{markers}}" polyline="{{polyline}}" show-location
+         bindmarkertap="onMarkerTap"></map>
+    <view class="mebtn inreal" bindtap="onLocateMe" bindlongpress="onLocDbgToggle">◎ {{t.backToMe}}</view>
+    <!-- 实景六钮筛选条已取消（0.4.46，Bruce 2026-12-10 04:39 真机亲点：
+         浮在实景地图上挡图、实景这里不需要）。原 0.4.39 的 .realbtns 整条
+         删除；导览图模式六钮（.mpbtns）与 mpFilter 筛选机制原样不动，
+         进实景时在 setView 里清筛选态（见 tour.js），实景一律全量点位。 -->
+  </view>
+  <!-- 打卡站列表（0.4.34 换装）：门户规格——序号印章牌＋宋体站名＋状态字；
+       去掉 emoji 图标与实时距离；整块显隐由后台开关 stationListOn 控制
+       （/ops/ 门户内容区，关了列表与搜索一起隐藏，地图不受影响）。 -->
+  <block wx:if="{{stationListOn}}">
+  <view class="searchbar">
+    <input class="searchin" placeholder="{{t.searchPh}}" value="{{q}}" bindinput="onSearchInput" confirm-type="search" />
+    <text class="searchclear" wx:if="{{q}}" bindtap="onSearchClear">✕</text>
+  </view>
+  <view class="searchnone" wx:if="{{searchNone}}">{{t.searchNone}}</view>
+  <view class="card item" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="openStation">
+    <view class="medal {{item.checked ? 'on' : ''}}">{{item.checked ? item.stamp : item.seq}}</view>
+    <view class="mid">
+      <view class="nm">{{item.name}}<text class="favstar" wx:if="{{item.fav}}"> ★</text></view>
+      <view class="meta">{{t.stampOf}} · {{item.stamp}}<text wx:if="{{item.quizPassed}}"> · {{t.quizPassed}}</text></view>
+    </view>
+    <view class="st {{item.checked ? 'on' : ''}}">{{item.checked ? t.stampDone : t.stampTodo}}</view>
+  </view>
+  </block>
+  </block>
+  <view class="opchip" wx:if="{{opShow && !guideWebShow}}" bindtap="onOpeningChip">{{opText}}</view>
+  <!-- 定位调试面板（实景模式/页面层；导览图模式用上面的 cover-view 版） -->
+  <view class="locdbg" wx:if="{{locDbgOn}}">
+    <text class="locdbgtext">{{locDbgText}}</text>
+    <view class="locdbgbtns">
+      <view class="locdbgbtn" bindtap="onDbgDrift">模拟漂移</view>
+      <view class="locdbgbtn" bindtap="onDbgMute">模拟中断</view>
+      <view class="locdbgbtn" bindtap="onLocDbgToggle">关闭</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,44 @@
+<view class="langbar" bindtap="onAnyTap"><text class="langbtn sitesbtn" bindtap="goHome">⌂ {{t.allSites}}</text><text class="langbtn" bindtap="toggleLang">{{t.langBtn}}</text></view>
+<view class="wrap" wx:if="{{s}}" bindtap="onAnyTap">
+  <view class="h1">{{s.icon}} {{s.name}}</view>
+  <view class="place">{{s.place}}</view>
+  <view class="hook">{{s.hook}}</view>
+  <view class="favbtn {{fav ? 'on' : ''}}" bindtap="toggleFav">{{fav ? '★ ' + t.favDone : '☆ ' + t.fav}}</view>
+
+  <view class="card">
+    <view class="ct">{{t.storyTitle}}</view>
+    <image class="sceneimg" wx:if="{{s.sceneImg && !sceneImgErr}}" src="{{s.sceneImg}}" mode="widthFix" binderror="onSceneErr"></image>
+    <view class="npcrow">
+      <image class="npcava {{greetActive ? 'speaking' : ''}}" wx:if="{{s.npcImg && !npcImgErr}}" src="{{s.npcImg}}" mode="aspectFit" binderror="onNpcErr"></image>
+      <view class="npcmeta">
+        <view class="npcname2">{{s.npcName}}</view>
+        <view class="npcrole">{{s.npcRole}}</view>
+        <view class="bubble {{greetActive ? 'on' : ''}}" wx:if="{{s.greet}}">「{{s.greet}}」</view>
+      </view>
+    </view>
+    <view class="segs" wx:if="{{segs.length}}">
+      <view wx:for="{{segs}}" wx:key="index" class="seg {{item.state}}" data-i="{{index}}" bindtap="playSeg"><text class="segmark">{{item.mark}}</text><text class="segtext">{{item.text}}</text></view>
+    </view>
+    <view class="story" wx:else>{{s.story}}</view>
+    <button class="btn audiobtn {{autoPulse ? 'pulse' : ''}}" wx:if="{{hasAudio}}" bindtap="toggleAudio">{{playing ? '⏸ ' + t.pauseStory : '▶ ' + t.listenStory}}</button>
+  </view>
+
+  <view class="card">
+    <view class="drow"><text>{{t.distTo}}</text><text class="dv">{{distText}}</text></view>
+    <view class="hint" wx:if="{{locErr}}">{{t.locFail}}</view>
+    <view class="hint" wx:elif="{{!sampled}}">{{t.locating}}</view>
+    <view class="hint" wx:if="{{finalLocked}}">{{finalLockedText}}</view>
+    <button class="btn" wx:if="{{checked}}" disabled>{{t.checked}} · {{s.stamp}}</button>
+    <button class="btn" wx:elif="{{arrived && !finalLocked}}" bindtap="doCheckin">{{t.checkin}} · {{t.stampOf}}「{{s.stamp}}」</button>
+    <button class="btn" wx:else disabled>{{t.tooFar}}（{{t.distTo}} {{distText}}）</button>
+    <button class="btn ghost nav" bindtap="openNav">导航到本站 · Navigate</button>
+  </view>
+
+  <view class="card quizrow" bindtap="openQuiz">
+    <view class="mid">
+      <view class="nm">{{t.quizEntry}}（{{s.quizCount}}）</view>
+      <view class="meta">{{quizPassed ? t.quizPassed : t.quizTodo}}</view>
+    </view>
+    <view class="st {{quizPassed ? 'on' : ''}}">{{quizPassed ? '✓' : '›'}}</view>
+  </view>
+</view>

@@ -1,0 +1,92 @@
+<view class="langbar"><text class="langbtn" bindtap="toggleLang">{{t.langBtn}}</text></view>
+<view class="wrap">
+  <view class="h1">{{t.pickTitle}}</view>
+  <view class="sub">{{t.pickSub}}</view>
+  <view class="loading" wx:if="{{mode === 'loading'}}">{{t.contentLoading}}</view>
+
+  <!-- 第二入口（2026-11-26）：不在景区附近也能搜名字先看导览 -->
+  <block wx:if="{{mode === 'list'}}">
+    <view class="denied" wx:if="{{authDenied || noLoc}}">
+      <view class="outtext">{{t.pickLocDenied}}</view>
+      <button class="btn mainbtn" bindtap="onOpenSetting">{{t.pickOpenSetting}}</button>
+      <button class="btn" bindtap="onRetry">{{t.pickLocRetry}}</button>
+    </view>
+    <view class="browsehint" wx:if="{{!authDenied && !noLoc}}">{{t.pickBrowseHint}}</view>
+    <view class="searchbar">
+      <input class="searchin" value="{{query}}" placeholder="{{t.pickSearchPh}}" confirm-type="search" bindinput="onSearchInput" bindconfirm="onSearchConfirm" bindblur="onSearchBlur" />
+      <text class="searchclear" wx:if="{{query}}" bindtap="onSearchClear">✕</text>
+      <view class="searchbtn" bindtap="onSearchConfirm">{{t.pickSearchBtn}}</view>
+    </view>
+    <!-- 小人形象（0.4.23）：全部自愿、可跳过，不填不影响任何功能 -->
+    <view class="profcard">
+      <view class="proftitle">{{t.profTitle}}</view>
+      <view class="profhint">{{t.profHint}}</view>
+      <view class="profrow">
+        <image class="profavatar" wx:if="{{prof.avatar}}" src="{{prof.avatar}}" mode="aspectFill" />
+        <view class="profavatar profavatar-ph" wx:else>🎭</view>
+        <view class="profmain">
+          <button class="profbtn" wx:if="{{!profPrivacyNeed}}" open-type="chooseAvatar" bindtap="onAvatarTap" bindchooseavatar="onChooseAvatar">{{prof.avatar ? t.profAvatarChange : t.profAvatarBtn}}</button>
+          <button class="profbtn" wx:else bindtap="onPrivacyOpen">{{t.profPrivacyBtn}}</button>
+          <view class="profuploading" wx:if="{{profUploading}}">{{t.profUploading}}</view>
+        </view>
+      </view>
+      <view class="profrow">
+        <text class="proflabel">{{t.profCallname}}</text>
+        <input class="profin" type="nickname" value="{{prof.callname}}" placeholder="{{t.profCallnamePh}}" bindblur="onCallname" bindconfirm="onCallname" />
+      </view>
+      <view class="profrow">
+        <text class="proflabel">{{t.profGender}}</text>
+        <view class="profchips">
+          <text class="profchip {{prof.gender === '' ? 'on' : ''}}" data-g="" bindtap="onGender">{{t.profGenderNone}}</text>
+          <text class="profchip {{prof.gender === 'm' ? 'on' : ''}}" data-g="m" bindtap="onGender">{{t.profMale}}</text>
+          <text class="profchip {{prof.gender === 'f' ? 'on' : ''}}" data-g="f" bindtap="onGender">{{t.profFemale}}</text>
+        </view>
+      </view>
+      <view class="profrow">
+        <text class="proflabel">{{t.profBirthday}}</text>
+        <picker class="profpicker" mode="date" value="{{prof.birthday}}" bindchange="onBirthday">
+          <view class="profdate">{{prof.birthday || t.profBirthdayPh}}<text class="proftag" wx:if="{{prof.age === 'child'}}"> · {{t.profAgeChild}}</text><text class="proftag" wx:if="{{prof.age === 'teen'}}"> · {{t.profAgeTeen}}</text><text class="proftag" wx:if="{{prof.age === 'young'}}"> · {{t.profAgeYoung}}</text><text class="proftag" wx:if="{{prof.age === 'middle'}}"> · {{t.profAgeMiddle}}</text><text class="proftag" wx:if="{{prof.age === 'senior'}}"> · {{t.profAgeSenior}}</text></view>
+        </picker>
+        <text class="profclear" wx:if="{{prof.birthday}}" bindtap="onBirthdayClear">{{t.profClear}}</text>
+      </view>
+      <!-- 定位小人实时预览（0.4.34）：与「我的」页同一实现（avatarprofile.charPreview） -->
+      <view class="charpreview">
+        <view class="charbox">
+          <image class="charimg" src="{{charPrev.url}}" mode="widthFix" />
+          <view class="charrope" style="background-image:url({{charPrev.rope}})"></view>
+          <view class="charbadge">
+            <image wx:if="{{prof.avatar}}" src="{{prof.avatar}}" mode="aspectFill" />
+            <view wx:else class="charbadge-ph"><view class="ic ic-seal phico"></view></view>
+          </view>
+        </view>
+        <view class="charcaption">{{t.profCharPreview}}</view>
+      </view>
+    </view>
+    <view class="nomatch" wx:if="{{noMatch}}">{{t.pickNoMatch}}</view>
+    <view class="listtitle" wx:if="{{shown.length}}">{{listMode === 'nearby' ? t.pickNearby : (listMode === 'search' ? t.pickSearchRes : t.pickFeatured)}}</view>
+    <view class="siterow" wx:for="{{shown}}" wx:key="id" data-id="{{item.id}}" bindtap="openCard">
+      <view class="rowmain">
+        <view class="rowname">{{item.name}}<text class="rowtag" wx:if="{{item.pending}}">{{t.pickPending}}</text><text class="rowcity" wx:if="{{item.city}}"> · {{item.city}}</text></view>
+      </view>
+      <view class="rowdist" wx:if="{{item.distText}}">{{item.distText}}</view>
+      <view class="rowgo">›</view>
+    </view>
+    <view class="reloc" wx:if="{{!authDenied}}" bindtap="onRetry">{{t.pickLocRetry}}</view>
+  </block>
+
+  <view class="offline" wx:if="{{mode === 'offline'}}">
+    <view class="offtext">{{t.pickOffline}}</view>
+    <button class="btn" bindtap="onRetry">{{t.loadRetry}}</button>
+  </view>
+
+  <!-- 隐私授权弹窗（0.4.23）：隐私接口触发授权时由 onPrivacyNeed 打开，
+       也可由「先看隐私说明」按钮主动打开；暂不＝不授权、不拦路 -->
+  <view class="profmask" wx:if="{{profShowPrivacy}}">
+    <view class="profsheet">
+      <view class="profsheet-title">{{t.profPrivacyTitle}}</view>
+      <view class="profsheet-body">{{t.profPrivacyBody}}</view>
+      <button class="btn mainbtn" id="privacyAgreeBtn" open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="onPrivacyAgree">{{t.profPrivacyAgree}}</button>
+      <button class="btn" bindtap="onPrivacyLater">{{t.profPrivacyLater}}</button>
+    </view>
+  </view>
+</view>

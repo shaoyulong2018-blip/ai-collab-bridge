@@ -1,0 +1,60 @@
+{
+  "description": "v0.4.55：①首页地图导览卡左右比例真正接通后台参数（Bruce 2026-12-11 03:34 亲定，此前只落在后台与网页侧、小程序从未读取）：pages/map 读门户内容配置 mapCardLeftPct（/ops/「门户内容」滑杆，20–60），按卡宽 702rpx 换算右图宽度内联注入；现行值 35 → 左 246rpx∶右 456rpx（旧写死为左约 462∶右 240，图明显变大）；参数缺失/异常回落 35，后台改值后小程序冷启拉配置即生效。②导览页「时光门」钮根治（Bruce 2026-12-12 定版：单独入口直跳专页）：与其它五钮分家，点它直接 navigateTo 时光门专页（pages/timegate），不再走筛选 toggle，根除「从专页返回后钮呈已选中态、再点只清除、点两次才进页」；残留 timegate 筛选态会在跳页前自动清掉，其余五钮行为不变。③卡图 guide-thumb 去云边重裁（1036×645，街景主体铺满）已覆盖 OSS 同名文件（生成器 shengli-basemap-ext/make_guide_thumb.py，仍按生效底图裁、换底图自动跟换）。自检：portalcontent 43/43、portal-template 43/43、tourview 29/29、welcome 107/107、tourstamps 39/39、smartloc 67/0、remotecfg 24/0、puremap 40/41（唯一 fail 为 seg 切换条旧项、与基线一致；时光门断言已按新定版更新）、比例换算 9 场景与时光门钮 12 项行为验证全过；skeleton/nositeswall/homesearch/landing-cache 与改前基线一致零新增失败。｜v0.4.54：导览页改走本机通道（Bruce 2026-12-12 拍板）——正式版 web-view 不再开根入口（根 / 的 302 会把页面带到业务域名名单外的 static.timedoor.cn，微信报「不支持打开」），改直开 https://shengli.timedoor.cn/guide/index.html：118 直出导览页壳（nginx alias 根目录同一 index.html 本体，/guide/ 前缀的数据与 api 映射回根文件与同一后端），底图/图片/音频等重资产仍为 OSS 绝对地址。改动仅 utils/scenicweb.js buildUrl 一处（release 且 site=shengli 时页面地址加 guide/index.html）；baseUrl/baseUrlFor/定位中转 relay 口径未动，体验/开发版仍走 debug2。自检：tourview 29/29、welcome 107/107、portalcontent 43/43、tourstamps 39/39 通过；puremap 36/37、skeleton 21/26 失败项与改动前基线逐项一致（旧版遗留）。118 实测：/guide/index.html 200（313,657B、md5 与根路径同文件一致）、/guide/ 数据四件与 api 全通、根 / 302 与 /ops/ /exp/ /fb/ /debug2/ 回归无变化、/wx/jssdk 签名 ok。未提审｜v0.4.38：导览页骨架定版（Bruce 10:04 真机录屏亲定「整条按钮固定、不要跳」）——根因：web-view 全屏插入后盖住整页流内骨架，导览图模式头部卡整块消失、只剩旧浮动切换条被顶到最上方。修法：导览图模式用 cover-view 复刻整副骨架（mphead：langbar→头部卡→切换条），与流内骨架同一套 class（尺寸全工程只此一份定义）、同一套数据与显隐条件、同序排列，头部卡与切换条两模式布局参数逐项相同；人数行改挂复刻骨架下方（地图框内沿）；流内骨架/两段式防白屏/纯地图嵌入/hash 指令/六按钮全部保留不回退。同版修横幅门控：tour 页 onLoad 补 avatarprofile.hydrate 冷启动回填（此前只有「我的」页调）——本地缓存为空但服务端已有档案时不再误判未完善、横幅不再常显，两模式同源生效。自检：新增 skeleton 26/26（骨架序列逐项相同＋hydrate 回填用例），回归 puremap 37/37、tourstamps 39/39、tourview 29/29、profbar 8/8、welcome 107/107、portal-template 43/43、portalcontent 43/43、couponwallet 15/15、landing 13/13｜v0.4.37：导览页纯地图嵌入（Bruce 09:09–09:30 亲定）——导览图就在导览页原地切换、不跳独立页（删 tour 页最后一个跳页口子 openScenicWeb）；网页导览新增嵌入纯地图模式 embed=mp（网页只剩地图本体，嵌入态标题改与原生页同名、导航栏不再跳名）；跑马灯/今日新发现/右侧圆钮/问我/完善小人胶囊/底部按钮行在网页侧全隐藏，改由原生 cover-view 提供：顶部实时人数行（stats 同源、30 秒刷新）、底部六按钮（官方动线/找卫生间/找吃的/找喝的/找景点/时光门）、问我钮、回小人位钮——点击只改 web-view 地址 hash 发指令（#cmd=<名>&n=<序号>）、不重载；「找」类指令网页侧自动分类呈现（该类突出、其余变淡、镜头框住，再点恢复）；今日新发现全端隐藏（配置开关 discovery 默认关、代码数据保留）；切换防跳防白屏：seg 切换条两种模式常驻、切回导览图第一段先亮与实景同高的静态导览图占位框、第二段才插入 web-view（0.4.35 两段式不回退）、bindload 重申导航标题；含 0.4.36 完善横幅门控（已随本版一并上传）｜v0.4.36：导览页「🎭 完善我的定位小人」横幅按资料状态显隐（Bruce 09:06 真机：已完善还一直显示）——refreshScenicBar 按 avatarprofile 现行口径门控（头像/性别/生日/称呼任一已保存即视为已完善、与 hydrate 同一信号），已完善不再显示、未完善照旧引导；「我的」页编辑入口不动；其余 0.4.35 内容未碰｜v0.4.35：导览页视图切换修复（Bruce 08:39 真机：点实景地图后切不回导览图——切回 guide 改两段式：先翻 viewMode 让原生 map 独立一帧卸载、渲染回调里再插入 web-view 并给导览地址加递增 wv 序号强刷重载；实景侧标记/线路不动）＋导览页「🗺 分层导览图」入口行整行移除（Bruce 08:40 亲点，完善定位小人等其余入口保留）｜v0.4.34：导览页改版（地图区换 web-view 嵌网页导览 debug2 现行版——地图更新只改网页、不用再传小程序；导览图/实景地图切换改原生浮动条保留；打卡站列表保留并换新风格：去掉假距离与 emoji 图标、印章牌＋状态字，显隐进 /ops/ 门户内容新开关 stationListOn）＋新集章页（名单/标题/说明读 portalContent 配置、状态读现行集章进度判定零改动、点站带 station 深链进导览定位，老井暂无导览点位只打开导览）＋debug2 深链加 station 参数（6 站映射逐条对过点位）＋首页 onShow 回顶（修 tab 保留滚动位置把集章卡压在标题栏下只剩半截，Bruce 07:22 真机截图）＋「我的」页与总界面资料区加定位小人实时预览（年龄段×性别民国风整图＋头像胸章，直径图宽30%/圆心49%,46%，与导览同一套 OSS 资产，改头像/性别/生日即时换图）｜v0.4.30：门户首页大改版合入（规格书版门户模板：品牌形象区/公告/地图入口/快捷功能/集章专区/老街推荐/景区动态＋四栏底部导航 首页/导览/集章/我的，新增 pages/me 与 pages/spotlist，内容全走清单 portal 配置）＋欢迎页缓存四修（存盘文件名带 URL 版本标识＋先删后存，消除 saveFile 同名 1301005；缓存记录带 imgW/imgH、URL 或尺寸变了直接显远程新图不用旧图配新几何；海报整图可点进主页兜底、图加载失败出入口钮；下载/存盘失败留日志可观测）＋欢迎海报定版 Bruce 新图（OSS v2，852×1846，热区按新图重测，页面渐变底色按新图底边重采样）｜v0.4.29：欢迎页海报三修（Bruce 03:54 真机实测）——①海报改 contain 整图完整显示（图框同原图比例、热区改图框百分比定位随图缩放，留白用海报底边采样色宣纸渐变补齐，修 aspectFill 裁切）②海报图搬 OSS（static.timedoor.cn/shengli/assets/welcome-poster.jpg，346KB 压缩版；LA 清单＋包内兜底双写，内容服务旧图保留回落）③海报本地文件缓存（先缓存秒显、配置 URL 变了才后台重拉、失败回落远程不白屏）｜v0.4.28（终稿）：欢迎页改海报整图模式——直接用 Bruce 亲选的 GPT 海报整图作整屏欢迎页（配置 poster.on＋hero 换 welcome-poster.jpg，后台可换图），图上牌匾叠真实热区（配置分数＋aspectFill 几何换算）点进主页，文字模块保留配置默认不渲染、节日装扮以节日条叠图；同版含 0.4.28 首稿的参照图版式（书法大字/小印/笔触横幅/诗行/线描入口条/长卷，poster 关即切回）｜v0.4.28：欢迎页按 Bruce 参照图改版（整屏铺底水彩街景＋书法大字街名＋红色小印「沙市」＋笔触标语「百年老街 · 烟火人家」＋欢迎语三行诗＋牌匾式按钮「开启老街之旅」＋底部五圆圈入口条＋江边码头线描长卷贴底；新增配置块 bigTitle/seal/slogan/intro/strip/footer 全走清单 site.portal.welcomePage、后台可改；呱呱要的简介第一段保留在 intro 块、默认关、后台一键可开）｜v0.4.27：独立整版欢迎页（清单 site.portal.welcomePage 配置驱动：头图/标题/正文/按钮/节日装扮层全走配置，冷启动先欢迎页、点进入回门户主页）＋导览环境分流加固（只有 release 进正式站，trial/develop 一律 debug2）｜v0.4.26：原生地图页升格为景区门户主页（清单 site.portal 配置驱动：欢迎语/导览入口/菜单标题·小字·排序·显隐全走配置）＋原地图页全部能力收编为「集章之旅」模块页 pages/tour｜时光门导览小程序 v0.4.8（多景区导览引擎＋首页双入口：带参直达＞定位落围栏自动进景区＞围栏外/定位失败给搜索＋全部景区清单远程参观（打卡仍须现场 GPS 判定）＋花卡模块＋结伴同行：壳＋服务器内容清单，卡页走 flowerscan 后端）｜v0.4.7：首页加回景区搜索与清单，人不在景区附近也能搜名字先看导览｜v0.4.8：导览地图页去掉「切换景区」全部景区胶囊名单墙，进了景区只看本景区（切景区走首页搜索/清单）",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "tests"
+      },
+      {
+        "type": "folder",
+        "value": "qa"
+      },
+      {
+        "type": "glob",
+        "value": "shots-*/**"
+      },
+      {
+        "type": "glob",
+        "value": "backup-*/**"
+      },
+      {
+        "type": "glob",
+        "value": "**/*.zip"
+      },
+      {
+        "type": "glob",
+        "value": "**/*.bak-*"
+      },
+      {
+        "type": "file",
+        "value": "share-new.jpg"
+      },
+      {
+        "type": "file",
+        "value": "share-old-huage-20261207.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets-share-from-kyle.jpg"
+      },
+      {
+        "type": "file",
+        "value": "FRAMEWORK.md"
+      }
+    ]
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "compileHotReLoad": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.0.0",
+  "appid": "wxf04018c88a0d169c",
+  "projectname": "timedoor-guide",
+  "condition": {}
+}

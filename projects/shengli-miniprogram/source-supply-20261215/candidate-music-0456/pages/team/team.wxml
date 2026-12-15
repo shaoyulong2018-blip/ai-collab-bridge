@@ -1,0 +1,82 @@
+<view class="langbar"><text class="langbtn" bindtap="toggleLang">{{t.langBtn}}</text></view>
+<view class="wrap">
+  <view class="h1">{{t.teamTitle}}</view>
+  <view class="svcnote" wx:if="{{svcOff}}">{{t.teamServiceOff}}</view>
+
+  <block wx:if="{{!inTeam}}">
+    <view class="card">
+      <view class="flabel">{{t.teamMyName}}</view>
+      <input class="fin" value="{{myName}}" bindinput="onNameInput" placeholder="{{t.teamNamePh}}" maxlength="12" />
+    </view>
+    <view class="card">
+      <view class="ct">{{t.teamCreateTitle}}</view>
+      <view class="flabel">{{t.teamTeamName}}</view>
+      <input class="fin" value="{{teamName}}" bindinput="onTeamNameInput" placeholder="{{t.teamTeamNamePh}}" maxlength="16" />
+      <view class="switchrow">
+        <view class="swmid"><view class="swt">{{t.teamOpen}}</view><view class="sws">{{t.teamOpenSub}}</view></view>
+        <switch checked="{{openRecruit}}" bindchange="onOpenInput" color="#b3541e" />
+      </view>
+      <button class="btn" bindtap="onCreate" disabled="{{busy}}">{{t.teamCreate}}</button>
+    </view>
+    <view class="card">
+      <view class="ct">{{t.teamJoinTitle}}</view>
+      <view class="joinrow">
+        <input class="fin codein" value="{{joinCode}}" bindinput="onCodeInput" placeholder="{{t.teamCodePh}}" maxlength="10" />
+        <button class="btn joinbtn" bindtap="onJoin" disabled="{{busy}}">{{t.teamJoin}}</button>
+      </view>
+      <button class="btn ghost" bindtap="onScan">{{t.teamScan}}</button>
+    </view>
+    <view class="card">
+      <view class="ct">{{t.teamNearby}}</view>
+      <button class="btn ghost" bindtap="onNearby">{{t.teamNearbyBtn}}</button>
+      <view class="nearmsg" wx:if="{{nearbyMsg}}">{{nearbyMsg}}</view>
+      <view class="nearitem" wx:for="{{nearby}}" wx:key="code" data-code="{{item.code}}" data-name="{{item.name}}" bindtap="onNearbyTap">
+        <view class="mid">
+          <view class="nm">{{item.name}}</view>
+          <view class="meta">{{item.meta}}</view>
+        </view>
+        <view class="go">{{t.teamJoinThis}} ›</view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:if="{{inTeam && team}}">
+    <view class="card center">
+      <view class="teamname">{{team.name}}</view>
+      <view class="codelabel">{{t.teamCode}}</view>
+      <view class="codebig">{{team.code}}</view>
+      <view class="note">{{t.teamExpiresNote}}</view>
+      <button class="btn" open-type="share">{{t.teamShareInvite}}</button>
+      <button class="btn ghost" bindtap="onMakeInvite">{{t.teamInviteBtn}}</button>
+      <image wx:if="{{inviteImg}}" class="cardimg" src="{{inviteImg}}" mode="widthFix"></image>
+      <button class="btn ghost" wx:if="{{inviteImg}}" bindtap="onSaveInvite">{{t.teamSaveInvite}}</button>
+    </view>
+    <view class="card">
+      <view class="ct">{{t.teamMembers}} · {{members.length}} / 6</view>
+      <view class="member" wx:for="{{members}}" wx:key="uid">
+        <view class="mid">
+          <view class="nm">{{item.name}}<text class="tag" wx:if="{{item.isMe}}"> {{t.teamYou}}</text><text class="tag lead" wx:if="{{item.isCreator}}"> {{t.teamCreator}}</text></view>
+          <view class="meta">{{item.progressText}}<text wx:if="{{item.posText}}"> · {{item.posText}}</text></view>
+        </view>
+      </view>
+      <view class="switchrow" wx:if="{{isCreator}}">
+        <view class="swmid"><view class="swt">{{t.teamOpen}}</view><view class="sws">{{t.teamOpenSub}}</view></view>
+        <switch checked="{{team.open}}" bindchange="onToggleOpen" color="#b3541e" />
+      </view>
+      <view class="switchrow">
+        <view class="swmid"><view class="swt">{{t.teamSharePos}}</view><view class="sws">{{t.teamSharePosSub}}</view></view>
+        <switch checked="{{sharePos}}" bindchange="onToggleSharePos" color="#2e8b72" />
+      </view>
+    </view>
+    <view class="card">
+      <button class="btn" bindtap="onMakeCard" disabled="{{!canCard}}">{{t.teamCard}}</button>
+      <view class="note" wx:if="{{!canCard}}">{{t.teamCardNeed}}（{{myChecked}}/{{totalStations}}）</view>
+      <image wx:if="{{cardImg}}" class="cardimg" src="{{cardImg}}" mode="widthFix"></image>
+      <button class="btn ghost" wx:if="{{cardImg}}" bindtap="onSaveCard">{{t.teamSaveCard}}</button>
+    </view>
+    <button class="btn danger" bindtap="onLeave">{{t.teamLeave}}</button>
+  </block>
+
+  <canvas canvas-id="teamcard" class="offcanvas"></canvas>
+  <canvas canvas-id="invitecard" class="offcanvas"></canvas>
+</view>

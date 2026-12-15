@@ -1,0 +1,13 @@
+.prog { font-size: 25rpx; color: #8a7a5f; margin-bottom: 14rpx; }
+.q { font-size: 31rpx; font-weight: 700; line-height: 1.6; }
+.opt { background: #fffdf6; border: 1.5px solid #e8d5a8; border-radius: 14rpx; padding: 22rpx 24rpx; font-size: 28rpx; margin-bottom: 16rpx; line-height: 1.5; }
+.opt.right { border-color: #2e7d32; background: #eef7ee; }
+.opt.wrong { border-color: #c0392b; background: #fdeeec; }
+.fb { font-size: 27rpx; font-weight: 700; margin: 6rpx 0 10rpx; }
+.fb.right { color: #2e7d32; } .fb.wrong { color: #c0392b; }
+.explain { font-size: 25rpx; color: #6b5b3e; line-height: 1.6; margin-bottom: 18rpx; }
+.hint { font-size: 24rpx; color: #a08b62; text-align: center; margin-top: 10rpx; }
+.result { text-align: center; padding: 48rpx 24rpx; }
+.big { font-size: 72rpx; }
+.rt { font-size: 30rpx; font-weight: 700; margin-top: 16rpx; line-height: 1.6; }
+.btn.ghost { margin-top: 16rpx; }

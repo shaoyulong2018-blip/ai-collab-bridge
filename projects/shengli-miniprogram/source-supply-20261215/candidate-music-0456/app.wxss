@@ -1,0 +1,23 @@
+/* 全站视觉体系（门户模板定版，2026-12-09 规格书）：
+   宣纸白 #F7F2E7 打底、砖瓦红 #A7472D 主色、古铜金 #B79A62 辅助、
+   青黛绿 #40594B 点缀、深木棕 #382D24 文字；标题宋体、正文系统字体。
+   景区色板微调走清单 portal.theme（页内元素 inline style），此处为模板出厂值。 */
+@import "assets/icons.wxss";
+
+page { background: #F7F2E7; color: #382D24; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+.serif { font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif; }
+.wrap { padding: 24rpx; }
+.langbar { display: flex; justify-content: flex-end; padding: 12rpx 24rpx 0; }
+.langbar .sitesbtn { margin-right: auto; }
+.langbtn { font-size: 24rpx; color: #A7472D; border: 1.5px solid #B79A62; background: #FFFBF0; border-radius: 999rpx; padding: 6rpx 22rpx; }
+.btn { background: #A7472D; color: #fff; border-radius: 999rpx; font-size: 30rpx; font-weight: 700; }
+.btn[disabled] { background: #cfc4ae; color: #fff; }
+.btn.ghost { background: #FFFBF0; color: #A7472D; border: 1.5px solid #B79A62; }
+.card { background: #FFFBF0; border: 1.5px solid #E3D5B8; border-radius: 18rpx; padding: 24rpx; margin-bottom: 20rpx; }
+/* 纸纹：极淡的双向斜纹叠加（点到为止，不抢内容） */
+.paper { background-color: #F7F2E7; background-image: repeating-linear-gradient(0deg, rgba(183, 154, 98, .045) 0 2rpx, transparent 2rpx 14rpx), repeating-linear-gradient(90deg, rgba(183, 154, 98, .045) 0 2rpx, transparent 2rpx 14rpx); }
+/* 区块标题：左侧砖瓦红竖线＋宋体 */
+.sectitle { display: flex; align-items: baseline; margin: 34rpx 4rpx 18rpx; }
+.sectitle .bar { width: 8rpx; height: 34rpx; background: #A7472D; border-radius: 4rpx; margin-right: 16rpx; position: relative; top: 4rpx; }
+.sectitle .tx { font-size: 34rpx; font-weight: 700; letter-spacing: 2rpx; }
+.sectitle .more { margin-left: auto; font-size: 25rpx; color: #9A8B76; }

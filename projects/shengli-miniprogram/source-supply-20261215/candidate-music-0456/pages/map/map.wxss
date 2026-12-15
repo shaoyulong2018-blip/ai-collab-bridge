@@ -1,0 +1,99 @@
+/* 门户模板首页（2026-12-09 规格书改版）：视觉体系见 app.wxss；
+   色值出厂定版——宣纸白 #F7F2E7 / 砖瓦红 #A7472D / 古铜金 #B79A62 /
+   青黛绿 #40594B / 深木棕 #382D24；景区微调色经 inline style 注入。 */
+.page { min-height: 100vh; }
+.body { padding: 8rpx 24rpx 0; }
+.footspace { height: 40rpx; }
+
+/* ① 品牌形象区 */
+.hero { position: relative; height: 520rpx; overflow: hidden; background: #E9DFC8; }
+.heroswiper { width: 100%; height: 100%; }
+.heroimg { width: 100%; height: 100%; display: block; }
+.herograd { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: linear-gradient(180deg, rgba(56, 45, 36, .18) 0%, rgba(56, 45, 36, 0) 34%, rgba(247, 242, 231, .12) 62%, #F7F2E7 100%); }
+.herotext { position: absolute; left: 36rpx; right: 36rpx; bottom: 44rpx; }
+.herokicker { font-size: 26rpx; letter-spacing: 6rpx; color: #7A6A52; margin-bottom: 10rpx; }
+.heroname { font-size: 76rpx; font-weight: 900; color: #382D24; letter-spacing: 6rpx; line-height: 1.15; }
+.herotag { display: inline-block; vertical-align: 14rpx; margin-left: 18rpx; font-size: 21rpx; letter-spacing: 4rpx; color: #F7F2E7; background: #A7472D; border-radius: 6rpx; padding: 6rpx 10rpx; writing-mode: horizontal-tb; }
+.heroslogan { font-size: 36rpx; color: #A7472D; letter-spacing: 3rpx; margin-top: 12rpx; font-weight: 700; }
+.heroslogan2 { display: inline-block; font-size: 25rpx; color: #F7F2E7; background: #40594B; letter-spacing: 3rpx; padding: 7rpx 18rpx; border-radius: 6rpx; margin-top: 16rpx; }
+.herodots { position: absolute; right: 32rpx; bottom: 20rpx; display: flex; gap: 10rpx; }
+.herodot { width: 12rpx; height: 12rpx; border-radius: 50%; background: rgba(56, 45, 36, .25); }
+.herodot.on { background: #A7472D; }
+
+/* ② 公告 */
+.notice { display: flex; align-items: center; gap: 16rpx; background: #FFFBF0; border: 1.5px solid #E3D5B8; border-left: 6rpx solid #B79A62; border-radius: 14rpx; padding: 20rpx 22rpx; margin: 18rpx 0 4rpx; }
+.noticeico { width: 40rpx; height: 40rpx; flex: none; }
+.noticemid { flex: 1; }
+.noticetitle { font-size: 28rpx; font-weight: 700; }
+.noticetext { font-size: 23rpx; color: #8a7a5f; margin-top: 4rpx; }
+.noticego { font-size: 36rpx; color: #c9b68f; font-weight: 800; }
+
+/* ③ 核心地图入口 */
+.guidecard { position: relative; display: flex; align-items: stretch; border-radius: 18rpx; margin-top: 26rpx; overflow: hidden; box-shadow: 0 8rpx 22rpx rgba(167, 71, 45, .28); }
+.guidemain { flex: 1; padding: 34rpx 10rpx 34rpx 32rpx; }
+.guidetitle { font-size: 42rpx; font-weight: 900; color: #FFF7E8; letter-spacing: 3rpx; }
+.guidesub { font-size: 24rpx; color: #F3D9C8; margin-top: 10rpx; }
+.guidebtn { display: inline-block; margin-top: 24rpx; font-size: 26rpx; font-weight: 700; color: #A7472D; background: #F7F2E7; border-radius: 999rpx; padding: 10rpx 26rpx; }
+.guideimg { width: 240rpx; flex: none; opacity: .92; } /* 240rpx 仅为无内联值时的兜底：现行宽度由 map.js 按门户内容配置 mapCardLeftPct 算出、经 WXML 内联 style 注入（0.4.55） */
+.guidecorner { position: absolute; width: 26rpx; height: 26rpx; border: 3rpx solid rgba(247, 242, 231, .65); }
+.guidecorner.tl { left: 10rpx; top: 10rpx; border-right: none; border-bottom: none; }
+.guidecorner.tr { right: 10rpx; top: 10rpx; border-left: none; border-bottom: none; }
+.guidecorner.bl { left: 10rpx; bottom: 10rpx; border-right: none; border-top: none; }
+.guidecorner.br { right: 10rpx; bottom: 10rpx; border-left: none; border-top: none; }
+
+/* ④ 快捷功能 */
+.quickgrid { display: flex; gap: 16rpx; }
+.quickitem { flex: 1; background: #FFFBF0; border: 1.5px solid #E3D5B8; border-radius: 16rpx; padding: 26rpx 6rpx 22rpx; text-align: center; }
+.quickico { width: 62rpx; height: 62rpx; margin: 0 auto 12rpx; }
+.quicktitle { font-size: 27rpx; font-weight: 700; }
+.quicksub { font-size: 21rpx; color: #9A8B76; margin-top: 5rpx; }
+
+/* ⑤ 集章专区 */
+.stampzone { margin-top: 36rpx; background: #FFFBF0; border: 1.5px solid #E3D5B8; border-radius: 18rpx; padding: 28rpx 28rpx 26rpx; }
+.stamphead { display: flex; align-items: flex-start; }
+.stamptitle { font-size: 40rpx; font-weight: 900; letter-spacing: 3rpx; }
+.stampsub { font-size: 24rpx; color: #8a7a5f; margin-top: 8rpx; }
+.stampseal { width: 92rpx; height: 92rpx; margin-left: auto; flex: none; opacity: .9; }
+.stampdots { display: flex; align-items: center; gap: 0; margin: 30rpx 2rpx 6rpx; }
+.stampdot { flex: none; width: 64rpx; height: 64rpx; border-radius: 50%; border: 2rpx dashed #C9B68F; background: #F7F2E7; color: #F7F2E7; font-size: 20rpx; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.1; padding: 4rpx; box-sizing: border-box; }
+.stampdot.on { border: 2rpx solid #A7472D; background: #A7472D; }
+.stampdot + .stampdot { margin-left: auto; position: relative; }
+.stampfoot { display: flex; align-items: center; margin-top: 22rpx; }
+.stampprog { font-size: 26rpx; color: #8a7a5f; }
+.stampnum { font-size: 38rpx; font-weight: 900; color: #A7472D; }
+.stampdone { margin-left: auto; font-size: 26rpx; font-weight: 700; color: #40594B; }
+.stampbtn { margin-left: auto; font-size: 28rpx; font-weight: 700; color: #FFF7E8; border-radius: 999rpx; padding: 14rpx 34rpx; }
+
+/* ⑥ 老街推荐 */
+/* ⑥ 老街推荐：整行横铺（一行一条、图左文右），0.4.32 Bruce 亲点改版——
+ * 原两列半宽卡在真机上只占左半边、右侧大片空白，改整宽横排消除歧义。 */
+.reclist { display: flex; flex-direction: column; gap: 16rpx; }
+.recrow { display: flex; align-items: center; gap: 18rpx; background: #FFFBF0; border: 1.5px solid #E3D5B8; border-radius: 16rpx; overflow: hidden; padding: 14rpx 18rpx 14rpx 14rpx; box-sizing: border-box; }
+.recrowimg { width: 168rpx; height: 124rpx; border-radius: 10rpx; flex: none; display: block; }
+.recrowph { background: #EFE6D2; color: #A7472D; font-size: 52rpx; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.recrowmid { flex: 1; min-width: 0; }
+.rectitle { font-size: 29rpx; font-weight: 700; }
+.recsub { font-size: 22rpx; color: #9A8B76; padding-top: 6rpx; line-height: 1.45; }
+.recgo { flex: none; font-size: 34rpx; color: #B79A62; }
+
+/* ⑦ 景区动态 */
+.newsitem { display: flex; align-items: center; background: #FFFBF0; border: 1.5px solid #E3D5B8; border-radius: 14rpx; padding: 22rpx 24rpx; margin-bottom: 16rpx; }
+.newsmid { flex: 1; }
+.newstitle { font-size: 28rpx; font-weight: 600; }
+.newsmeta { font-size: 22rpx; color: #9A8B76; margin-top: 6rpx; }
+.newstag { color: #40594B; border: 1px solid #40594B; border-radius: 6rpx; padding: 1rpx 10rpx; margin-right: 12rpx; font-size: 20rpx; }
+.newsgo { font-size: 36rpx; color: #c9b68f; font-weight: 800; }
+
+/* 更多服务 */
+.moreitem { display: flex; align-items: center; gap: 18rpx; background: #FFFBF0; border: 1.5px solid #E3D5B8; border-radius: 16rpx; padding: 24rpx 26rpx; margin-bottom: 16rpx; }
+.moreico { width: 52rpx; height: 52rpx; flex: none; }
+.moremid { flex: 1; }
+.moretitle { font-size: 29rpx; font-weight: 700; }
+.moresub { font-size: 23rpx; color: #9A8B76; margin-top: 4rpx; }
+.morego { font-size: 36rpx; color: #c9b68f; font-weight: 800; }
+
+/* 名录层待添加提示与空状态 */
+.dirpending { font-size: 26rpx; color: #92602e; background: #FFFBF0; border: 1px solid #E3D5B8; border-radius: 12rpx; padding: 12rpx 16rpx; margin: 24rpx; text-align: center; }
+.loadfail { text-align: center; padding: 70rpx 30rpx; background: #FFFBF0; border: 1.5px dashed #d9c9a3; border-radius: 18rpx; margin: 24rpx; }
+.loadfailtext { font-size: 27rpx; color: #8a7a5f; margin-bottom: 26rpx; }
+.loadretry { display: inline-block; padding: 0 44rpx; }

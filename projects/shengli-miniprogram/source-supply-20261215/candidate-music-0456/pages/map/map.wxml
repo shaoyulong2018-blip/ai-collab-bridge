@@ -1,0 +1,130 @@
+<view class="page paper" style="{{themeStyle}}">
+  <view class="loadfail" wx:if="{{loadFailed}}">
+    <view class="loadfailtext">{{t.contentLoadFail}}</view>
+    <button class="btn loadretry" bindtap="onRetryLoad">{{t.loadRetry}}</button>
+  </view>
+  <block wx:if="{{!loadFailed}}">
+    <view class="dirpending" wx:if="{{dirPending}}">{{pendingText}}</view>
+    <block wx:if="{{!dirPending}}">
+
+      <!-- ① 品牌形象区：实景轮播＋景区名＋宣传语 -->
+      <view class="hero" wx:if="{{hero}}">
+        <swiper class="heroswiper" wx:if="{{hero.images.length}}" autoplay="{{hero.images.length > 1}}" interval="4500" circular="{{hero.images.length > 1}}" bindchange="onHeroChange">
+          <swiper-item wx:for="{{hero.images}}" wx:key="*this">
+            <image class="heroimg" src="{{item}}" mode="aspectFill"></image>
+          </swiper-item>
+        </swiper>
+        <view class="herograd"></view>
+        <view class="herotext">
+          <view class="herokicker" wx:if="{{hero.kicker}}">{{hero.kicker}}</view>
+          <view class="heroname serif">{{hero.name}}<text class="herotag" wx:if="{{hero.tag}}">{{hero.tag}}</text></view>
+          <view class="heroslogan serif" wx:if="{{hero.slogan}}">{{hero.slogan}}</view>
+          <view class="heroslogan2" wx:if="{{hero.slogan2}}">{{hero.slogan2}}</view>
+        </view>
+        <view class="herodots" wx:if="{{hero.images.length > 1}}">
+          <view class="herodot {{heroIdx === index ? 'on' : ''}}" wx:for="{{hero.images}}" wx:key="*this"></view>
+        </view>
+      </view>
+
+      <view class="body">
+        <!-- ② 景区公告：有真实公告才显示 -->
+        <view class="notice" wx:for="{{notices}}" wx:key="id" data-station="{{item.station}}" data-url="{{item.url}}" bindtap="openNotice">
+          <view class="ic ic-notice noticeico"></view>
+          <view class="noticemid">
+            <view class="noticetitle">{{item.title}}</view>
+            <view class="noticetext" wx:if="{{item.text}}">{{item.text}}</view>
+          </view>
+          <view class="noticego" wx:if="{{item.station || item.url}}">›</view>
+        </view>
+
+        <!-- ③ 核心地图入口：实景地图卡 -->
+        <view class="guidecard" wx:if="{{guideShow}}" bindtap="openGuide" style="background:{{primary}}">
+          <view class="guidemain">
+            <view class="guidetitle serif">{{guideTitle}}</view>
+            <view class="guidesub" wx:if="{{guideSub}}">{{guideSub}}</view>
+            <view class="guidebtn">进入地图 ›</view>
+          </view>
+          <image class="guideimg" wx:if="{{guideImg}}" src="{{guideImg}}" mode="aspectFill" style="width:{{guideImgW}}rpx"></image>
+          <view class="guidecorner tl"></view><view class="guidecorner tr"></view>
+          <view class="guidecorner bl"></view><view class="guidecorner br"></view>
+        </view>
+
+        <!-- ④ 快捷功能 -->
+        <block wx:if="{{quick.length}}">
+          <view class="sectitle"><view class="bar"></view><text class="tx serif">{{t.portalQuickTitle}}</text></view>
+          <view class="quickgrid">
+            <view class="quickitem" wx:for="{{quick}}" wx:key="key" data-type="{{item.routeType}}" data-url="{{item.routeUrl}}" bindtap="openQuick">
+              <view class="ic ic-{{item.icon}} quickico"></view>
+              <view class="quicktitle">{{item.title}}</view>
+              <view class="quicksub" wx:if="{{item.sub}}">{{item.sub}}</view>
+            </view>
+          </view>
+        </block>
+
+        <!-- ⑤ 集章专区 -->
+        <view class="stampzone" wx:if="{{stampsZone}}">
+          <view class="stamphead">
+            <view>
+              <view class="stamptitle serif">{{stampsZone.title}}</view>
+              <view class="stampsub" wx:if="{{stampsZone.sub}}">{{stampsZone.sub}}</view>
+            </view>
+            <view class="ic ic-seal stampseal"></view>
+          </view>
+          <view class="stampdots" bindtap="openStamps">
+            <view class="stampdot {{item.checked ? 'on' : ''}}" wx:for="{{stampDots}}" wx:key="id">
+              <text wx:if="{{item.checked}}">{{item.stamp}}</text>
+            </view>
+          </view>
+          <view class="stampfoot">
+            <view class="stampprog">{{t.progress}} <text class="stampnum">{{stampGot}}</text> / {{stampTotal}} {{t.total}}</view>
+            <view class="stampdone" wx:if="{{stampAllDone}}">{{stampAllDoneText}}</view>
+            <view class="stampbtn" wx:else bindtap="startStamps" style="background:{{primary}}">{{stampsZone.btnText}} ›</view>
+          </view>
+        </view>
+
+        <!-- ⑥ 老街推荐：有真实图文才显示 -->
+        <block wx:if="{{recommend}}">
+          <view class="sectitle"><view class="bar"></view><text class="tx serif">{{recommend.title}}</text><text class="more" wx:if="{{recommend.moreText}}" bindtap="openRecommendMore">{{recommend.moreText}} ›</text></view>
+          <view class="reclist">
+            <view class="recrow" wx:for="{{recommend.items}}" wx:key="title" data-kind="{{item.kind}}" data-ref="{{item.ref}}" data-station="{{item.station}}" data-url="{{item.url}}" bindtap="openRecommend">
+              <image class="recrowimg" wx:if="{{item.img}}" src="{{item.img}}" mode="aspectFill"></image>
+              <view class="recrowimg recrowph serif" wx:else>{{item.mark}}</view>
+              <view class="recrowmid">
+                <view class="rectitle serif">{{item.title}}</view>
+                <view class="recsub" wx:if="{{item.sub}}">{{item.sub}}</view>
+              </view>
+              <view class="recgo">›</view>
+            </view>
+          </view>
+        </block>
+
+        <!-- ⑦ 景区动态：有真实动态才显示 -->
+        <block wx:if="{{news}}">
+          <view class="sectitle"><view class="bar"></view><text class="tx serif">{{news.title}}</text></view>
+          <view class="newsitem" wx:for="{{news.items}}" wx:key="id" data-station="{{item.station}}" data-url="{{item.url}}" bindtap="openNews">
+            <view class="newsmid">
+              <view class="newstitle">{{item.title}}</view>
+              <view class="newsmeta"><text class="newstag" wx:if="{{item.tag}}">{{item.tag}}</text><text wx:if="{{item.date}}">{{item.date}}</text></view>
+            </view>
+            <view class="newsgo" wx:if="{{item.station || item.url}}">›</view>
+          </view>
+        </block>
+
+        <!-- 更多服务：旧菜单未收编项兜底（结伴同行/今日活动/时光门故事） -->
+        <block wx:if="{{more.length}}">
+          <view class="sectitle"><view class="bar"></view><text class="tx serif">{{t.portalMoreTitle}}</text></view>
+          <view class="moreitem" wx:for="{{more}}" wx:key="key" data-key="{{item.key}}" bindtap="openMore">
+            <view class="ic ic-{{item.icon}} moreico"></view>
+            <view class="moremid">
+              <view class="moretitle">{{item.title}}</view>
+              <view class="moresub" wx:if="{{item.sub}}">{{item.sub}}</view>
+            </view>
+            <view class="morego">›</view>
+          </view>
+        </block>
+
+        <view class="footspace"></view>
+      </view>
+    </block>
+  </block>
+</view>

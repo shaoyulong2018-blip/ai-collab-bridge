@@ -1,0 +1,26 @@
+<view class="langbar"><text class="langbtn sitesbtn" bindtap="goHome">⌂ {{t.allSites}}</text><text class="langbtn" bindtap="toggleLang">{{t.langBtn}}</text></view>
+<view class="wrap">
+  <block wx:if="{{empty}}">
+    <view class="card result"><view class="big">📖</view><view class="rt">{{t.quizEmpty}}</view></view>
+    <button class="btn ghost" bindtap="back">{{t.backStation}}</button>
+  </block>
+  <block wx:elif="{{!finished}}">
+    <view class="prog">{{progText}} · {{stationName}}</view>
+    <view class="card"><view class="q">{{q}}</view></view>
+    <view class="opt {{picked===i ? (item.right ? 'right' : 'wrong') : ''}}" wx:for="{{options}}" wx:for-item="item" wx:for-index="i" wx:key="text"
+          data-i="{{i}}" bindtap="pick">{{item.text}}</view>
+    <view class="fb right" wx:if="{{state==='right'}}">{{t.quizRight}}</view>
+    <view class="fb wrong" wx:if="{{state==='wrong'}}">{{t.quizWrong}}</view>
+    <view class="explain" wx:if="{{explain && picked>=0}}">{{explain}}</view>
+    <button class="btn" wx:if="{{picked>=0}}" bindtap="next">{{idx+1<total ? t.nextQ : t.seeResult}}</button>
+    <view class="hint" wx:if="{{picked<0}}">{{t.pickOne}}</view>
+  </block>
+  <block wx:else>
+    <view class="card result">
+      <view class="big">{{passed ? '🎉' : '📖'}}</view>
+      <view class="rt">{{resultText}}</view>
+    </view>
+    <button class="btn" wx:if="{{!passed}}" bindtap="retry">{{t.retry}}</button>
+    <button class="btn ghost" bindtap="back">{{t.backStation}}</button>
+  </block>
+</view>

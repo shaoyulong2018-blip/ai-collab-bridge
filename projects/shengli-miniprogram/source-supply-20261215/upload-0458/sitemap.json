@@ -1,0 +1,9 @@
+{
+  "desc": "时光门导览",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

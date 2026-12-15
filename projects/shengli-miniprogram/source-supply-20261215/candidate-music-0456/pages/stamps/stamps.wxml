@@ -1,0 +1,29 @@
+<view class="page paper">
+  <view class="langbar"><text class="langbtn" bindtap="toggleLang">{{t.langBtn}}</text></view>
+  <view class="wrap">
+    <view class="head">
+      <view class="ic ic-seal headseal"></view>
+      <view class="headmid">
+        <view class="h1 serif">{{title}}</view>
+        <view class="intro" wx:if="{{intro}}">{{intro}}</view>
+      </view>
+    </view>
+    <view class="progrow">
+      <view class="progtext">{{t.progress}} <text class="prognum">{{got}}</text> / {{total}} {{t.total}}</view>
+      <view class="progbar"><view class="progfill" style="width:{{pct}}%"></view></view>
+    </view>
+    <view class="alldone" wx:if="{{allDone}}">{{allDoneText}}</view>
+    <view class="list">
+      <view class="row {{item.checked ? 'on' : ''}}" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="openStation">
+        <view class="medal {{item.checked ? 'on' : ''}}">{{item.checked ? item.stamp : item.seq}}</view>
+        <view class="mid">
+          <view class="nm serif">{{item.name}}</view>
+          <view class="stline" wx:if="{{item.checked}}">{{t.stampDone}}<text wx:if="{{item.quizPassed}}"> · {{t.quizPassed}}</text></view>
+          <view class="hint" wx:else>{{item.place ? item.place + ' · ' : ''}}{{t.stampOpenHint}}</view>
+        </view>
+        <view class="go">›</view>
+      </view>
+    </view>
+    <button class="btn ghost reset" bindtap="doReset">{{t.reset}}</button>
+  </view>
+</view>

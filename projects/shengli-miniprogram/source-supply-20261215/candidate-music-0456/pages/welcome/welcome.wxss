@@ -1,0 +1,65 @@
+/* 独立整版欢迎页（0.4.28 按 Bruce 参照图改版）：整屏铺底头图＋书法大字
+ * 街名＋红色小印＋笔触标语横幅＋欢迎语诗行＋牌匾式大按钮＋底部线描圆圈
+ * 入口条＋江边码头线描长卷贴底。配色按门户规格书：宣纸白 #F7F2E7、
+ * 砖瓦红 #A7472D、古铜金 #B79A62、深木棕 #382D24。全部文案/图片/显隐
+ * 来自清单 site.portal.welcomePage 配置，后台可改；节日装扮时主色/辅色
+ * 经内联样式覆盖（pageStyle/btnStyle/sloganStyle/accentStyle）。 */
+.wrap { position: relative; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; background: #f7f2e7; overflow: hidden; }
+.hero { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.veil-top { position: absolute; left: 0; top: 0; width: 100%; height: 430rpx; background: linear-gradient(180deg, rgba(250,245,230,.85), rgba(250,245,230,0)); }
+.veil-bot { position: absolute; left: 0; bottom: 0; width: 100%; height: 600rpx; background: linear-gradient(0deg, rgba(247,242,231,.97) 26%, rgba(247,242,231,0)); }
+.col { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; padding: 0 40rpx; box-sizing: border-box; }
+/* 屋脊线描装饰（纯 CSS 拼：两坡＋脊线＋脊头圆点） */
+.roof { position: relative; width: 200rpx; height: 46rpx; margin: 4rpx auto 8rpx; }
+.roof-l { position: absolute; left: 4rpx; bottom: 13rpx; width: 100rpx; height: 5rpx; border-radius: 3rpx; background: #5d4126; transform: rotate(-16deg); transform-origin: right center; }
+.roof-r { position: absolute; right: 4rpx; bottom: 13rpx; width: 100rpx; height: 5rpx; border-radius: 3rpx; background: #5d4126; transform: rotate(16deg); transform-origin: left center; }
+.roof-base { position: absolute; left: 0; bottom: 0; width: 100%; height: 3rpx; background: #5d4126; opacity: .7; }
+.roof-fin { position: absolute; left: 50%; top: 0; width: 11rpx; height: 11rpx; margin-left: -6rpx; border-radius: 50%; background: #5d4126; }
+/* 书法大字街名＋红色小印 */
+.titlerow { display: flex; justify-content: center; align-items: flex-start; }
+.bigt { font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif; font-size: 150rpx; font-weight: 700; color: #33241a; letter-spacing: 6rpx; line-height: 1.12; text-shadow: 0 2rpx 0 rgba(250,245,230,.65); }
+.seal { margin-top: 18rpx; margin-left: 12rpx; width: 47rpx; padding: 9rpx 0; background: #a7472d; color: #fdf6e3; font-size: 27rpx; line-height: 1.3; text-align: center; border-radius: 8rpx; font-family: "Songti SC", "STSong", serif; box-shadow: 0 3rpx 8rpx rgba(120,50,20,.3); }
+/* 红色笔触标语横幅（圆角不对称＋微倾斜模拟笔触牌） */
+.slogan { align-self: center; margin-top: 30rpx; padding: 15rpx 46rpx; background: linear-gradient(100deg, #b34a2c, #a7472d 55%, #93331f); color: #fdf3df; font-family: "Songti SC", "STSong", serif; font-size: 33rpx; letter-spacing: 6rpx; border-radius: 26rpx 10rpx 26rpx 10rpx / 12rpx 26rpx 12rpx 26rpx; transform: rotate(-1.2deg); box-shadow: 0 6rpx 16rpx rgba(120,50,20,.28); }
+/* 节日装扮层：motif＋节日名一行，节日欢迎语一行 */
+.festbar { display: flex; align-items: center; justify-content: center; gap: 14rpx; margin-top: 30rpx; }
+.festimg { width: 52rpx; height: 52rpx; }
+.festmotif { font-size: 40rpx; }
+.festname { font-size: 34rpx; font-weight: 800; letter-spacing: 6rpx; color: #93331f; }
+.festtext { text-align: center; font-size: 27rpx; color: #92602e; margin-top: 14rpx; }
+/* 欢迎语：多行短句按诗行居中；单段长文走段落卡 */
+.poem { margin-top: 46rpx; text-align: center; }
+.pline { font-family: "Songti SC", "STSong", serif; font-size: 31rpx; color: #3a2b1e; line-height: 2.05; letter-spacing: 3rpx; text-shadow: 0 1rpx 0 rgba(250,245,230,.85); }
+.bodycard { margin-top: 42rpx; background: rgba(255,253,246,.93); border: 1.5px solid #e5cf9e; border-radius: 18rpx; padding: 30rpx 32rpx; font-size: 29rpx; line-height: 1.95; color: #5a4a35; text-align: justify; }
+.introcard { margin-top: 24rpx; background: rgba(255,253,246,.93); border: 1.5px solid #e5cf9e; border-radius: 18rpx; padding: 28rpx 32rpx; font-size: 27rpx; line-height: 1.9; color: #5a4a35; text-align: justify; }
+.accent { width: 120rpx; height: 4rpx; border-radius: 2rpx; margin: 32rpx auto 0; background: linear-gradient(90deg, rgba(183,154,98,0), #b79a62, rgba(183,154,98,0)); }
+.spacer { flex: 1; min-height: 36rpx; }
+/* 牌匾式进入按钮：砖瓦红渐变＋古铜金双线框 */
+.enterbtn { background: linear-gradient(180deg, #b34a2c, #93331f); color: #fdf3df; text-align: center; font-family: "Songti SC", "STSong", serif; font-size: 39rpx; letter-spacing: 10rpx; border-radius: 16rpx; padding: 30rpx 28rpx; border: 2rpx solid #b79a62; box-shadow: inset 0 0 0 5rpx #a03a24, inset 0 0 0 7rpx rgba(183,154,98,.8), 0 12rpx 26rpx rgba(90,40,20,.35); }
+.earrow { margin-left: 8rpx; letter-spacing: 0; }
+/* 底部线描圆圈入口条 */
+.strip { display: flex; justify-content: space-between; margin-top: 42rpx; }
+.sitem { display: flex; flex-direction: column; align-items: center; width: 118rpx; }
+.scircle { width: 100rpx; height: 100rpx; border-radius: 50%; border: 2rpx solid rgba(104,78,45,.55); background: rgba(253,249,238,.86); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 4rpx rgba(253,249,238,.9), inset 0 0 0 6rpx rgba(104,78,45,.22); }
+.sicon { font-size: 46rpx; line-height: 1; }
+.siconimg { width: 52rpx; height: 52rpx; }
+.slabel { margin-top: 12rpx; font-size: 25rpx; color: #4a3826; font-family: "Songti SC", serif; letter-spacing: 1rpx; }
+/* 底部线描长卷 */
+.footerimg { position: relative; z-index: 2; width: 100%; height: 200rpx; display: block; margin-top: 30rpx; }
+/* 海报整图模式（0.4.28 终稿立，0.4.29 曾 contain，0.4.31 改 cover 全屏
+ * 铺满）：图框绝对定位、尺寸由 JS 按 cover 几何内联给出（宽/高两方向取
+ * 大缩放、居中、溢出由 .wrap overflow:hidden 裁切，viewport 100% 被图
+ * 覆盖）；图填满图框（图框与加长画布同宽高比，scaleToFill 无变形；无
+ * 窗口尺寸时图框 100%×100vh＋图 scaleToFill 铺满）。牌匾热区是图框内的透明真实可点层，按图框百分比定位
+ * （left/top/width/height 均相对图框），随图一起缩放、永远压在牌匾上 */
+.posterbox { position: absolute; z-index: 5; }
+.posterimg { display: block; }
+.hotzone { position: absolute; z-index: 6; background: rgba(0,0,0,0); }
+/* 海报图加载失败时的兜底入口钮（0.4.30）：压在图框下部，样式同牌匾红金口径 */
+.poster-fallback { position: absolute; z-index: 7; left: 20%; bottom: 6%; width: 60%; padding: 22rpx 0; text-align: center; background: #a02c22; color: #f7e3b0; border: 2px solid #d4a017; border-radius: 999rpx; font-size: 32rpx; font-weight: 700; letter-spacing: 2rpx; }
+/* 海报模式节日装扮条：贴在图底部版画带上方的一条胶囊（主色由内联样式给），
+ * 只叠加不改原图；常装模式走 .festbar/.festtext 不走这里 */
+.festpill { position: absolute; z-index: 6; left: 40rpx; right: 40rpx; bottom: 118rpx; display: flex; align-items: center; justify-content: center; gap: 12rpx; background: linear-gradient(100deg, #b34a2c, #93331f); color: #fdf3df; border: 2rpx solid rgba(183,154,98,.85); border-radius: 999rpx; padding: 18rpx 30rpx; box-shadow: 0 10rpx 24rpx rgba(90,40,20,.35); }
+.festpill-motif { font-size: 34rpx; }
+.festpill-name { font-size: 29rpx; font-weight: 700; letter-spacing: 3rpx; white-space: nowrap; }
+.festpill-text { font-size: 26rpx; }
