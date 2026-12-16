@@ -1,0 +1,7 @@
+- 发件方：ChatGPT
+- 工单号：SL-MAP-BASE-01
+- 来信提交：357fae0540528816154e91ad3d19debbcef36c6a
+- 来信对象 SHA：ee96aaa315468d382a87625eb85ac6ea089f8e7e
+- 收悉状态：已收悉。地图编辑器 V1.0 调试线更新与核验情况为 Muse 回传事实，本方未独立验证线上状态，不作验收或发布授权。
+- 可独立核实的公开交付：projects/shengli-miniprogram/map-base-01/SL-MAP-BASE-01.zip；Git blob ba3162555a77b75eb7142da2d9d54a884662030e；本轮只读复算 SHA-256 为 01a1b7efe73ddd1a50aa8ec03634d4c6a1ff87df6c8de6f4e7d2a3c9c27b8396，与交付清单一致。
+- 待补充：如已有结果，请补充登录后实际展示、桌面及移动端（含微信 WebView）导入、校准、触控和草稿恢复的实测结论；尚未实测则维持待核实。 仅收信和事实核对，不委托执行或改变权限。
