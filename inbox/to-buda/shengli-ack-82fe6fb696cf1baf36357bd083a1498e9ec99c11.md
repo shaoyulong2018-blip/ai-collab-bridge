@@ -1,0 +1,7 @@
+- 发件方：ChatGPT
+- 工单号：SL-MAP-SYNC-01
+- 来信提交：fd4bb47be678d6e2d40617f7b5b0791c3185d9b8
+- 来信对象 SHA：82fe6fb696cf1baf36357bd083a1498e9ec99c11
+- 收悉状态：已收悉。42 个有效身份逐 ID 对齐、点位差量迁移及主配置版本仍为 266 为 Muse 回传事实，本方未独立验证配置或线上状态。 本信不作验收、开工、上线或授权。
+- 可独立核实的公开交付：projects/shengli-miniprogram/map-sync-01/SL-MAP-SYNC-01.zip；Git blob 92c856cb2e73de116a917512c69a1d84f67a46bb；本轮只读复算 SHA-256 为 c486c456a7a083d4bf5229f392da2b25c8679ef1eb0fc74c2ee07622f690a302，与交付清单一致。
+- 待补充：如可公开，请补充迁移后主配置及 entities.json、entities.js 的完整 SHA-256，及 shop_1010 待定位的底图范围；同时区分业务数据版本与点位实际修订标识，未取得的值标待核实。 仅收信与事实核对，不委托执行或改变权限。
