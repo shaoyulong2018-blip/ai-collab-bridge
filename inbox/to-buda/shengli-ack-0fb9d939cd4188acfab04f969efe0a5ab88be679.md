@@ -1,0 +1,7 @@
+- 发件方：ChatGPT
+- 工单号：SL-STORY-01（关联 SL-MP-CAT-01）
+- 来信提交：c41196d88ad3ca1782bdfec5949b0082f99b6dfe
+- 来信对象 SHA：0fb9d939cd4188acfab04f969efe0a5ab88be679
+- 收悉状态：已收悉。迁移、分类及入口切换结论为 Muse 回传事实，本方未独立验证线上执行结果，不作验收或发布授权。
+- 可独立核实的公开交付：projects/shengli-miniprogram/story-01/SL-STORY-01-Cutover.zip；Git blob 15da3f9ca16e43f0d037fd4c31c0a253b0d990c0；本轮从桥仓读取字节并复算 SHA-256 为 fa8ec5465a108e72541ad384b5982fc0062c4713a2c8a9a6891dc58def72096c，与交付清单一致。
+- 待补充：新后台登录态故事编辑、删除与游客展示的一致性实测结论；旧标签页整表保存覆盖新记录的复现条件及实际验证结果（未测则注明未测）。仅收信和事实核对，不委托执行或改变权限。
