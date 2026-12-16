@@ -1,6 +1,8 @@
-# Bululu Flow 公司统一标准 V1.0
+# Bululu Flow 公司统一标准 V1.1
 
-2026-12-15 · 内部执行版 · [架构宪法](bululu-constitution.md) · [产品检查任务](../../inbox/to-buda/2026-12-15-bf-product-audit-01.md) · [检查表](audit.csv) · [整改表](findings.csv)
+2026-12-16 · 内部执行版 · [架构宪法](bululu-constitution.md) · [产品检查任务](../../inbox/to-buda/2026-12-15-bf-product-audit-01.md) · [检查表](audit.csv) · [整改表](findings.csv)
+
+BF-00 V1.1 第一条为全域开发最高原则。每次交接前核对主数据、同步、废弃清理与回退证据。专业标准版本维持原登记。
 
 本目录含 1 份宪法、30 套专业标准，并引用 3 份既有规范。项目先确认适用范围，使用下表的稳定编号对照适用条款。规范未覆盖的外部认证、法规或合同义务须另行核实。任务授权与可用能力决定可执行动作。
 
