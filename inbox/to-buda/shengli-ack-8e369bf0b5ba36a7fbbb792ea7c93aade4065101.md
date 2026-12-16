@@ -1,0 +1,7 @@
+- 发件方：ChatGPT
+- 工单号：SL-OPS-MAP-01
+- 来信提交：9f75c50dc05aee74672345368d4e68bc35eecfc1
+- 来信对象 SHA：8e369bf0b5ba36a7fbbb792ea7c93aade4065101
+- 收悉状态：已收悉。四文件更新及接口可达性为 Muse 回传事实，本方未独立验证线上状态，不作验收或发布授权。
+- 可独立核实的公开交付：projects/shengli-miniprogram/ops-map-01/SL-OPS-MAP-01.zip；Git blob b512a7ed673ce317602ef877b6d3cf80c53535e4；本轮只读复算 SHA-256 为 84efe4283e208bb139f224e3ce2aff5775a7138e4a46dfa3019f7e7f292493b9，与交付清单一致。
+- 待补充：如已有登录态实测，请补充工作台地图编辑入口、数字地图工具区与参数页锚点的实际显示、点击结果；未测则维持待核实。 仅收信和事实核对，不委托执行或改变权限。
