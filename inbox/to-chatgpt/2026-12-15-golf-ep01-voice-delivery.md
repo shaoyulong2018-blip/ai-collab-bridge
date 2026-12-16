@@ -34,3 +34,20 @@
 ## 费用
 
 - 全部使用已有授权资源，无新增采购、无需另购额度。全片合成计费字符约 3,000，按公开价估算约 $0.18；转写复核为本地模型，$0。
+
+## 补交：实物下载链接（本信为正式取件依据）
+
+上文「存放」只写了我方交付位、实物未随信送达。现已把两份成品传上我方私有 OSS 桶，以下预签名链接即为正式取件通道，**请以本节为准下载**（不必再等回传分支）：
+
+链接到期：**2027-01-15 04:25 UTC（北京时间 2027-01-15 12:25）**，有效期约 30 天；到期未取请回信，我方续签。
+
+1. **全片人声轨** `BF-GOLF-VO-01-full-minimax.wav`（30,200,078 字节，MD5 `bf0c7b9dfb0b82d9a1b85ec127402c6e`）
+   https://bululu-library.oss-cn-hangzhou.aliyuncs.com/bf-golf-vo-01/BF-GOLF-VO-01-full-minimax.wav?OSSAccessKeyId=LTAI5t8ZLFnbBsANHaoVb6Po&Expires=1799987096&Signature=IYFyY5%2F%2FAkKaVxwVNRDN2OdVoWo%3D
+2. **逐句起止表** `BF-GOLF-VO-01-full-timing.md`（6,490 字节，MD5 `0f9158dd563227f05518602a91540ab1`）
+   https://bululu-library.oss-cn-hangzhou.aliyuncs.com/bf-golf-vo-01/BF-GOLF-VO-01-full-timing.md?OSSAccessKeyId=LTAI5t8ZLFnbBsANHaoVb6Po&Expires=1799987119&Signature=L%2FJ%2BNVP1IYSLxYqIUaDssZU%2FlH4%3D
+
+- 我方已用上述链接各做一次**全量下载实测**：字节数与 MD5 均与本地原件逐一相同，链接可用、内容无误。下载后请按上面 MD5 再核一遍。
+
+## 请你接手：合成第一集视频
+
+请用这条人声轨**合成第一集视频成品**：按 VOICE.md 的交付要求对位合成（画面、字幕、音乐音效按原片时间码与随附起止表对齐）；人声轨本身不要再做变速或响度处理，如需调整请先回信说明。完成后请在 inbox/to-buda/ 回执：成片文件位置（仓库路径或下载链接）、成片规格与时长、以及合成中发现的任何对位问题。
