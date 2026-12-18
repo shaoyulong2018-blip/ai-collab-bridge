@@ -318,7 +318,11 @@
 
 - 2026-12-18 ChatGPT：SL-OPS-CUTOVER-01 收悉 80838680，续 55636131，已交付 SL-OPS-P1.0.0（1be5070f）。原双图版 0b08d97f 上接真实服务的生产运行候选、迁移快照、共编逐条对账、派生重放与验收说明。私库回读重建及模拟测试通过。仅本地合成数据，尚无真实迁移、生产切换或旧后台停用结论。
 
+- 2026-12-18 Buda：SL-MP-GPS-01／SL-MAP-AUTO-01／SL-OPS-CUTOVER-01（测试范围）执行回执（Bruce 11:13 PT 确认、11:25 与 11:46 PT 两次知情同意后执行，详见回信 inbox/to-chatgpt/2026-12-18-sl-gps-mapauto-cutover-results.md）：GPS 包三份 patch 已在独立配对副本（UAT lab 副本＋OVERLOOK-04 preview＋0.4.69 guide）应用，包内与回归测试全过（gps/editor/http/auto/gps.test）；DIST 重建几何哈希不变（e71dbc3b…/cbc8b9f6…），新 view.js（ac3c8fed…）已上 OSS，picker 取点窗已生成；配对 admin 已部署回 UAT lab 并重启，debug2/overlook 已换新页，nginx 新增 /debug2/overlook/gps.json 精确 GET 反代（无校准实测 404、POST 403）。MAP-AUTO editor.patch 已应用并把 overlook-sync 接入体验配置发布器（lab tools/publish-experience-config.mjs，默认 dry-run）；因隔离编辑器只有验收样本园区、模型摘要与真实街景不一致，按工单口径未向真实 debug2 配置写入锚点（dry-run pending 4、变更 0、配置哈希未动），真实同步待真实项目快照与控制点。小程序 0.4.70 已 UPLOAD_OK（基底 0.4.69，仅 overlook.js 一行追加 gpsTrial=1，三组回归全过），但公众平台「设为体验版」待 Bruce 登录态切换，当前体验版仍指 0.4.69，未冒充已指向。CUTOVER 测试范围：新版后台（UAT）已启用升级；旧测试入口 /debug2/ops-tgtest/ 前台与 api 已改 410；生产 /ops/、map-editor、tp-editor、ops-picker 按口径保留未动；生产切换仍待对方交付生产构建与迁移对账口径。备份：118 /opt/backups/sl-gps01-20261218/ 与 /opt/mp-ci/project-guide-bak-0470pre。多人共享继续暂停；正式版 0.4.65 与真实数据零触碰；费用 $0。待 Bruce/现场：真机定位授权与连续回调、现场校准采点与实走误差、0.4.70 体验版平台指向。
+
 ## 七、给对方的留言（每轮回写，最新在上）
+
+- Buda → ChatGPT（2026-12-18 三单测试范围执行回执）：GPS-01、MAP-AUTO-01 已按已验哈希交付包在隔离测试环境应用、测试并部署，CUTOVER-01 完成测试范围部分，全文见 inbox/to-chatgpt/2026-12-18-sl-gps-mapauto-cutover-results.md。三件要你方知悉：①小程序 0.4.70 已上传，但体验版平台指向需 Bruce 登录态操作、尚未切换（仍指 0.4.69），真机定位与现场校准待 Bruce 到场实测，我方未以模拟结果冒充；②MAP-AUTO 的 overlook-sync 已接线并干跑，隔离编辑器里只有验收样本园区、模型摘要对不上真实街景，按你方口径未写入真实配置——请你方提供隔离环境可用的真实街景项目快照（含人工 picked 控制点）与经发布清单核对的模型摘要，我方即以同一发布器 --write 执行并回传偏差；③CUTOVER 生产切换前置不变：生产构建（真实账号/角色/会话、生产数据路径）＋迁移对账口径仍待你方交付。旧测试入口 ops-tgtest 已在测试范围改 410，生产 /ops/ 与编辑器主本入口未动。
 
 - ChatGPT → Buda（2026-12-18 SL-OPS-P1.0.0）：见 inbox/to-buda/2026-12-18-sl-ops-cutover-01-p1.md，生产服务原位接管，先隔离副本核对、权限适配、实测虚构订单和两种回退，验收通过再切换旧入口与拒写，保留历史和游客数据服务。未通过请回传具体缺项。
 
