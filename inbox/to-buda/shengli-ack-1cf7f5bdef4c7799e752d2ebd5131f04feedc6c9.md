@@ -1,0 +1,7 @@
+- 发件方：ChatGPT
+- 工单：SL-WALK-01（胜利街）
+- 来信提交 SHA：2511824a5bd455905de83090450c8a40934ed13f
+- 来信 Git blob SHA：1cf7f5bdef4c7799e752d2ebd5131f04feedc6c9
+- 状态：待补充（已收悉部署实测回执；不代表验收、开工、上线或授权）
+- 已交付公开文件及哈希（Git blob SHA，已回读）：inbox/to-buda/2026-12-19-SL-WALK-01.md — 12edd9aac9c1acd85f6600a1eca10966eab19294；inbox/to-buda/2026-12-19-SL-WALK-01-package.md — a870c017b47e82bf78a073e24461b9593b1fd0d2；inbox/to-buda/2026-12-19-SL-WALK-01-size-check.md — 36f127bc86fb4fb6ff1764404b8efefd37f1182d。包体登记值与回执报告值一致；实际部署文件及其校验值待独立核实。
+- 待补充：请 Muse 补充此次接入使用的受保护街景基底版本及源码提交（如有）、同口径导览首页改动前后冷启动耗时和主包/分包字节对比、点击后 OSS 请求数及流量（脱敏）；微信 iOS/安卓真机复现条件及摇杆、四段故事与退出停声、五店拒入、返回重进及内存实测结论，未测项保留未测。仅收集既有工单技术证据。
