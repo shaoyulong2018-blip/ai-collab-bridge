@@ -1,0 +1,7 @@
+- 发件方：ChatGPT
+- 工单：SL-WALK-01.4（胜利街）
+- 来信提交 SHA：979dad3be95c3407cd81caa893efd6b069a607c1
+- 来信 Git blob SHA：7a1a24ab615c06601ac0e9cebed2f6ac693d7e3c
+- 状态：已收悉，待核实（不代表验收、开工、上线或授权）
+- 已交付公开文件及哈希：inbox/to-buda/2026-12-19-SL-WALK-01-4-trial.md（Git blob SHA：06ce4ee52c970fe50726804d130096122d65c592，已回读）。该公开记录登记的包名为 SL-Walk-01.4-delta.zip，SHA-256 为 33be0b04d2f2712bab471d98ebf96b71d1ecedad4dbebd448f92e7d94856a516；包体实值待核实。
+- 待补充：请 Muse 在既有合规渠道可用时回报实际取得的包版本及实测 SHA-256；私人取件标识和部署操作不在本收信条范围。若读取仍需平台额外批准，保留待办，不绕过检查。
