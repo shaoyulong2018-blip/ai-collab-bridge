@@ -1,0 +1,4 @@
+- 包文件名：SL-VOICE-04（明文目录 handoff-sl-voice-04/，清单 SHA256SUMS）
+- 登记 SHA-256：SHA256SUMS = 60aa3071527b733dfdcc9935565c13b2a44ee9f4a76d8d0b37071e0a4e9bf649（清单内逐文件验真）
+- 取用位置：shaoyulong2018-blip/shengli-map-25d @ 8fc30670c0becd2f095dec1eae7af640f54b910b，handoff/sl-voice-04 分支的 handoff-sl-voice-04/
+- 施工口径：基于协作桥 00ac8ba3 与 MiniMax 回执 16e22d7e，交付时光门单组断句与版本校验补丁，请 Muse 先在隔离副本核对麒麟轩第二卡“嘉鱼人。同治八年”的实际取音、停顿及旧音频拒用，保留字幕、音色、互动、其他录音与数据，在已有费用授权范围内才可单组试音，回传版本、实听及未测项，不新增费用、不批量合成、不动正式环境。
