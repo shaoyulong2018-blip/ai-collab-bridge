@@ -1,0 +1,4 @@
+- 包文件名：SL-GPS-ROAD-01（候选 D，明文目录 handoff-sl-gps-road-01/，14 份含清单）
+- 登记 SHA-256：SHA256SUMS = a0a78d755b9b38871382c1a81b173f148e9332d9e82f503309ab9f165669a2a7（内列其余 13 份文件名和校验值，逐项验真）
+- 取用位置：shaoyulong2018-blip/shengli-map-25d @ 2a990953bd40a280a0c9756062a055deedf23259，handoff/sl-gps-road-01 分支的 handoff-sl-gps-road-01/
+- 施工口径：基于协作桥 00ac8ba3 的 WIRE2D 复测包交付 2D 主环路定位补丁，请 Muse 验真并在副本通过后仅挂独立小程序调试入口的调试 HTML，核图并测转角、书店、入口、失准停留和恢复，回传可测入口、版本、实走结果及未测项，基线不符则停并回报，不动正式版、3D、原路网、校准和采集数据，不新增费用。
