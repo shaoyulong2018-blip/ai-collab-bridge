@@ -1,0 +1,4 @@
+- 包文件名：SL-VOICE-04-R1（只读核对版，禁止安装、合成或发布，明文文件含 SHA256SUMS）
+- 登记 SHA-256：SHA256SUMS = 1a895699fada224a7974112a8cff1eb27ac9cae33e01b50ed1c9a4b52bc32c2f（内列 7 份文件和摘要）
+- 取用位置：shaoyulong2018-blip/shengli-map-25d @ c498f183c62b0da16cb3fd85d2b7da2e379adc3b，handoff/sl-voice-04-r1-readonly 分支的 handoff-sl-voice-04-r1-readonly/
+- 施工口径：仅供离线核对和归档，回应 de4f3d80 的取数修订，改读 v20 独立台词文件和场景级角色信息，现有单组拼接工作无需等此包，请勿叠加旧包、二次合成、产生新费用或改动线上，已有处理结果请回传实际停顿、游客端新旧版本核验及试听或未测项。
