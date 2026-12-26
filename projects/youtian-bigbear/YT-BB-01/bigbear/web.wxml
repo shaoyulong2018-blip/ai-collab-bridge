@@ -1,0 +1,1 @@
+<web-view wx:if="{{url}}" src="{{url}}" binderror="failure"></web-view><view wx:else bindtap="back" class="bb">‹ 大熊湖 · Big Bear Lake</view>

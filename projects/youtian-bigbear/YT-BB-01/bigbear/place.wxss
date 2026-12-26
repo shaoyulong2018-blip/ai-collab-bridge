@@ -1,0 +1,20 @@
+@import "./shared.wxss";
+.headline{font-size:49rpx}
+.section{padding:26rpx 28rpx}
+.buttons{align-items:stretch;flex-wrap:wrap;margin:0 -6rpx}
+.btnx,.picker,.check,.call{border-radius:17rpx;text-align:center;background:#dfebe1;color:#105b51;font-weight:600;font-size:26rpx;padding:17rpx;line-height:1.5;box-sizing:border-box}
+.btnx{flex:auto;display:flex;justify-content:center;align-items:center;margin:5rpx 6rpx}
+.btnx:after,.check:after{border:none}
+.primary,.check{background:#105c53;color:#fff}
+.check,.call{margin:18rpx 0 0}
+.day{flex:1;min-width:280rpx;margin-right:16rpx}
+.picker{margin:8rpx 0;background:#eff3e9}
+.addr{margin:18rpx 6rpx}
+.linkrow{padding:23rpx 0;border-top:1rpx solid #e4eae2}
+.linkrow .sub{word-break:break-all}
+.section>.sub{margin:14rpx 0 22rpx}
+.section .explain{margin:12rpx 0}
+.story{background:#f4e9d4}
+.story .kicker{font-size:23rpx;font-weight:700;max-width:none}
+.slot{display:flex;align-items:center;padding:18rpx 0;font-size:24rpx;border-top:1rpx solid #e2eae3}
+.slot text{font-size:23rpx;color:#0e6e60}

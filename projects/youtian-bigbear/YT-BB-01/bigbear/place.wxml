@@ -1,0 +1,46 @@
+<view class="bb" wx:if="{{p}}">
+  <view class="bar"><view class="wordmark">BIG BEAR　/　{{p.num}}</view><view class="grow"></view><view class="smallBtn" bindtap="back">‹ {{t.back}}</view></view>
+  <view class="headline">{{p.title}}</view>
+  <view class="byline">{{p.sub}} · {{p.label}}</view>
+  <view class="buttons">
+    <view class="btnx primary" bindtap="address">{{p.approx?t.copyAddr:t.directions}}</view>
+    <view class="btnx" bindtap="save">{{saved?'★':'☆'}} {{saved?t.remove:t.add}}</view>
+    <button class="btnx" open-type="share">{{t.share}}</button>
+  </view>
+  <view class="sub addr" user-select="{{true}}">{{p.addr}}</view>
+  <view class="card section">
+    <view class="name">{{p.desc}}</view>
+    <view wx:if="{{p.approx}}" class="disclose">{{t.approx}}</view>
+    <view wx:if="{{p.tip}}" class="explain">{{p.tip}}</view>
+    <view wx:if="{{p.id===11 || p.id===14}}" class="disclose">{{t.parking}}</view>
+    <view wx:if="{{p.id===4 || p.id===9}}" class="disclose">{{t.season}}</view>
+  </view>
+  <view class="heading">{{t.booking}}</view>
+  <view class="card section" wx:if="{{canCheck}}">
+    <view class="buttons">
+      <picker class="day" mode="date" value="{{date}}" start="{{today}}" end="{{end}}" bindchange="date"><view class="sub">{{t.date}}</view><view class="picker">{{date}} ▾</view></picker>
+      <picker wx:if="{{p.facility}}" range="{{options}}" value="{{nights-1}}" bindchange="nights"><view class="sub">{{t.nights}}</view><view class="picker">{{nights}} {{t.night}} ▾</view></picker>
+    </view>
+    <button class="check" loading="{{checking}}" disabled="{{checking}}" bindtap="check">{{checking?t.load:t.now}}</button>
+    <view aria-live="polite" class="explain" wx:if="{{result}}">{{result}}</view>
+    <view wx:if="{{stamp}}" class="sub">{{t.time}} · {{stamp}}</view>
+    <block wx:for="{{sites}}" wx:key="id">
+      <view class="slot" wx:if="{{8>index || expand}}" bindtap="site" data-n="{{index}}"><view class="center">{{item.name}} · {{item.zone}}</view><text>{{t.link}} ↗</text></view>
+    </block>
+    <view class="action" wx:if="{{sites.length>8 ? !expand : false}}" bindtap="expand">{{t.moreSpots}} ({{sites.length}})</view>
+  </view>
+  <view class="card section">
+    <view class="explain" wx:if="{{p.info}}">{{p.info}}</view>
+    <view class="sub">{{t.owner}}</view>
+    <view class="linkrow" wx:for="{{links}}" wx:key="url" data-n="{{index}}" bindtap="launch">
+      <view class="disclose" wx:if="{{item.partner}}">{{t.partner}}</view>
+      <view class="pair"><view class="center"><view class="name">{{item.label}}</view><view class="sub">{{item.domain}}</view></view><view class="smallBtn ink">{{item.web?t.openSite:t.link}} ↗</view></view>
+    </view>
+    <view wx:if="{{p.phone}}" class="call" bindtap="dial">{{t.call}}　+1 {{p.phone}}</view>
+  </view>
+  <view class="card section story" wx:if="{{p.story}}">
+    <view class="kicker">{{voice?t.story:t.textOnly}}</view>
+    <view class="explain">{{p.story}}</view>
+    <view class="action" wx:if="{{voice}}" bindtap="listen">{{playing?t.stop:t.read}}</view>
+  </view>
+</view>

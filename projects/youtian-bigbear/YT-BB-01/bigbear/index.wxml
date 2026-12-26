@@ -1,0 +1,42 @@
+<view class="bb">
+  <view class="bar"><view class="wordmark">BIG BEAR　/　CA</view><view class="grow"></view><view role="button" class="smallBtn" bindtap="leave">{{t.backHost}}</view><view role="button" class="smallBtn ink" bindtap="language">{{t.sw}}</view></view>
+  <view class="headline">{{t.title}}</view><view class="byline">{{t.subtitle}}</view>
+  <view class="tabs"><view wx:for="{{t.tabs}}" wx:key="*this" class="tab {{tab===index?'on':''}}" bindtap="tab" data-n="{{index}}">{{item}}</view></view>
+  <block wx:if="{{2>tab}}">
+    <view class="finder"><view class="loupe"></view><input class="query" confirm-type="search" value="{{search}}" bindinput="input" placeholder="{{tab===1?t.campSearch:t.search}}" maxlength="48"/><view class="action" wx:if="{{search}}" bindtap="clear">{{t.clear}}</view></view>
+    <view class="above"><text>{{t.zoom}}</text><text class="action" bindtap="reset">{{t.reset}}</text></view>
+    <block wx:for="{{[resetId]}}" wx:key="*this">
+      <movable-area class="frame" style="height:{{mapHeight}}rpx" scale-area="{{true}}">
+        <movable-view class="moving" direction="all" scale="{{true}}" scale-min="1" scale-max="6" scale-value="1" bindscale="zoom" animation="{{false}}">
+          <image src="{{map.src}}" class="terrain" mode="scaleToFill"></image>
+          <view wx:for="{{pins}}" wx:key="id" data-id="{{item.id}}" catchtap="pin" class="pin {{item.ids.length>1?'group':''}}" style="left:{{item.left}}%;top:{{item.top}}%;transform:translate(-50%,-50%) scale({{1/scale}})">{{item.text}}</view>
+        </movable-view>
+      </movable-area>
+    </block>
+    <view class="credit" bindtap="attribution">{{map.credit}} ↗</view>
+  </block>
+  <view class="card stay" wx:if="{{tab===2 ? hotel : false}}" bindtap="lodge">
+    <view class="pair"><view class="name">{{t.hotel}}</view><text class="arrow">↗</text></view>
+    <view class="explain">{{t.hotelSub}}</view><view class="disclose" wx:if="{{hotel.partner}}">{{t.partner}}</view>
+    <text class="linknote">{{hotel.domain}} · {{hotel.web?t.openSite:t.link}}</text>
+  </view>
+  <view class="chips" wx:if="{{filters.length}}">
+    <view class="chip {{index===filter?'picked':''}}" wx:for="{{filters}}" wx:key="*this" bindtap="filter" data-n="{{index}}">{{item}}</view>
+    <view wx:if="{{tab===1}}" class="chip {{only?'picked':''}}" bindtap="only">{{t.only}}</view>
+  </view>
+  <view class="pair heading"><view>{{areaIds.length?t.pick:(tab===3?t.fav:(tab===1?t.camps:tab===2?t.booking:t.scenic))}} · {{rows.length}}</view><view wx:if="{{areaIds.length}}" class="action" bindtap="all">{{t.close}}</view></view>
+  <view wx:if="{{!rows.length}}" class="empty">{{tab===3?t.noFav:t.empty}}</view>
+  <view class="card">
+    <view class="item" wx:for="{{rows}}" wx:key="id" data-id="{{item.id}}" bindtap="detail">
+      <view class="idx">{{item.num}}</view><view class="center"><view class="name">{{item.title}}</view><view class="sub">{{item.sub}}</view></view><text class="kicker">{{item.label}}</text><text class="arrow">›</text>
+    </view>
+  </view>
+  <block wx:if="{{tab===3}}">
+    <view class="heading">{{t.routes}}</view>
+    <view wx:for="{{groups}}" wx:key="id" class="card trip">
+      <view class="name">{{item.name}}</view><view class="explain">{{item.intro}}</view>
+      <view class="item" wx:for="{{item.steps}}" wx:key="id" data-id="{{item.id}}" bindtap="detail"><view class="idx">{{index+1}}</view><view class="center"><view class="name">{{item.name}}</view><view class="sub">{{item.sub}}</view></view><text class="arrow">›</text></view>
+    </view>
+  </block>
+  <view class="footer">{{t.owner}}</view>
+</view>
