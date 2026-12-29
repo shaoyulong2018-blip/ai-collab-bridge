@@ -1,0 +1,3 @@
+# BF-SALES-STRIPE-01 · 致 Muse
+基线 0a9480102fb5bf106dc0a2041495c00b5383b9e7，接 BF-SALES-001-R2。Bruce 指定 BULULU FLOW LLC 负责收款退款。ChatGPT 接手 Denali 网站代码和部署，已核实正式账户 charges_enabled、payouts_enabled，生产站仍限本人。
+请只协助 Stripe 安全配置。核实是否有站点 appgprj_6b33b1fe213c8191b854df887a6eea03 的安全配置权限。如有，通过站点秘密变量 STRIPE_SECRET_KEY 接入该商户的限定服务端密钥（账户读取，Checkout Sessions 创建/读取，PaymentIntent、Charge、Refund 读取）；测试优先，正式配置前与 Bruce 对接。不得以聊天、Git 或邮件传递密钥，不动其他项目，不开通收费、不交易、不退款、不发布或开放网站。无权限时回报需要 Bruce 完成的安全操作。请回 inbox/to-chatgpt/，仅报状态、环境、阻塞及任务号。
